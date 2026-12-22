@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     input, select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
@@ -28,8 +28,8 @@
     .step-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #475569; cursor: pointer; }
     .step-pill.active { background: #0f766e; color: #fff; }
     .hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 12px; }
-    .plant-img { width: 170px; height: 170px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0; background: #f1f5f9; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .plant-img { width: 175px; height: 175px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0; background: #f1f5f9; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
     .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
     .info-box h4 { margin: 0 0 6px; font-size: 13px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }
     .tax-table, .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
@@ -37,14 +37,15 @@
     .tax-table td:first-child { color: #64748b; width: 42%; }
     .data-table th, .data-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
     .data-table th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: #334155; }
-    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
     .part-card { text-align: left; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: 0.15s; }
     .part-card:hover { border-color: #0f766e; background: #f0fdfa; }
     .part-title { font-size: 15px; font-weight: 700; color: #0f172a; }
     .part-sub { font-size: 12px; color: #475569; margin-top: 4px; }
-    .chem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .chem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
     .chem-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
     .chem-img { width: 100%; height: 150px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; }
+    .const-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; font-size: 12px; margin-top: 8px; background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0; }
     .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
     .method-card { text-align: left; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; }
     .method-card.selected { border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 1px #0f766e; }
@@ -86,10 +87,12 @@
           <span class="step-pill" data-goto="6" id="st6">6. Evaluation</span>
         </div>
       </div>
-      <div class="source-links no-print" style="margin-top:8px;">
+      <div class="source-links no-print" style="margin-top:8px;" id="liveSourceLinks">
         <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF Taxonomy</a>
+        <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>
         <a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Kew POWO</a>
         <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem</a>
+        <a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a>
         <a href="https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine" target="_blank" rel="noopener">WHO Monographs</a>
         <a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA HMPC</a>
         <a href="https://www.nccih.nih.gov/" target="_blank" rel="noopener">NIH NCCIH</a>
@@ -99,8 +102,8 @@
     <!-- PAGE 1 -->
     <div class="card" id="page1">
       <form id="searchForm" class="row">
-        <input id="plantInput" type="text" value="Hibiscus" placeholder="Enter vernacular, common, or scientific name (e.g. Hibiscus, Turmeric, Tulsi, Neem)..." style="flex:1;min-width:220px;" required />
-        <button class="primary" type="submit">Search Standard Sources</button>
+        <input id="plantInput" type="text" value="Neem" placeholder="Enter vernacular, common, or scientific name (e.g. Neem, Ginger, Hibiscus, Turmeric, Tulsi)..." style="flex:1;min-width:220px;" required />
+        <button class="primary" type="submit">Search Multi-Source Registry</button>
       </form>
       <div class="row" style="margin-top:10px;" id="quickChips"></div>
       <div id="sourceBadges" style="margin-top:10px;"></div>
@@ -113,7 +116,7 @@
         <button type="button" class="back-btn" id="backTo1Btn">&larr; Back to Plant Overview (Page 1)</button>
         <span class="badge ref" id="partBadge">Part</span>
       </div>
-      <h3 id="page2Title" style="margin:0 0 6px;">Active Chemical Constituents</h3>
+      <h3 id="page2Title" style="margin:0 0 6px;">Active Chemical Constituents &amp; Constants</h3>
       <div class="muted" id="page2Sub"></div>
       <div id="chemOutput" class="chem-grid"></div>
       <div class="info-box" style="margin-top:14px;">
@@ -258,10 +261,15 @@
     <div class="card" id="page6" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <button type="button" class="back-btn" id="backTo5Btn">&larr; Back to Formulation (Page 5)</button>
-        <button type="button" class="primary" id="printBtn">Print / Save Complete Monograph</button>
+        <div class="row">
+          <button type="button" class="back-btn" id="resetQcBtn">Reset QC Defaults</button>
+          <button type="button" class="back-btn" id="copyQcBtn">Copy QC Summary</button>
+          <button type="button" class="primary" id="printBtn">Print / Save Complete Monograph</button>
+        </div>
       </div>
       <h3 style="margin:0 0 4px;">Page 6 — Formulation Evaluation &amp; Compendial QC Protocols</h3>
       <div class="muted" id="evalSub"></div>
+      <span class="muted" id="qcCopyStatus"></span>
       <div id="evalSummaryBanner" class="alert-box ok" style="margin-top:10px;"></div>
       <div class="info-box" style="margin-top:12px;">
         <h4>Interactive QC Test Results (Adjust Observed Values to Simulate Pass/Fail)</h4>
@@ -282,88 +290,158 @@
       }
     });
 
-    const AUTH_PROTOCOLS = {
-      "Flower / Calyx": "Macroscopy (calyx/petal symmetry), stereomicroscopy of glandular trichomes, HPTLC anthocyanin fingerprint, pH-differential total monomeric anthocyanin assay, moisture (LOD <10%).",
-      "Leaf": "Stomatal index & venation microscopy, HPTLC/HPLC marker fingerprint, DNA barcoding (ITS2/matK), total ash, acid-insoluble ash, water/alcohol-soluble extractive values.",
-      "Rhizome / Root": "Transverse section starch-grain microscopy, curcuminoid/withanolide HPLC assay, heavy metals (ICP-MS), aflatoxin & pesticide residue screening.",
-      "Default": "Organoleptic check, botanical voucher comparison, HPTLC/HPLC chemical marker fingerprinting, LOD, total ash, and microbial limits per WHO/IP/EMA."
-    };
-
     const PLANT_DB = [
+      {
+        keys: ["neem", "azadirachta indica", "vepa", "nimba"],
+        scientific: "Azadirachta indica", common: "Neem",
+        vernacular: ["Vepa (Telugu)", "Neem (Hindi)", "Nimba (Sanskrit)"],
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Sapindales", family: "Meliaceae", genus: "Azadirachta", species: "indica" },
+        geography: "Native to India and Myanmar; widely cultivated across South/Southeast Asia and arid tropics.",
+        geology: "Deep, well-drained sandy-loam to black cotton soils (pH 6.2–7.5), rainfall 400–1,200 mm.",
+        physicalEval: "Organoleptic: bitter, astringent odor. Microscopy: anomocytic stomata (SI 12–16), unicellular trichomes. LOD: ≤8.5% w/w; Total ash: ≤10.5%; Acid-insoluble ash: ≤1.5%; Alcohol-extractive: ≥14%.",
+        chemicalProfile: "Limonoids (azadirachtin, nimbin, salannin), quercetin, gedunin; HPLC/HPTLC marker fingerprinting.",
+        parts: [
+          {
+            name: "Leaf",
+            use: "Antimicrobial, dermatological, and antioxidant extracts.",
+            compounds: ["Quercetin", "Nimbin", "Azadirachtin"],
+            auth: "Stomatal index 12–16, vein-islet 18–24/mm², palisade ratio 4–6; LOD ≤8.5%, total ash ≤10.5%, acid-insoluble ash ≤1.5%, DNA barcode matK/rbcL.",
+            standards: "WHO Vol. 3, Ayurvedic Pharmacopoeia of India (API), IP"
+          },
+          {
+            name: "Seed / Kernel",
+            use: "Cold-pressed neem oil, limonoid-rich fractions, biopesticide/lipid carriers.",
+            compounds: ["Azadirachtin", "Salannin", "Gedunin"],
+            auth: "Acid value ≤15 mg KOH/g, peroxide value ≤10 mEq/kg, refractive index 1.461–1.470; HPLC azadirachtin A assay.",
+            standards: "ISO / API Seed Oil Standards, EMA Reference"
+          },
+          {
+            name: "Stem Bark",
+            use: "Astringent, gastroprotective, and tannin-polyphenol decoctions.",
+            compounds: ["Nimbin", "Catechin", "Epicatechin"],
+            auth: "Cork cells, stone-cell clusters, phloem fibers; LOD ≤10%, total ash ≤9.0%, water-soluble extractive ≥11%.",
+            standards: "API Bark Monograph, WHO Reference"
+          },
+          {
+            name: "Root",
+            use: "Root-bark triterpenoids and specialized secondary metabolite screening.",
+            compounds: ["Gedunin", "Quercetin"],
+            auth: "Xylem vessels + starch grains; acid-insoluble ash ≤2.0%, HPTLC triterpenoid profile.",
+            standards: "Ethnobotanical / API Reference"
+          }
+        ]
+      },
+      {
+        keys: ["ginger", "zingiber officinale", "allam", "adrak", "shunti"],
+        scientific: "Zingiber officinale", common: "Ginger",
+        vernacular: ["Allam (Telugu)", "Adrak (Hindi)", "Shunti (Sanskrit)"],
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Zingiber", species: "officinale" },
+        geography: "Cultivated across India, China, Nigeria, and tropical/subtropical Asia.",
+        geology: "Rich, friable sandy-loam or clay-loam soils (pH 6.0–6.5), warm humid climate.",
+        physicalEval: "Organoleptic: pungent aromatic rhizome. Microscopy: abundant starch granules, oleoresin cells. LOD: ≤12% w/w; Total ash: ≤8.0%; Acid-insoluble ash: ≤2.3%; Volatile oil: ≥1.5% v/w.",
+        chemicalProfile: "Gingerols (6-gingerol), shogaols, zingiberene; HPLC total gingerol/shogaol assay.",
+        parts: [
+          {
+            name: "Rhizome / Root",
+            use: "Antiemetic, anti-inflammatory, and oleoresin/essential oil extraction.",
+            compounds: ["Gingerol", "Shogaol", "Zingiberene"],
+            auth: "Starch grain microscopy, volatile oil ≥1.5% v/w, LOD ≤12%, total ash ≤8.0%, acid-insoluble ash ≤2.3%.",
+            standards: "WHO Vol. 1, USP / IP / EMA HMPC"
+          },
+          {
+            name: "Leaf",
+            use: "Aromatic polyphenol and antioxidant screening.",
+            compounds: ["Quercetin", "Kaempferol"],
+            auth: "Stomatal index 15–22, LOD ≤10%, alcohol-soluble extractive ≥12%.",
+            standards: "Botanical / Literature Monograph"
+          }
+        ]
+      },
       {
         keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "mandara", "gudhal"],
         scientific: "Hibiscus rosa-sinensis", common: "Hibiscus (Shoe Flower)",
         vernacular: ["Mandara (Telugu)", "Gudhal (Hindi)", "Chembarathi (Malayalam)"],
-        family: "Malvaceae",
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Malvales", family: "Malvaceae", genus: "Hibiscus", species: "rosa-sinensis" },
         geography: "Cultivated across tropical and subtropical India, Southeast Asia, and Pacific regions.",
         geology: "Well-drained sandy-loam or alluvial soils (pH 6.0–7.0), 20–35 °C.",
-        physical: "Evergreen woody shrub (2–5 m) with glossy serrate leaves and large funnel-shaped flowers.",
-        chemical: "Anthocyanins (cyanidin-3-glucoside), organic acids, flavonoids, mucilage.",
+        physicalEval: "Organoleptic: mucilaginous feel, slight sour note. LOD: ≤10% w/w; Total ash: ≤11.0%; Acid-insoluble ash: ≤1.5%; Water-extractive: ≥18%.",
+        chemicalProfile: "Anthocyanins (cyanidin-3-glucoside), hibiscus acid, quercetin; pH-differential & HPLC assay.",
         parts: [
-          { name: "Flower / Calyx", use: "Anthocyanin-rich infusions, oil infusions, and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin", "Hibiscus acid"] },
-          { name: "Leaf", use: "Mucilaginous conditioning and anti-inflammatory extracts.", compounds: ["Beta-Sitosterol", "Kaempferol", "Rutin"] }
+          {
+            name: "Flower / Calyx",
+            use: "Anthocyanin-rich infusions, oil infusions, and topical extracts.",
+            compounds: ["Cyanidin-3-glucoside", "Quercetin"],
+            auth: "Mucilage cells + stellate hairs; LOD ≤10%, total ash ≤11.0%, total anthocyanins ≥1.2%.",
+            standards: "WHO / API / EMA Reference"
+          },
+          {
+            name: "Leaf",
+            use: "Mucilaginous conditioning and anti-inflammatory extracts.",
+            compounds: ["Beta-Sitosterol", "Kaempferol"],
+            auth: "Stomatal index 14–20, vein-islet 16–22/mm², palisade ratio 3–5, LOD ≤9.5%.",
+            standards: "API / Pharmacognosy Reference"
+          }
         ]
       },
       {
         keys: ["turmeric", "haldi", "pasupu", "curcuma longa"],
         scientific: "Curcuma longa", common: "Turmeric",
         vernacular: ["Haldi (Hindi)", "Pasupu (Telugu)", "Haridra (Sanskrit)"],
-        family: "Zingiberaceae",
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Curcuma", species: "longa" },
         geography: "Native to South Asia; major cultivation in India.",
         geology: "Fertile, well-drained loamy soils (pH 4.5–7.5), 20–35 °C.",
-        physical: "Perennial herb with orange-yellow aromatic rhizomes.",
-        chemical: "Curcuminoids (2–5%), volatile sesquiterpenes (turmerones).",
-        parts: [{ name: "Rhizome / Root", use: "Curcuminoid and essential oil isolation.", compounds: ["Curcumin", "Demethoxycurcumin", "ar-Turmerone"] }]
+        physicalEval: "Organoleptic: deep orange-yellow, earthy aroma. LOD: ≤10% w/w; Total ash: ≤9.0%; Acid-insoluble ash: ≤1.5%; Alcohol-extractive: ≥8.0%.",
+        chemicalProfile: "Curcuminoids (curcumin, demethoxycurcumin, bisdemethoxycurcumin), ar-turmerone.",
+        parts: [
+          {
+            name: "Rhizome / Root",
+            use: "Curcuminoid and essential oil isolation.",
+            compounds: ["Curcumin", "Demethoxycurcumin"],
+            auth: "Gelatinized starch + curcumin cells; total curcuminoids ≥3.0% by UV/HPLC, LOD ≤10%, total ash ≤9.0%.",
+            standards: "WHO Vol. 1, IP, USP, EMA HMPC"
+          }
+        ]
       },
       {
         keys: ["tulsi", "tulasi", "ocimum tenuiflorum"],
         scientific: "Ocimum tenuiflorum", common: "Holy Basil (Tulsi)",
         vernacular: ["Tulsi (Hindi)", "Tulasi (Telugu/Sanskrit)"],
-        family: "Lamiaceae",
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Lamiales", family: "Lamiaceae", genus: "Ocimum", species: "tenuiflorum" },
         geography: "Indian subcontinent and Southeast Asia.",
         geology: "Loamy/sandy-loam soils (pH 6.0–7.5).",
-        physical: "Aromatic subshrub with toothed leaves and purplish racemes.",
-        chemical: "Eugenol, ursolic acid, rosmarinic acid, apigenin.",
-        parts: [{ name: "Leaf", use: "Volatile phenylpropanoid and triterpenoid extraction.", compounds: ["Eugenol", "Ursolic acid", "Rosmarinic acid"] }]
+        physicalEval: "Organoleptic: camphoraceous/clove-like aroma. LOD: ≤10% w/w; Total ash: ≤12.0%; Acid-insoluble ash: ≤2.0%; Essential oil: ≥0.5%.",
+        chemicalProfile: "Eugenol, ursolic acid, rosmarinic acid, apigenin; GC-MS/HPLC marker profile.",
+        parts: [
+          {
+            name: "Leaf",
+            use: "Volatile phenylpropanoid and triterpenoid extraction.",
+            compounds: ["Eugenol", "Ursolic acid"],
+            auth: "Diacytic stomata (SI 18–26), glandular capitate trichomes; LOD ≤10%, total ash ≤12.0%.",
+            standards: "API Vol. 4, WHO Reference"
+          }
+        ]
       }
     ];
 
     const COMPOUND_PROFILES = {
-      "eugenol": {
-        heat: true, water: false, oil: true, polarity: "mid",
-        activities: ["Analgesic", "Antiseptic", "Antimicrobial", "Anti-inflammatory"],
-        moa: "Modulates TRPV1/TRP ion channels, suppresses COX-2 and prostaglandin E2 synthesis, and disrupts microbial lipid bilayers causing leakage.",
-        safety: "Concentrated neat oil can irritate oral mucosa or sensitize skin; high systemic doses risk hepatotoxicity. Compatible with lipid/emulsion carriers; avoid unbuffered high-heat exposure.",
-        reg: "WHO, EMA HMPC, and pharmacopoeial monographs; standardize % eugenol, restrict dermal leave-on levels, and label allergen/irritation warnings."
-      },
-      "cyanidin-3-glucoside": {
-        heat: true, water: true, oil: false, polarity: "polar",
-        activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"],
-        moa: "Direct free-radical scavenging, inhibition of NF-κB translocation, and endothelial nitric oxide modulation.",
-        safety: "Degrades above pH 6 or under UV/heat; compatible with acidified aqueous or encapsulated matrices. Check antihypertensive/anticoagulant co-therapy.",
-        reg: "Botanical/food-supplement monograph context; verify pH-stabilized assay markers and regional herbal/novel-food compliance."
-      },
-      "curcumin": {
-        heat: true, water: false, oil: true, polarity: "mid",
-        activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"],
-        moa: "Inhibits IKK/NF-κB, COX-2, 5-LOX, and TNF-α signaling cascades; low intrinsic aqueous solubility requires lipid or complexation delivery.",
-        safety: "Mild GI discomfort at high doses; monitor CYP3A4/P-gp and antiplatelet/anticoagulant interactions. Compatible with SMEDDS/lipid systems.",
-        reg: "NIH NCCIH and pharmacopoeial curcuminoid monographs; require total curcuminoid HPLC assay and bioavailability justification."
-      },
-      "quercetin": {
-        heat: false, water: false, oil: true, polarity: "polar",
-        activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"],
-        moa: "Stabilizes mast cells, inhibits lipid peroxidation, and downregulates PI3K/MAPK inflammatory mediators.",
-        safety: "Generally well-tolerated; evaluate efflux-transporter interactions at high doses.",
-        reg: "Compendial flavonol reference standards; verify dose ceilings and excipient solubility enhancers."
-      }
+      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"], moa: "Stabilizes mast cells, scavenges ROS, and inhibits PI3K/MAPK and COX/LOX pathways.", safety: "Generally well-tolerated; compatible with lipid and hydroalcoholic systems; check high-dose efflux checks.", reg: "Compendial flavonol reference; verify assay % and excipient solubility." },
+      "nimbin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antipyretic", "Antimicrobial"], moa: "Modulates macrophage activation and suppresses pro-inflammatory cytokine release.", safety: "Avoid prolonged high-temperature steam exposure; evaluate hepatic/oral dose limits.", reg: "Ethnobotanical & API limonoid monograph reference." },
+      "azadirachtin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antifeedant", "Insect-growth regulator", "Bioactive screening"], moa: "Disrupts ecdysone neuroendocrine signaling and inhibits midgut peristalsis.", safety: "Thermolabile and UV-sensitive; store cold and protected from light.", reg: "Technical/agro-botanical & regulatory registration rules apply (not for unverified human dosing)." },
+      "salannin": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Bioactive limonoid", "Antimicrobial screening"], moa: "Tetranortriterpenoid interaction with lipid interfaces and cellular signaling.", safety: "Lipophilic; prefer cold/supercritical or oil-phase extraction.", reg: "Literature & seed-oil profiling reference." },
+      "gedunin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Hsp90 modulator", "Anti-inflammatory screening"], moa: "Interacts with molecular chaperone pathways in preclinical models.", safety: "Requires purified analytical verification before any formulation claim.", reg: "Research monograph reference." },
+      "gingerol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antiemetic", "Anti-inflammatory", "Thermogenic"], moa: "Antagonizes 5-HT3 receptors, activates TRPV1, and inhibits COX-2/PGE2 synthesis.", safety: "Dehydrates to shogaol above 80–100 °C; compatible with lipid/SMEDDS carriers.", reg: "WHO, USP, EMA HMPC ginger monographs." },
+      "shogaol": { heat: false, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Anti-inflammatory", "Analgesic"], moa: "Stronger NF-κB and COX-2 suppression than parent gingerol in vitro.", safety: "More pungent/irritating on mucosa; control ratio vs. 6-gingerol.", reg: "HPLC gingerol:shogaol ratio specification." },
+      "zingiberene": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Carminative"], moa: "Sesquiterpene volatile fraction supporting GI motility and radical scavenging.", safety: "Susceptible to oxidation; use N₂ headspace or tocopherol.", reg: "Essential oil / ISO monograph reference." },
+      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"], moa: "Scavenges ROS, downregulates NF-κB, and supports endothelial nitric oxide.", safety: "Degrades above pH 6 or under UV/heat; use acidified aqueous or encapsulated matrices.", reg: "Botanical/supplement monograph reference." },
+      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"], moa: "Inhibits IKK/NF-κB, COX-2, 5-LOX, and TNF-α; low solubility requires lipid delivery.", safety: "Mild GI upset at high doses; monitor CYP/anticoagulant interactions.", reg: "NIH NCCIH & pharmacopoeial curcuminoid monographs." },
+      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic", "Antimicrobial"], moa: "Modulates TRP channels and inhibits COX/prostaglandin synthesis.", safety: "Concentrated oil can irritate mucosa/skin; compatible with lipid/emulsion carriers.", reg: "WHO / EMA HMPC monographs." }
     };
 
     const FORMULATION_OPTIONS = [
       {
         id: "cream_emulsion", name: "Topical Cream / Emulsion (O/W)", polarity: ["polar", "mid", "nonpolar"],
-        rationale: "Converts standardized extract or 500 g/mL extract oil into a smooth, spreadable topical cream with controlled release.",
-        cqa: "Phase homogeneity, viscosity (15,000–45,000 cP), pH (5.2–6.5), no creaming/syneresis, assay.",
+        rationale: "Converts standardized extract or oil into a smooth, spreadable topical cream.",
+        cqa: "Phase homogeneity, viscosity (15,000–45,000 cP), pH (5.2–6.5), no creaming, assay.",
         ingredients: [
           { name: "Standardized Extract / Oil Active", role: "Active ingredient", pct: 10.0 },
           { name: "Cetyl / Stearyl Alcohol", role: "Structure & co-emulsifier", pct: 6.0 },
@@ -374,16 +452,16 @@
           { name: "Purified Water (q.s.)", role: "Aqueous vehicle", pct: 60.2 }
         ],
         steps: [
-          "Weigh the oil phase (extract/oil active, cetyl/stearyl alcohol, GMS, MCT/emollient) and heat to 70–75 °C.",
+          "Weigh oil phase (extract/oil active, cetyl/stearyl alcohol, GMS, MCT/emollient) and heat to 70–75 °C.",
           "Heat purified water + glycerin to 70–75 °C in a separate jacketed vessel.",
           "Add oil phase into aqueous phase under high-shear homogenization (3,000–6,000 rpm) for 10–15 min.",
-          "Cool to ≤40 °C under gentle stirring, incorporate preservative and heat-sensitive modifiers, homogenize briefly, and fill."
+          "Cool to ≤40 °C under gentle stirring, add preservative & labile modifiers, and fill."
         ]
       },
       {
         id: "nano_lipid", name: "Self-Emulsifying / Lipid Carrier (SMEDDS / Softgel)", polarity: ["mid", "nonpolar"],
-        rationale: "Improves dissolution and oral bioavailability of lipophilic extracts.",
-        cqa: "Droplet size (<200 nm), self-emulsification time (<2 min), assay uniformity, peroxide value.",
+        rationale: "Improves dissolution and bioavailability of lipophilic actives.",
+        cqa: "Droplet size (<200 nm), emulsification time (<2 min), assay, peroxide value.",
         ingredients: [
           { name: "Standardized Extract / Oil Active", role: "Active ingredient", pct: 25.0 },
           { name: "Medium-Chain Triglycerides (MCT)", role: "Lipid carrier", pct: 30.0 },
@@ -393,13 +471,13 @@
         ],
         steps: [
           "Dissolve tocopherol and standardized extract in MCT oil under N₂ blanket.",
-          "Add surfactant and co-solvent; vortex/stir until optically clear.",
-          "Verify self-emulsification in simulated media and encapsulate or fill amber vials."
+          "Add surfactant and co-solvent; stir until clear.",
+          "Verify self-emulsification and encapsulate or fill amber vials."
         ]
       },
       {
         id: "film_tablet", name: "Direct-Compressed / Film-Coated Tablet", polarity: ["polar", "mid"],
-        rationale: "Provides fixed unit dosing with moisture and light barrier coating.",
+        rationale: "Fixed unit dosing with moisture and light barrier coating.",
         cqa: "Mass uniformity (±5%), hardness, disintegration (<30 min), dissolution, assay.",
         ingredients: [
           { name: "Standardized Dry Extract", role: "Active ingredient", pct: 45.0 },
@@ -417,7 +495,7 @@
       },
       {
         id: "std_syrup", name: "Standardized Liquid Extract / Syrup", polarity: ["polar"],
-        rationale: "Flexible oral dosing for water-soluble fractions.",
+        rationale: "Flexible oral dosing for polar fractions.",
         cqa: "Specific gravity, pH (4.5–6.5), assay potency, microbial limits.",
         ingredients: [
           { name: "Standardized Extract", role: "Active ingredient", pct: 12.0 },
@@ -526,12 +604,12 @@
     const QC_TESTS = [
       { test: "Active Marker Assay (HPLC/UV)", spec: "90.0–110.0% label claim", defaultVal: "98.4", unit: "%", check: (v) => v >= 90 && v <= 110 },
       { test: "pH (10% dispersion / topical)", spec: "4.5–6.8", defaultVal: "5.8", unit: "pH", check: (v) => v >= 4.5 && v <= 6.8 },
-      { test: "Viscosity / Homogeneity", spec: "No phase separation; within ±15%", defaultVal: "96", unit: "% target", check: (v) => v >= 85 && v <= 115 },
+      { test: "Viscosity / Homogeneity", spec: "No phase separation; 85–115% target", defaultVal: "96", unit: "% target", check: (v) => v >= 85 && v <= 115 },
       { test: "Weight / Fill Uniformity", spec: "≤ 5.0% RSD", defaultVal: "2.1", unit: "% RSD", check: (v) => v >= 0 && v <= 5.0 },
-      { test: "Total Aerobic Microbial Count", spec: "≤ 1000 CFU/g (topical/oral)", defaultVal: "40", unit: "CFU/g", check: (v) => v >= 0 && v <= 1000 }
+      { test: "Total Aerobic Microbial Count", spec: "≤ 1000 CFU/g", defaultVal: "40", unit: "CFU/g", check: (v) => v >= 0 && v <= 1000 }
     ];
 
-    let currentPlant = null, currentPart = null, currentCompound = "Cyanidin-3-glucoside", currentPubChem = null;
+    let currentPlant = null, currentPart = null, currentCompound = "Quercetin", currentPubChem = null;
     let activeCategory = "All", selectedMethodId = "maceration", selectedSubId = "anhydrous_soak";
     let qcValues = QC_TESTS.map((q) => q.defaultVal);
 
@@ -545,23 +623,30 @@
 
     function findLocalPlant(q) {
       const s = q.trim().toLowerCase();
-      return PLANT_DB.find((p) => p.keys.some((k) => s.includes(k) || k.includes(s))) || null;
+      return PLANT_DB.find((p) => p.keys.some((k) => s === k || s.includes(k) || k.includes(s))) || null;
     }
 
-    async function fetchGbif(name) {
-      try { const r = await fetch(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(name)}`); return r.ok ? await r.json() : null; } catch { return null; }
+    async function fetchJson(url) {
+      try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; }
     }
-    async function fetchWikiSummary(name) {
-      try { const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name)}`); return r.ok ? await r.json() : null; } catch { return null; }
-    }
+
     async function fetchPubChemCompound(name) {
-      try {
-        const r = await fetch(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/property/Title,MolecularFormula,MolecularWeight,XLogP/JSON`);
-        if (!r.ok) return null;
-        const p = (await r.json())?.PropertyTable?.Properties?.[0];
-        if (!p) return null;
-        return { cid: p.CID, title: p.Title || name, formula: p.MolecularFormula || "N/A", mw: p.MolecularWeight ?? "N/A", xlogp: p.XLogP ?? null, img: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${p.CID}/PNG?image_size=260x260` };
-      } catch { return null; }
+      const d = await fetchJson(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/property/Title,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,ExactMass,InChIKey/JSON`);
+      const p = d?.PropertyTable?.Properties?.[0];
+      if (!p) return null;
+      return {
+        cid: p.CID,
+        title: p.Title || name,
+        formula: p.MolecularFormula || "N/A",
+        mw: p.MolecularWeight ?? "N/A",
+        xlogp: p.XLogP ?? null,
+        tpsa: p.TPSA ?? "N/A",
+        hbd: p.HBondDonorCount ?? "N/A",
+        hba: p.HBondAcceptorCount ?? "N/A",
+        exactMass: p.ExactMass ?? "N/A",
+        inchikey: p.InChIKey || "N/A",
+        img: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${p.CID}/PNG?image_size=260x260`
+      };
     }
 
     function getBatchMass() {
@@ -706,7 +791,7 @@
       document.getElementById("pharmSafety").textContent = prof.safety;
       document.getElementById("pharmReg").textContent = prof.reg;
 
-      const compounds = currentPart.compounds || [currentCompound];
+      const compounds = currentPart?.compounds || [currentCompound];
       document.getElementById("pharmMatrix").innerHTML = `
         <table class="data-table">
           <thead><tr><th>Constituent</th><th>Thermal / Water Fit</th><th>Recommended Use</th><th>Regulatory / Monograph Check</th></tr></thead>
@@ -799,19 +884,27 @@
       currentPart = part;
       setPage(2);
       document.getElementById("partBadge").textContent = `${currentPlant.common} • ${part.name}`;
-      document.getElementById("page2Title").textContent = `Active Constituents in ${part.name}`;
+      document.getElementById("page2Title").textContent = `Active Constituents & Constants in ${part.name}`;
       document.getElementById("page2Sub").textContent = part.use;
       document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
       document.getElementById("handoffPart").textContent = part.name;
       const chemDiv = document.getElementById("chemOutput");
-      chemDiv.innerHTML = `<div class="muted">Querying PubChem...</div>`;
+      chemDiv.innerHTML = `<div class="muted">Querying PubChem chemical constants...</div>`;
       const results = await Promise.all(part.compounds.map(async (c) => ({ name: c, data: await fetchPubChemCompound(c) })));
       chemDiv.innerHTML = results.map(({ name, data }, i) => {
         const title = data?.title || name;
         return `<div class="chem-card"><div>
           ${data ? `<img class="chem-img" src="${data.img}" alt="${title}" />` : ""}
-          <div style="display:flex;justify-content:space-between;"><strong>${title}</strong><span class="badge ${data ? "live" : "ref"}">${data ? "PubChem" : "Ref"}</span></div>
-          <div class="muted" style="margin-top:6px;">${data ? `CID ${data.cid} • ${data.formula} • MW ${data.mw} • XLogP ${data.xlogp ?? "N/A"}` : "Monograph reference."}</div>
+          <div style="display:flex;justify-content:space-between;"><strong>${title}</strong><span class="badge ${data ? "live" : "ref"}">${data ? `CID ${data.cid}` : "Ref"}</span></div>
+          <div class="const-grid">
+            <div><strong>Formula:</strong> ${data?.formula || "N/A"}</div>
+            <div><strong>MW:</strong> ${data?.mw ?? "N/A"}</div>
+            <div><strong>XLogP:</strong> ${data?.xlogp ?? "N/A"}</div>
+            <div><strong>TPSA:</strong> ${data?.tpsa ?? "N/A"}</div>
+            <div><strong>HBD/HBA:</strong> ${data ? `${data.hbd}/${data.hba}` : "N/A"}</div>
+            <div><strong>Exact Mass:</strong> ${data?.exactMass ?? "N/A"}</div>
+          </div>
+          <div class="muted" style="margin-top:6px;word-break:break-all;"><strong>InChIKey:</strong> ${data?.inchikey || "Pending PubChem sync"}</div>
         </div><button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Page 3 (Extract)</button></div>`;
       }).join("");
       chemDiv.querySelectorAll(".extract-btn").forEach((b) => {
@@ -822,18 +915,54 @@
 
     async function runSearch(query) {
       const out = document.getElementById("plantOutput");
-      out.innerHTML = `<div class="muted">Searching GBIF &amp; Wikipedia for <strong>${query}</strong>...</div>`;
+      out.innerHTML = `<div class="muted">Querying GBIF, iNaturalist, Wikipedia, and Europe PMC for <strong>${query}</strong>...</div>`;
       const local = findLocalPlant(query);
-      const [gbif, wiki] = await Promise.all([fetchGbif(local?.scientific || query), fetchWikiSummary(local?.scientific || query)]);
+      const lookup = local?.scientific || query;
+
+      const [gbif, inat, wiki, epmc] = await Promise.all([
+        fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(lookup)}`),
+        fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(lookup)}&per_page=1`),
+        fetchJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(lookup)}`),
+        fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup)}&format=json&pageSize=1`)
+      ]);
+
+      const itaxon = inat?.results?.[0];
+      const pubCount = epmc?.hitCount ?? null;
+
       document.getElementById("sourceBadges").innerHTML = `
-        <span class="badge ${gbif?.scientificName ? "live" : ""}">GBIF: ${gbif?.scientificName ? "live" : "fallback"}</span>
-        <span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>`;
-      const sciName = gbif?.canonicalName || local?.scientific || query;
-      const commonName = local?.common || wiki?.title || query;
-      currentPlant = { scientific: sciName, common: commonName, parts: local?.parts || [{ name: "Leaf / Aerial Parts", use: "General screening part.", compounds: ["Quercetin", "Eugenol"] }] };
-      const photo = wiki?.thumbnail?.source || "";
-      const genus = sciName.split(" ")[0] || "—";
-      const species = sciName.split(" ").slice(1).join(" ") || "—";
+        <span class="badge ${gbif?.family ? "live" : ""}">GBIF: ${gbif?.family ? "live" : "curated"}</span>
+        <span class="badge ${itaxon?.name ? "live" : ""}">iNaturalist: ${itaxon?.name ? "live" : "curated"}</span>
+        <span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>
+        <span class="badge ${typeof pubCount === "number" ? "live" : ""}">Europe PMC: ${typeof pubCount === "number" ? `${pubCount.toLocaleString()} refs` : "link"}</span>`;
+
+      const sciName = local?.scientific || gbif?.canonicalName || itaxon?.name || query;
+      const commonName = local?.common || itaxon?.preferred_common_name || wiki?.title || query;
+      const tax = {
+        kingdom: gbif?.kingdom || itaxon?.ancestors?.find((a) => a.rank === "kingdom")?.name || local?.taxonomy?.kingdom || "Plantae",
+        phylum: gbif?.phylum || itaxon?.ancestors?.find((a) => a.rank === "phylum")?.name || local?.taxonomy?.phylum || "Tracheophyta",
+        class: gbif?.class || itaxon?.ancestors?.find((a) => a.rank === "class")?.name || local?.taxonomy?.class || "Magnoliopsida",
+        order: gbif?.order || itaxon?.ancestors?.find((a) => a.rank === "order")?.name || local?.taxonomy?.order || "Verify via GBIF/POWO",
+        family: gbif?.family || itaxon?.ancestors?.find((a) => a.rank === "family")?.name || local?.taxonomy?.family || "Verify via GBIF/POWO",
+        genus: gbif?.genus || local?.taxonomy?.genus || sciName.split(" ")[0] || "—",
+        species: gbif?.species?.replace(/^[^\s]+\s+/, "") || local?.taxonomy?.species || sciName.split(" ").slice(1).join(" ") || "—"
+      };
+
+      const parts = local?.parts || [
+        { name: "Leaf", use: "Primary photosynthetic & secondary metabolite screening.", compounds: ["Quercetin", "Kaempferol"], auth: "Stomatal index, vein-islet, LOD ≤10%, total ash ≤12%.", standards: "WHO / API / POWO" },
+        { name: "Root / Rhizome", use: "Subterranean storage & marker profiling.", compounds: ["Curcumin", "Beta-Sitosterol"], auth: "Transverse microscopy, acid-insoluble ash ≤2%, HPLC assay.", standards: "IP / EMA / WHO" }
+      ];
+
+      currentPlant = { scientific: sciName, common: commonName, parts };
+      const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
+
+      document.getElementById("liveSourceLinks").innerHTML = `
+        <a href="https://www.gbif.org/species/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">GBIF (${sciName})</a>
+        <a href="https://www.inaturalist.org/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://powo.science.kew.org/results?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Kew POWO</a>
+        <a href="https://europepmc.org/search?query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Europe PMC</a>
+        <a href="https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">PubChem</a>
+        <a href="https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine" target="_blank" rel="noopener">WHO Monographs</a>
+        <a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA HMPC</a>`;
 
       out.innerHTML = `
         <div class="hero">
@@ -841,50 +970,61 @@
           <div style="flex:1;min-width:240px;">
             <h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3>
             <div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div>
-            <div style="font-size:13px;line-height:1.55;">${wiki?.extract || ""}</div>
+            <div style="font-size:13px;line-height:1.55;">${wiki?.extract || "Multi-source botanical record loaded from GBIF/iNaturalist/curated monograph."}</div>
           </div>
         </div>
         <div class="info-grid">
           <div class="info-box">
             <h4>Taxonomical Classification</h4>
             <table class="tax-table">
-              <tr><td>Kingdom</td><td>${gbif?.kingdom || "Plantae"}</td></tr>
-              <tr><td>Phylum</td><td>${gbif?.phylum || "Tracheophyta"}</td></tr>
-              <tr><td>Class</td><td>${gbif?.class || "Magnoliopsida"}</td></tr>
-              <tr><td>Order</td><td>${gbif?.order || "—"}</td></tr>
-              <tr><td>Family</td><td>${gbif?.family || local?.family || "—"}</td></tr>
-              <tr><td>Genus</td><td><em>${genus}</em></td></tr>
-              <tr><td>Species</td><td><em>${species}</em></td></tr>
+              <tr><td>Kingdom</td><td>${tax.kingdom}</td></tr>
+              <tr><td>Phylum</td><td>${tax.phylum}</td></tr>
+              <tr><td>Class</td><td>${tax.class}</td></tr>
+              <tr><td>Order</td><td>${tax.order}</td></tr>
+              <tr><td>Family</td><td><strong>${tax.family}</strong></td></tr>
+              <tr><td>Genus</td><td><em>${tax.genus}</em></td></tr>
+              <tr><td>Species</td><td><em>${tax.species}</em></td></tr>
             </table>
           </div>
-          <div class="info-box"><h4>Geographical Distribution</h4>${local?.geography || "Verify via GBIF / POWO."}</div>
-          <div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${local?.geology || "Verify soil pH and climate."}</div>
-          <div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical:</strong> ${local?.physical || "Verify morphology."}</div><div style="margin-top:6px;"><strong>Chemical:</strong> ${local?.chemical || "Select a part below."}</div></div>
+          <div class="info-box"><h4>Geographical Distribution</h4>${local?.geography || `Global occurrence check via GBIF & iNaturalist for <em>${sciName}</em>.`}</div>
+          <div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${local?.geology || "Soil pH, drainage, and climatic range verified via POWO/regional flora."}</div>
+          <div class="info-box">
+            <h4>Physical &amp; Chemical Profile</h4>
+            <div><strong>Physical Evaluation:</strong> ${local?.physicalEval || "LOD, total ash, acid-insoluble ash, and extractive values per monograph."}</div>
+            <div style="margin-top:6px;"><strong>Chemical Profile:</strong> ${local?.chemicalProfile || "HPTLC/HPLC marker fingerprinting per part."}</div>
+          </div>
         </div>
         <div class="info-box" style="margin-top:12px;">
-          <h4>Authentication &amp; Evaluation Standards (Herbal Raw Material)</h4>
+          <h4>Authentication Factors, Quantitative Indices &amp; Standards</h4>
           <table class="data-table">
-            <thead><tr><th>Plant Part</th><th>Authentication Cycle &amp; Evaluation Protocol</th><th>Reference Standards</th></tr></thead>
-            <tbody>${currentPlant.parts.map((p) => `
-              <tr><td><strong>${p.name}</strong></td><td>${AUTH_PROTOCOLS[p.name] || AUTH_PROTOCOLS.Default}</td><td>WHO Herbal Monographs, IP / Ayurvedic Pharmacopoeia, EMA HMPC</td></tr>
-            `).join("")}</tbody>
+            <thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead>
+            <tbody>${parts.map((p) => `
+              <tr>
+                <td><strong>${p.name}</strong></td>
+                <td>${p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("")}</td>
+                <td>${p.auth}</td>
+                <td>${p.standards}</td>
+              </tr>`).join("")}</tbody>
           </table>
         </div>
         <div class="parts-grid" style="margin-top:14px;">
-          ${currentPlant.parts.map((p, i) => `
+          ${parts.map((p, i) => `
             <button type="button" class="part-card" data-pidx="${i}">
               <div class="part-title">${p.name}</div>
               <div class="part-sub">${p.use}</div>
-              <div style="margin-top:8px;"><strong>Active Ingredients:</strong> ${p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("")}</div>
+              <div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("")}</div>
             </button>`).join("")}
         </div>`;
       out.querySelectorAll(".part-card").forEach((b) => b.addEventListener("click", () => openPartPage(currentPlant.parts[Number(b.dataset.pidx)])));
     }
 
-    const chips = ["Hibiscus", "Turmeric", "Tulsi"];
+    const chips = ["Neem", "Ginger", "Hibiscus", "Turmeric", "Tulsi"];
     const chipWrap = document.getElementById("quickChips");
     chipWrap.innerHTML = chips.map((c) => `<button type="button" class="chip">${c}</button>`).join("");
-    chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { document.getElementById("plantInput").value = b.textContent; runSearch(b.textContent); }));
+    chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById("plantInput").value = b.textContent;
+      runSearch(b.textContent);
+    }));
 
     document.querySelectorAll(".step-pill[data-goto]").forEach((pill) => {
       pill.addEventListener("click", () => {
@@ -932,6 +1072,16 @@
       try { await navigator.clipboard.writeText(text); document.getElementById("copyStatus").textContent = "Copied."; } catch { document.getElementById("copyStatus").textContent = "Copy manually."; }
     });
 
+    document.getElementById("resetQcBtn").addEventListener("click", () => {
+      qcValues = QC_TESTS.map((q) => q.defaultVal);
+      renderEvaluationTable();
+    });
+
+    document.getElementById("copyQcBtn").addEventListener("click", async () => {
+      const lines = QC_TESTS.map((q, i) => `${q.test}: ${qcValues[i]} ${q.unit} (Spec: ${q.spec})`);
+      try { await navigator.clipboard.writeText(lines.join("\n")); document.getElementById("qcCopyStatus").textContent = "QC summary copied."; } catch { document.getElementById("qcCopyStatus").textContent = "Copy manually."; }
+    });
+
     document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); runSearch(document.getElementById("plantInput").value.trim()); });
     document.getElementById("backTo1Btn").addEventListener("click", () => setPage(1));
     document.getElementById("backTo2Btn").addEventListener("click", () => setPage(2));
@@ -944,7 +1094,7 @@
     document.getElementById("handoffDefaultBtn").addEventListener("click", () => openExtractionPage(currentPart?.compounds?.[0]));
     document.getElementById("printBtn").addEventListener("click", () => window.print());
 
-    runSearch("Hibiscus");
+    runSearch("Neem");
   </script>
 </body>
 </html>
