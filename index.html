@@ -46,6 +46,7 @@
     .chem-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
     .chem-img { width: 100%; height: 150px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; }
     .const-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; font-size: 12px; margin-top: 8px; background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .activity-box { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid #99f6e4; font-size: 12px; line-height: 1.45; color: #0f172a; }
     .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
     .method-card { text-align: left; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; }
     .method-card.selected { border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 1px #0f766e; }
@@ -233,8 +234,18 @@
       <h3 style="margin:0 0 4px;">Formulation Recommendations &amp; Batch Preparation Procedure</h3>
       <div class="muted" id="formSub"></div>
       <div class="row" style="margin-top:12px;">
+        <label class="muted">Formulation Class:
+          <select id="formClassSelect" style="padding:6px 10px;">
+            <option value="All">All Classes (30+ Forms)</option>
+            <option value="Topical">Topical / Cosmetic</option>
+            <option value="Oral Solid">Oral Solid</option>
+            <option value="Oral Liquid">Oral Liquid</option>
+            <option value="Lipid / Advanced">Lipid / Advanced</option>
+            <option value="Specialty">Specialty / Hygiene</option>
+          </select>
+        </label>
         <label class="muted">Dosage Form:
-          <select id="dosageFormSelect" style="min-width:280px;"></select>
+          <select id="dosageFormSelect" style="min-width:300px;"></select>
         </label>
         <label class="muted">Extract / Oil Input (g or mL):
           <input id="extractInputQty" type="number" min="50" max="50000" step="50" value="500" style="width:130px;padding:6px 10px;" />
@@ -242,6 +253,7 @@
         <button type="button" class="chip" data-fpreset="500">500 g/mL</button>
         <button type="button" class="chip" data-fpreset="1000">1000 g/mL</button>
       </div>
+      <div id="suitableFormsBanner" class="alert-box ok" style="margin-top:10px;"></div>
       <div class="info-grid" style="margin-top:12px;">
         <div class="info-box"><h4>Rationale &amp; Stability Match</h4><div id="formRationale"></div></div>
         <div class="info-box"><h4>Target Batch Yield &amp; Concentration</h4><div id="formYield"></div></div>
@@ -271,6 +283,10 @@
       <div class="muted" id="evalSub"></div>
       <span class="muted" id="qcCopyStatus"></span>
       <div id="evalSummaryBanner" class="alert-box ok" style="margin-top:10px;"></div>
+      <div class="info-box" style="margin-top:12px;">
+        <h4>Formulation-Specific Evaluation Tests, Procedure &amp; Quality Standards</h4>
+        <div id="evalStandardsWrap"></div>
+      </div>
       <div class="info-box" style="margin-top:12px;">
         <h4>Interactive QC Test Results (Adjust Observed Values to Simulate Pass/Fail)</h4>
         <div id="evalTableWrap"></div>
@@ -424,93 +440,91 @@
     ];
 
     const COMPOUND_PROFILES = {
-      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"], moa: "Stabilizes mast cells, scavenges ROS, and inhibits PI3K/MAPK and COX/LOX pathways.", safety: "Generally well-tolerated; compatible with lipid and hydroalcoholic systems; check high-dose efflux checks.", reg: "Compendial flavonol reference; verify assay % and excipient solubility." },
-      "nimbin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antipyretic", "Antimicrobial"], moa: "Modulates macrophage activation and suppresses pro-inflammatory cytokine release.", safety: "Avoid prolonged high-temperature steam exposure; evaluate hepatic/oral dose limits.", reg: "Ethnobotanical & API limonoid monograph reference." },
-      "azadirachtin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antifeedant", "Insect-growth regulator", "Bioactive screening"], moa: "Disrupts ecdysone neuroendocrine signaling and inhibits midgut peristalsis.", safety: "Thermolabile and UV-sensitive; store cold and protected from light.", reg: "Technical/agro-botanical & regulatory registration rules apply (not for unverified human dosing)." },
-      "salannin": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Bioactive limonoid", "Antimicrobial screening"], moa: "Tetranortriterpenoid interaction with lipid interfaces and cellular signaling.", safety: "Lipophilic; prefer cold/supercritical or oil-phase extraction.", reg: "Literature & seed-oil profiling reference." },
-      "gedunin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Hsp90 modulator", "Anti-inflammatory screening"], moa: "Interacts with molecular chaperone pathways in preclinical models.", safety: "Requires purified analytical verification before any formulation claim.", reg: "Research monograph reference." },
-      "gingerol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antiemetic", "Anti-inflammatory", "Thermogenic"], moa: "Antagonizes 5-HT3 receptors, activates TRPV1, and inhibits COX-2/PGE2 synthesis.", safety: "Dehydrates to shogaol above 80–100 °C; compatible with lipid/SMEDDS carriers.", reg: "WHO, USP, EMA HMPC ginger monographs." },
-      "shogaol": { heat: false, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Anti-inflammatory", "Analgesic"], moa: "Stronger NF-κB and COX-2 suppression than parent gingerol in vitro.", safety: "More pungent/irritating on mucosa; control ratio vs. 6-gingerol.", reg: "HPLC gingerol:shogaol ratio specification." },
-      "zingiberene": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Carminative"], moa: "Sesquiterpene volatile fraction supporting GI motility and radical scavenging.", safety: "Susceptible to oxidation; use N₂ headspace or tocopherol.", reg: "Essential oil / ISO monograph reference." },
-      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"], moa: "Scavenges ROS, downregulates NF-κB, and supports endothelial nitric oxide.", safety: "Degrades above pH 6 or under UV/heat; use acidified aqueous or encapsulated matrices.", reg: "Botanical/supplement monograph reference." },
-      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"], moa: "Inhibits IKK/NF-κB, COX-2, 5-LOX, and TNF-α; low solubility requires lipid delivery.", safety: "Mild GI upset at high doses; monitor CYP/anticoagulant interactions.", reg: "NIH NCCIH & pharmacopoeial curcuminoid monographs." },
-      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic", "Antimicrobial"], moa: "Modulates TRP channels and inhibits COX/prostaglandin synthesis.", safety: "Concentrated oil can irritate mucosa/skin; compatible with lipid/emulsion carriers.", reg: "WHO / EMA HMPC monographs." }
+      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"], bodyEffect: "Neutralizes free radicals in tissues, inhibits mast-cell histamine release, and lowers COX/LOX & NF-κB inflammatory signaling.", moa: "Stabilizes mast cells, scavenges ROS, and inhibits PI3K/MAPK and COX/LOX pathways.", safety: "Generally well-tolerated; compatible with lipid and hydroalcoholic systems; check high-dose efflux checks.", reg: "Compendial flavonol reference; verify assay % and excipient solubility." },
+      "nimbin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antipyretic", "Antimicrobial"], bodyEffect: "Reduces macrophage cytokine release, lowers fever/inflammation response, and curbs microbial growth.", moa: "Modulates macrophage activation and suppresses pro-inflammatory cytokine release.", safety: "Avoid prolonged high-temperature steam exposure; evaluate hepatic/oral dose limits.", reg: "Ethnobotanical & API limonoid monograph reference." },
+      "azadirachtin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antifeedant", "Insect-growth regulator", "Bioactive screening"], bodyEffect: "Acts as a potent botanical tetranortriterpenoid with endocrine/feeding-deterrent activity; primarily studied in agro-botanical & screening contexts.", moa: "Disrupts ecdysone neuroendocrine signaling and inhibits midgut peristalsis.", safety: "Thermolabile and UV-sensitive; store cold and protected from light.", reg: "Technical/agro-botanical & regulatory registration rules apply (not for unverified human dosing)." },
+      "salannin": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Bioactive limonoid", "Antimicrobial screening"], bodyEffect: "Lipophilic limonoid supporting surface antimicrobial & bioactive screening profiles.", moa: "Tetranortriterpenoid interaction with lipid interfaces and cellular signaling.", safety: "Lipophilic; prefer cold/supercritical or oil-phase extraction.", reg: "Literature & seed-oil profiling reference." },
+      "gedunin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Hsp90 modulator", "Anti-inflammatory screening"], bodyEffect: "Modulates chaperone-assisted stress proteins and inflammatory mediators in preclinical models.", moa: "Interacts with molecular chaperone pathways in preclinical models.", safety: "Requires purified analytical verification before any formulation claim.", reg: "Research monograph reference." },
+      "gingerol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antiemetic", "Anti-inflammatory", "Thermogenic"], bodyEffect: "Blocks gut 5-HT3 nausea signaling, activates TRPV1 warmth receptors, and curbs prostaglandin synthesis.", moa: "Antagonizes 5-HT3 receptors, activates TRPV1, and inhibits COX-2/PGE2 synthesis.", safety: "Dehydrates to shogaol above 80–100 °C; compatible with lipid/SMEDDS carriers.", reg: "WHO, USP, EMA HMPC ginger monographs." },
+      "shogaol": { heat: false, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Anti-inflammatory", "Analgesic"], bodyEffect: "Stronger NF-κB and COX-2 suppression than parent gingerol with heightened sensory pungency.", moa: "Stronger NF-κB and COX-2 suppression than parent gingerol in vitro.", safety: "More pungent/irritating on mucosa; control ratio vs. 6-gingerol.", reg: "HPLC gingerol:shogaol ratio specification." },
+      "zingiberene": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Carminative"], bodyEffect: "Supports GI gas relief and reduces oxidative stress in volatile fractions.", moa: "Sesquiterpene volatile fraction supporting GI motility and radical scavenging.", safety: "Susceptible to oxidation; use N₂ headspace or tocopherol.", reg: "Essential oil / ISO monograph reference." },
+      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"], bodyEffect: "Scavenges vascular ROS, supports nitric-oxide vasodilation, and tempers endothelial inflammation.", moa: "Scavenges ROS, downregulates NF-κB, and supports endothelial nitric oxide.", safety: "Degrades above pH 6 or under UV/heat; use acidified aqueous or encapsulated matrices.", reg: "Botanical/supplement monograph reference." },
+      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"], bodyEffect: "Suppresses NF-κB, COX-2, 5-LOX, and TNF-α pathways to reduce tissue inflammation and oxidative stress.", moa: "Inhibits IKK/NF-κB, COX-2, 5-LOX, and TNF-α; low solubility requires lipid delivery.", safety: "Mild GI upset at high doses; monitor CYP/anticoagulant interactions.", reg: "NIH NCCIH & pharmacopoeial curcuminoid monographs." },
+      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic", "Antimicrobial"], bodyEffect: "Desensitizes local pain nerves (TRPV1/TRP), lowers COX prostaglandins, and disrupts microbial membranes.", moa: "Modulates TRP channels and inhibits COX/prostaglandin synthesis.", safety: "Concentrated oil can irritate mucosa/skin; compatible with lipid/emulsion carriers.", reg: "WHO / EMA HMPC monographs." }
     };
 
     const FORMULATION_OPTIONS = [
-      {
-        id: "cream_emulsion", name: "Topical Cream / Emulsion (O/W)", polarity: ["polar", "mid", "nonpolar"],
-        rationale: "Converts standardized extract or oil into a smooth, spreadable topical cream.",
-        cqa: "Phase homogeneity, viscosity (15,000–45,000 cP), pH (5.2–6.5), no creaming, assay.",
-        ingredients: [
-          { name: "Standardized Extract / Oil Active", role: "Active ingredient", pct: 10.0 },
-          { name: "Cetyl / Stearyl Alcohol", role: "Structure & co-emulsifier", pct: 6.0 },
-          { name: "Glyceryl Monostearate (SE)", role: "Primary O/W emulsifier", pct: 4.0 },
-          { name: "Liquid Paraffin / MCT Oil", role: "Lipophilic emollient phase", pct: 14.0 },
-          { name: "Glycerin", role: "Humectant", pct: 5.0 },
-          { name: "Phenoxyethanol / Parabens", role: "Preservative system", pct: 0.8 },
-          { name: "Purified Water (q.s.)", role: "Aqueous vehicle", pct: 60.2 }
-        ],
-        steps: [
-          "Weigh oil phase (extract/oil active, cetyl/stearyl alcohol, GMS, MCT/emollient) and heat to 70–75 °C.",
-          "Heat purified water + glycerin to 70–75 °C in a separate jacketed vessel.",
-          "Add oil phase into aqueous phase under high-shear homogenization (3,000–6,000 rpm) for 10–15 min.",
-          "Cool to ≤40 °C under gentle stirring, add preservative & labile modifiers, and fill."
-        ]
-      },
-      {
-        id: "nano_lipid", name: "Self-Emulsifying / Lipid Carrier (SMEDDS / Softgel)", polarity: ["mid", "nonpolar"],
-        rationale: "Improves dissolution and bioavailability of lipophilic actives.",
-        cqa: "Droplet size (<200 nm), emulsification time (<2 min), assay, peroxide value.",
-        ingredients: [
-          { name: "Standardized Extract / Oil Active", role: "Active ingredient", pct: 25.0 },
-          { name: "Medium-Chain Triglycerides (MCT)", role: "Lipid carrier", pct: 30.0 },
-          { name: "Polysorbate 80 / Kolliphor", role: "Surfactant", pct: 33.0 },
-          { name: "Ethanol / Propylene Glycol", role: "Co-solvent", pct: 11.5 },
-          { name: "DL-Alpha-Tocopherol", role: "Antioxidant", pct: 0.5 }
-        ],
-        steps: [
-          "Dissolve tocopherol and standardized extract in MCT oil under N₂ blanket.",
-          "Add surfactant and co-solvent; stir until clear.",
-          "Verify self-emulsification and encapsulate or fill amber vials."
-        ]
-      },
-      {
-        id: "film_tablet", name: "Direct-Compressed / Film-Coated Tablet", polarity: ["polar", "mid"],
-        rationale: "Fixed unit dosing with moisture and light barrier coating.",
-        cqa: "Mass uniformity (±5%), hardness, disintegration (<30 min), dissolution, assay.",
-        ingredients: [
-          { name: "Standardized Dry Extract", role: "Active ingredient", pct: 45.0 },
-          { name: "Microcrystalline Cellulose (Avicel)", role: "Diluent / binder", pct: 35.0 },
-          { name: "Croscarmellose Sodium", role: "Superdisintegrant", pct: 6.0 },
-          { name: "Colloidal Silicon Dioxide", role: "Glidant", pct: 1.5 },
-          { name: "Magnesium Stearate", role: "Lubricant", pct: 1.5 },
-          { name: "Moisture-Barrier Film Coat", role: "Protective coating", pct: 11.0 }
-        ],
-        steps: [
-          "Screen dry extract and excipients through #40 mesh; blend in V-blender.",
-          "Add lubricant for 2–3 min and compress on rotary tablet press.",
-          "Apply aqueous film coat at 50–60 °C inlet air and perform IPC checks."
-        ]
-      },
-      {
-        id: "std_syrup", name: "Standardized Liquid Extract / Syrup", polarity: ["polar"],
-        rationale: "Flexible oral dosing for polar fractions.",
-        cqa: "Specific gravity, pH (4.5–6.5), assay potency, microbial limits.",
-        ingredients: [
-          { name: "Standardized Extract", role: "Active ingredient", pct: 12.0 },
-          { name: "Sucrose / Sorbitol Solution", role: "Sweetener / viscosity base", pct: 55.0 },
-          { name: "Citric Acid Buffer", role: "pH stabilizer", pct: 0.5 },
-          { name: "Sodium Benzoate / Potassium Sorbate", role: "Preservative", pct: 0.2 },
-          { name: "Purified Water (q.s.)", role: "Vehicle", pct: 32.3 }
-        ],
-        steps: [
-          "Dissolve sweeteners and buffer in warm purified water, then cool.",
-          "Incorporate standardized extract and preservative under gentle mixing.",
-          "Filter, verify volume/pH, and fill amber glass bottles."
-        ]
-      }
+      // Topical / Cosmetic
+      { id: "cream_emulsion", cls: "Topical", qcGroup: "topical_semisolid", name: "Topical Cream / Emulsion (O/W)", polarity: ["polar", "mid", "nonpolar"], rationale: "Smooth, spreadable O/W cream for active delivery.", cqa: "Viscosity 15,000–45,000 cP, pH 5.2–6.5, no phase separation.", ingredients: [{ name: "Standardized Extract / Oil Active", role: "Active", pct: 10 }, { name: "Cetyl/Stearyl Alcohol", role: "Co-emulsifier", pct: 6 }, { name: "GMS SE", role: "Emulsifier", pct: 4 }, { name: "MCT / Paraffin", role: "Oil phase", pct: 14 }, { name: "Glycerin", role: "Humectant", pct: 5 }, { name: "Preservative", role: "Preservative", pct: 0.8 }, { name: "Purified Water", role: "Vehicle", pct: 60.2 }], steps: ["Heat oil phase & water phase to 70–75 °C.", "Homogenize at 3,000–6,000 rpm.", "Cool to ≤40 °C, add preservative, fill."] },
+      { id: "w_o_cream", cls: "Topical", qcGroup: "topical_semisolid", name: "Cold Cream / W/O Emulsion", polarity: ["mid", "nonpolar"], rationale: "Occlusive barrier cream for dry/compromised skin.", cqa: "Water-in-oil stability, occlusivity, pH/assay.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10 }, { name: "Beeswax", role: "Structurant", pct: 12 }, { name: "Mineral / MCT Oil", role: "Oil phase", pct: 32 }, { name: "Borax / Sorbitan", role: "Emulsifier", pct: 4 }, { name: "Purified Water", role: "Vehicle", pct: 42 }], steps: ["Melt waxes & oil at 75 °C.", "Warm aqueous phase to 75 °C.", "Shear-mix until cooled."] },
+      { id: "ointment_hydrocarbon", cls: "Topical", qcGroup: "topical_semisolid", name: "Hydrocarbon Ointment", polarity: ["nonpolar", "mid"], rationale: "Anhydrous occlusive base protecting water-sensitive actives.", cqa: "Cone penetration, extrusion, assay.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10 }, { name: "White Petrolatum", role: "Base", pct: 75 }, { name: "Microcrystalline Wax", role: "Stiffener", pct: 15 }], steps: ["Melt base at 65–70 °C.", "Cool to 45 °C and fold in active.", "Fill tubes."] },
+      { id: "hydrogel_topical", cls: "Topical", qcGroup: "topical_semisolid", name: "Hydrogel / Carbomer Gel", polarity: ["polar", "mid"], rationale: "Non-greasy cooling gel for polar/water-compatible actives.", cqa: "pH 5.5–7.0, clarity, spreadability.", ingredients: [{ name: "Extract", role: "Active", pct: 8 }, { name: "Carbopol 940", role: "Gelling agent", pct: 1.2 }, { name: "Glycerin", role: "Humectant", pct: 10 }, { name: "TEA / Buffer", role: "Neutralizer", pct: 0.8 }, { name: "Water", role: "Vehicle", pct: 80 }], steps: ["Disperse polymer in water.", "Add humectant & active.", "Neutralize to form gel."] },
+      { id: "emulgel", cls: "Topical", qcGroup: "topical_semisolid", name: "Emulgel (Gel + Emulsion)", polarity: ["mid", "nonpolar"], rationale: "Combines lipid solubilization with gel aesthetics.", cqa: "Globule size, viscosity, drug release.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10 }, { name: "Polysorbate 80", role: "Surfactant", pct: 5 }, { name: "HPMC / Carbomer", role: "Gelling", pct: 2 }, { name: "Water", role: "Vehicle", pct: 83 }], steps: ["Prepare emulsion.", "Blend into hydrated gel base.", "Deaerate and pack."] },
+      { id: "face_serum", cls: "Topical", qcGroup: "liquid_prep", name: "Botanical Face Serum", polarity: ["polar", "mid"], rationale: "Lightweight high-potency serum.", cqa: "Viscosity, clarity, microbial limits.", ingredients: [{ name: "Extract", role: "Active", pct: 10 }, { name: "Propanediol", role: "Solvent", pct: 15 }, { name: "Xanthan Gum", role: "Rheology", pct: 0.5 }, { name: "Preservative", role: "Preservative", pct: 1 }, { name: "Water", role: "Vehicle", pct: 73.5 }], steps: ["Hydrate gum.", "Blend actives & preservative.", "Filter and bottle."] },
+      { id: "body_lotion", cls: "Topical", qcGroup: "topical_semisolid", name: "Pourable Body Lotion", polarity: ["polar", "mid", "nonpolar"], rationale: "Low-viscosity daily skin lotion.", cqa: "Pourability, pH 5.0–6.5, stability.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10 }, { name: "Stearic Acid", role: "Emulsifier", pct: 4 }, { name: "Glycerin", role: "Humectant", pct: 6 }, { name: "Water", role: "Vehicle", pct: 80 }], steps: ["Heat oil/water phases.", "Emulsify & cool under mixing.", "Pack in bottles."] },
+      { id: "herbal_soap_bar", cls: "Topical", qcGroup: "soap_hygiene", name: "Herbal Bath Soap Bar", polarity: ["nonpolar", "mid"], rationale: "Cleansing bar incorporating botanical actives.", cqa: "Free alkali ≤0.1%, foam height, TFM.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10 }, { name: "Soap Noodle Base", role: "Surfactant base", pct: 86 }, { name: "Glycerin", role: "Moisturizer", pct: 4 }], steps: ["Mix noodles with active at ≤45 °C.", "Plod & extrude.", "Stamp and cure."] },
+      { id: "herbal_shampoo", cls: "Topical", qcGroup: "soap_hygiene", name: "Herbal Shampoo", polarity: ["polar", "mid"], rationale: "Scalp-cleansing surfactant system with botanicals.", cqa: "pH 5.0–6.5, foam retention, viscosity.", ingredients: [{ name: "Extract", role: "Active", pct: 10 }, { name: "SLES / APG Surfactant", role: "Cleanser", pct: 25 }, { name: "Cocamidopropyl Betaine", role: "Co-surfactant", pct: 8 }, { name: "Water", role: "Vehicle", pct: 57 }], steps: ["Blend surfactants & water.", "Add botanical extract & adjust pH.", "Deaerate and fill."] },
+      { id: "hair_oil", cls: "Topical", qcGroup: "lipid_prep", name: "Medicated Hair Oil", polarity: ["nonpolar", "mid"], rationale: "Lipophilic scalp nourishment oil.", cqa: "Peroxide value, viscosity, clarity.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 20 }, { name: "Sesame / Coconut Oil", role: "Carrier oil", pct: 79.5 }, { name: "Tocopherol", role: "Antioxidant", pct: 0.5 }], steps: ["Blend carrier & active under N₂.", "Filter through 1 µm.", "Fill amber bottles."] },
+      { id: "lip_balm", cls: "Topical", qcGroup: "topical_semisolid", name: "Herbal Lip Balm Stick", polarity: ["nonpolar", "mid"], rationale: "Molded wax stick for lip protection.", cqa: "Melting point 55–65 °C, payoff.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 15 }, { name: "Beeswax", role: "Structurant", pct: 25 }, { name: "Shea / Castor Oil", role: "Base", pct: 60 }], steps: ["Melt waxes & oils.", "Pour into molds at 60 °C.", "Cool and cap."] },
+      { id: "clay_mask", cls: "Topical", qcGroup: "topical_semisolid", name: "Botanical Clay Mask", polarity: ["polar", "mid"], rationale: "Adsorptive kaolin/bentonite mask.", cqa: "Moisture, spreadability, microbial limits.", ingredients: [{ name: "Extract", role: "Active", pct: 10 }, { name: "Kaolin Clay", role: "Adsorbent", pct: 35 }, { name: "Glycerin", role: "Humectant", pct: 10 }, { name: "Water", role: "Vehicle", pct: 45 }], steps: ["Blend dry clays.", "Add humectant & extract.", "Homogenize and pack."] },
+      // Oral Solid
+      { id: "film_tablet", cls: "Oral Solid", qcGroup: "oral_solid", name: "Direct-Compressed Film Tablet", polarity: ["polar", "mid"], rationale: "Accurate unit dose with moisture coat.", cqa: "Hardness, DT <30 min, assay 90–110%.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 45 }, { name: "MCC", role: "Diluent", pct: 35 }, { name: "Croscarmellose", role: "Disintegrant", pct: 6 }, { name: "Mg Stearate", role: "Lubricant", pct: 1.5 }, { name: "Film Coat", role: "Coating", pct: 12.5 }], steps: ["Blend powders.", "Compress tablets.", "Film coat and inspect."] },
+      { id: "hard_capsule", cls: "Oral Solid", qcGroup: "oral_solid", name: "Hard Gelatin / HPMC Capsule", polarity: ["polar", "mid"], rationale: "Masks bitter taste without compression heat.", cqa: "Weight variation, dissolution, assay.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 60 }, { name: "MCC / Starch", role: "Diluent", pct: 38 }, { name: "Talc", role: "Glidant", pct: 2 }], steps: ["Blend & sieve.", "Fill capsules.", "Polish and check weight."] },
+      { id: "effervescent_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Effervescent Tablet", polarity: ["polar"], rationale: "Rapid dispersion in water.", cqa: "Effervescence time <3 min, pH.", ingredients: [{ name: "Extract", role: "Active", pct: 20 }, { name: "Citric Acid", role: "Acid", pct: 25 }, { name: "Sodium Bicarbonate", role: "Base", pct: 35 }, { name: "Mannitol", role: "Filler", pct: 20 }], steps: ["Low-RH granulation.", "Compress.", "Moisture-proof foil pack."] },
+      { id: "chewable_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Chewable Tablet", polarity: ["polar", "mid"], rationale: "Palatable oral chewable unit.", cqa: "Friability, hardness, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 25 }, { name: "Mannitol", role: "Sweetener", pct: 65 }, { name: "PVP Binder", role: "Binder", pct: 8 }, { name: "Mg Stearate", role: "Lubricant", pct: 2 }], steps: ["Granulate.", "Compress.", "Pack."] },
+      { id: "herbal_lozenge", cls: "Oral Solid", qcGroup: "oral_solid", name: "Medicated Throat Lozenge", polarity: ["polar", "mid"], rationale: "Slow buccal dissolution.", cqa: "Dissolution time, hardness.", ingredients: [{ name: "Extract", role: "Active", pct: 15 }, { name: "Isomalt / Sucrose", role: "Base", pct: 80 }, { name: "Menthol / Flavor", role: "Flavor", pct: 5 }], steps: ["Cook base.", "Add active & flavor.", "Deposit and cool."] },
+      { id: "granules_sachet", cls: "Oral Solid", qcGroup: "oral_solid", name: "Oral Granules / Sachet", polarity: ["polar", "mid"], rationale: "High-dose reconstitutable granules.", cqa: "Mesh size, moisture, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 40 }, { name: "Maltodextrin", role: "Carrier", pct: 55 }, { name: "Flavor/Sweetener", role: "Palatability", pct: 5 }], steps: ["Wet/dry granulate.", "Dry to LOD <5%.", "Fill sachets."] },
+      { id: "sr_matrix_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Sustained-Release Matrix Tablet", polarity: ["polar", "mid"], rationale: "Extended release via HPMC matrix.", cqa: "Dissolution profile, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 35 }, { name: "HPMC K100M", role: "Matrix", pct: 45 }, { name: "MCC", role: "Filler", pct: 18 }, { name: "Mg Stearate", role: "Lubricant", pct: 2 }], steps: ["Blend polymer & active.", "Compress.", "QC dissolution."] },
+      { id: "sublingual_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Sublingual Tablet", polarity: ["mid"], rationale: "Rapid mucosal uptake bypassing first-pass.", cqa: "Disintegration <60 s, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 20 }, { name: "Mannitol", role: "Diluent", pct: 74 }, { name: "Crospovidone", role: "Disintegrant", pct: 5 }, { name: "Lubricant", role: "Lubricant", pct: 1 }], steps: ["Dry blend.", "Low-force compression.", "Blister pack."] },
+      // Oral Liquid
+      { id: "std_syrup", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Standardized Syrup", polarity: ["polar"], rationale: "Sweetened oral liquid for polar actives.", cqa: "Specific gravity, pH, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 12 }, { name: "Sucrose/Sorbitol", role: "Base", pct: 55 }, { name: "Buffer/Preservative", role: "Stabilizer", pct: 0.7 }, { name: "Water", role: "Vehicle", pct: 32.3 }], steps: ["Dissolve base.", "Add extract & preservative.", "Filter and bottle."] },
+      { id: "suspension_oral", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Oral Suspension", polarity: ["mid", "nonpolar"], rationale: "Dispersed insoluble actives for oral dosing.", cqa: "Redispersibility, sedimentation volume.", ingredients: [{ name: "Extract", role: "Active", pct: 15 }, { name: "Xanthan Gum", role: "Suspending", pct: 0.6 }, { name: "Sorbitol", role: "Vehicle", pct: 30 }, { name: "Water", role: "Vehicle", pct: 54.4 }], steps: ["Hydrate gum.", "Disperse active.", "Homogenize and fill."] },
+      { id: "tincture_drops", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Hydroalcoholic Tincture / Drops", polarity: ["mid", "nonpolar"], rationale: "Concentrated dropper dosing.", cqa: "Alcohol %, marker assay.", ingredients: [{ name: "Extract", role: "Active", pct: 30 }, { name: "Ethanol/Water", role: "Menstruum", pct: 70 }], steps: ["Macerate/dissolve.", "Polish filter.", "Fill dropper vials."] },
+      { id: "elixir_oral", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Botanical Elixir", polarity: ["polar", "mid"], rationale: "Clear hydro-glycolic oral liquid.", cqa: "Clarity, assay, pH.", ingredients: [{ name: "Extract", role: "Active", pct: 15 }, { name: "Glycerin/Ethanol", role: "Co-solvent", pct: 35 }, { name: "Water", role: "Vehicle", pct: 50 }], steps: ["Mix solvents.", "Dissolve active.", "Filter and bottle."] },
+      // Lipid / Advanced
+      { id: "nano_lipid", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "SMEDDS / Lipid Carrier", polarity: ["mid", "nonpolar"], rationale: "Boosts bioavailability of lipophilic actives.", cqa: "Droplet <200 nm, assay.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 25 }, { name: "MCT Oil", role: "Carrier", pct: 30 }, { name: "Polysorbate 80", role: "Surfactant", pct: 33 }, { name: "Co-solvent", role: "Co-solvent", pct: 11.5 }, { name: "Tocopherol", role: "Antioxidant", pct: 0.5 }], steps: ["Dissolve in oil.", "Add surfactant.", "Encapsulate or vial."] },
+      { id: "softgel_fill", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "Softgel Lipid Fill", polarity: ["nonpolar", "mid"], rationale: "Hermetic soft capsule for oils.", cqa: "Leaker test, fill weight.", ingredients: [{ name: "Oil Active", role: "Active", pct: 50 }, { name: "Soy/Sunflower Oil", role: "Carrier", pct: 49 }, { name: "Tocopherol", role: "Antioxidant", pct: 1 }], steps: ["Blend oil.", "Deaerate.", "Encapsulate."] },
+      { id: "nLC_dispersion", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "Nanostructured Lipid Carrier (NLC)", polarity: ["mid", "nonpolar"], rationale: "Solid+liquid lipid matrix for controlled release.", cqa: "Z-average, PDI, EE%.", ingredients: [{ name: "Active", role: "Active", pct: 10 }, { name: "Glyceryl Behenate", role: "Solid lipid", pct: 15 }, { name: "MCT", role: "Liquid lipid", pct: 10 }, { name: "Poloxamer", role: "Surfactant", pct: 5 }, { name: "Water", role: "Phase", pct: 60 }], steps: ["Melt lipids.", "High-pressure homogenize.", "Cool to form NLC."] },
+      { id: "liposome_gel", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "Liposomal Delivery System", polarity: ["polar", "mid"], rationale: "Phospholipid vesicles for targeted uptake.", cqa: "Vesicle size, entrapment.", ingredients: [{ name: "Active", role: "Active", pct: 10 }, { name: "Phosphatidylcholine", role: "Lipid", pct: 15 }, { name: "Cholesterol", role: "Stabilizer", pct: 3 }, { name: "Buffer", role: "Medium", pct: 72 }], steps: ["Hydrate lipid film.", "Extrude/sonicate.", "QC size."] },
+      // Specialty / Hygiene
+      { id: "transdermal_patch", cls: "Specialty", qcGroup: "topical_semisolid", name: "Transdermal Matrix Patch", polarity: ["mid", "nonpolar"], rationale: "Steady percutaneous delivery.", cqa: "Flux, peel adhesion, assay.", ingredients: [{ name: "Active", role: "Active", pct: 15 }, { name: "Acrylic/PSA Matrix", role: "Adhesive", pct: 75 }, { name: "Permeation Enhancer", role: "Enhancer", pct: 10 }], steps: ["Cast adhesive film.", "Dry solvent.", "Die-cut and pouch."] },
+      { id: "suppository_base", cls: "Specialty", qcGroup: "lipid_prep", name: "Suppository / Pessary", polarity: ["mid", "nonpolar"], rationale: "Rectal/vaginal localized delivery.", cqa: "Softening time, mass.", ingredients: [{ name: "Active", role: "Active", pct: 10 }, { name: "Witepsol / Cocoa Butter", role: "Base", pct: 90 }], steps: ["Melt base.", "Disperse active.", "Mold and chill."] },
+      { id: "mouthwash_rinse", cls: "Specialty", qcGroup: "liquid_prep", name: "Herbal Mouthwash / Rinse", polarity: ["polar", "mid"], rationale: "Oral antimicrobial rinse.", cqa: "pH 5.5–7.0, microbial limits.", ingredients: [{ name: "Extract", role: "Active", pct: 5 }, { name: "Poloxamer", role: "Solubilizer", pct: 2 }, { name: "Glycerin", role: "Humectant", pct: 10 }, { name: "Water", role: "Vehicle", pct: 83 }], steps: ["Solubilize.", "Add flavor/buffer.", "Filter and bottle."] },
+      { id: "herbal_toothpaste", cls: "Specialty", qcGroup: "topical_semisolid", name: "Herbal Toothpaste", polarity: ["polar", "mid"], rationale: "Abrasive + botanical gum care paste.", cqa: "Abrasion, foam, pH.", ingredients: [{ name: "Extract", role: "Active", pct: 5 }, { name: "Hydrated Silica", role: "Abrasive", pct: 20 }, { name: "Sorbitol", role: "Humectant", pct: 40 }, { name: "SLS", role: "Surfactant", pct: 2 }, { name: "Water", role: "Vehicle", pct: 33 }], steps: ["Disperse silica.", "Blend active & SLS.", "Deaerate and tube."] },
+      { id: "dusting_powder", cls: "Specialty", qcGroup: "oral_solid", name: "Medicated Dusting Powder", polarity: ["polar", "nonpolar"], rationale: "Dry topical moisture-absorbing powder.", cqa: "Fineness, caking, microbial.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 15 }, { name: "Talc / Corn Starch", role: "Carrier", pct: 83 }, { name: "Zinc Stearate", role: "Lubricant", pct: 2 }], steps: ["Mill & sieve.", "Tumble blend.", "Fill perforated tins."] }
     ];
+
+    const EVAL_PROTOCOLS = {
+      topical_semisolid: [
+        { test: "pH Determination", method: "Digital pH meter on 10% aqueous dispersion at 25 °C", req: "5.0–7.0 (skin-compatible)" },
+        { test: "Viscosity & Rheology", method: "Brookfield viscometer (spindle/rpm per monograph)", req: "Within ±15% of target; shear-thinning" },
+        { test: "Spreadability", method: "Parallel glass-plate slip diameter test", req: "Uniform spread without grittiness" },
+        { test: "Phase Separation / Centrifugation", method: "3,000 rpm for 30 min", req: "No oil/water separation or creaming" },
+        { test: "Assay & Microbial Limits", method: "HPLC/UV marker assay + TAMC/TYMC", req: "Assay 90–110%; TAMC ≤1000 CFU/g" }
+      ],
+      soap_hygiene: [
+        { test: "Total Fatty Matter (TFM) / Surfactant Assay", method: "Acid-splitting / gravimetric or HPLC", req: "Meets soap/syndet grade spec" },
+        { test: "Free Alkali / pH", method: "Titrimetric free alkali & 1%–10% solution pH", req: "Free alkali ≤0.1%; shampoo pH 5.0–6.5" },
+        { test: "Foam Height & Retention", method: "Ross-Miles / cylinder shake test", req: "Consistent lather & stability" },
+        { test: "Moisture & Microbial Limits", method: "LOD oven/KF + plate count", req: "Controlled moisture; no pathogens" }
+      ],
+      oral_solid: [
+        { test: "Weight Variation & Content Uniformity", method: "USP/IP analytical balance (20 units)", req: "Within ±5%–7.5% limits" },
+        { test: "Hardness & Friability", method: "Monsanto/Erweka tester + Roche friabilator", req: "Friability ≤1.0% (uncoated)" },
+        { test: "Disintegration & Dissolution", method: "USP Apparatus I/II + HPLC/UV", req: "DT per monograph; Q ≥75–80%" },
+        { test: "Assay & Residual Solvents", method: "HPLC/GC headspace", req: "Assay 90–110%; ICH Q3C pass" }
+      ],
+      liquid_prep: [
+        { test: "Specific Gravity & pH", method: "Pycnometer & calibrated pH meter", req: "Within ±0.02–0.05 of target" },
+        { test: "Clarity / Sedimentation Volume", method: "Visual/turbidity & graduated cylinder", req: "No precipitation; F ≥0.9 (suspensions)" },
+        { test: "Assay & Preservative Efficacy", method: "HPLC + USP <51> challenge test", req: "Assay 90–110%; passes bioburden" }
+      ],
+      lipid_prep: [
+        { test: "Droplet / Particle Size & PDI", method: "DLS (Zetasizer)", req: "SMEDDS <200 nm; PDI <0.3" },
+        { test: "Peroxide & Acid Value", method: "Iodometric/titrimetric lipid QC", req: "Low oxidation; meets shelf spec" },
+        { test: "Assay & Self-Emulsification", method: "HPLC + visual dispersion time", req: "Rapid emulsification; 90–110% assay" }
+      ]
+    };
 
     const EXTRACTION_METHODS = [
       {
@@ -805,15 +819,27 @@
         </table>`;
     }
 
+    function populateDosageSelect() {
+      const cls = document.getElementById("formClassSelect").value;
+      const polarity = inferPolarity(currentPubChem?.xlogp);
+      const filtered = cls === "All" ? FORMULATION_OPTIONS : FORMULATION_OPTIONS.filter((f) => f.cls === cls);
+      const sel = document.getElementById("dosageFormSelect");
+      const prev = sel.value;
+      sel.innerHTML = filtered.map((f) => {
+        const rec = f.polarity.includes(polarity);
+        return `<option value="${f.id}">[${f.cls}] ${f.name}${rec ? " ★ Suitable" : ""}</option>`;
+      }).join("");
+      const suitable = FORMULATION_OPTIONS.filter((f) => f.polarity.includes(polarity)).slice(0, 6).map((f) => f.name);
+      document.getElementById("suitableFormsBanner").innerHTML =
+        `<strong>Suitability Advisory (${currentCompound} • ${polarity}):</strong> Most suitable options include <strong>${suitable.join(", ")}</strong>. Total catalog: <strong>${FORMULATION_OPTIONS.length}</strong> formulations.`;
+      const nextId = filtered.some((f) => f.id === prev) ? prev : (filtered.find((f) => f.polarity.includes(polarity)) || filtered[0]).id;
+      sel.value = nextId;
+      renderFormulation(nextId);
+    }
+
     function openPage5() {
       setPage(5);
-      const polarity = inferPolarity(currentPubChem?.xlogp);
-      const sel = document.getElementById("dosageFormSelect");
-      sel.innerHTML = FORMULATION_OPTIONS.map((f) => `<option value="${f.id}">${f.name}${f.polarity.includes(polarity) ? " (Recommended)" : ""}</option>`).join("");
-      const best = FORMULATION_OPTIONS.find((f) => f.polarity.includes(polarity)) || FORMULATION_OPTIONS[0];
-      sel.value = best.id;
-      renderFormulation(best.id);
-      sel.onchange = () => renderFormulation(sel.value);
+      populateDosageSelect();
     }
 
     function renderFormulation(id) {
@@ -845,6 +871,12 @@
       setPage(6);
       const f = FORMULATION_OPTIONS.find((x) => x.id === document.getElementById("dosageFormSelect")?.value) || FORMULATION_OPTIONS[0];
       document.getElementById("evalSub").textContent = `${currentPlant.common} (${currentPlant.scientific}) • ${currentPart.name} • ${currentCompound} • ${f.name}`;
+      const tests = EVAL_PROTOCOLS[f.qcGroup] || EVAL_PROTOCOLS.topical_semisolid;
+      document.getElementById("evalStandardsWrap").innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Evaluation Test</th><th>How to Perform (Procedure)</th><th>Quality Standard / Requirement</th></tr></thead>
+          <tbody>${tests.map((t) => `<tr><td><strong>${t.test}</strong></td><td>${t.method}</td><td>${t.req}</td></tr>`).join("")}</tbody>
+        </table>`;
       renderEvaluationTable();
     }
 
@@ -886,13 +918,15 @@
       document.getElementById("partBadge").textContent = `${currentPlant.common} • ${part.name}`;
       document.getElementById("page2Title").textContent = `Active Constituents & Constants in ${part.name}`;
       document.getElementById("page2Sub").textContent = part.use;
-      document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
-      document.getElementById("handoffPart").textContent = part.name;
       const chemDiv = document.getElementById("chemOutput");
       chemDiv.innerHTML = `<div class="muted">Querying PubChem chemical constants...</div>`;
       const results = await Promise.all(part.compounds.map(async (c) => ({ name: c, data: await fetchPubChemCompound(c) })));
       chemDiv.innerHTML = results.map(({ name, data }, i) => {
         const title = data?.title || name;
+        const prof = COMPOUND_PROFILES[name.toLowerCase()] || COMPOUND_PROFILES[title.toLowerCase()];
+        const activityText = prof
+          ? `<strong>Body Activity:</strong> ${prof.bodyEffect} <div style="margin-top:4px;">${prof.activities.map((a) => `<span class="badge live">${a}</span>`).join("")}</div>`
+          : `<strong>Body Activity:</strong> Botanical constituent under screening; review pharmacology &amp; PubChem bioassays on Page 4.`;
         return `<div class="chem-card"><div>
           ${data ? `<img class="chem-img" src="${data.img}" alt="${title}" />` : ""}
           <div style="display:flex;justify-content:space-between;"><strong>${title}</strong><span class="badge ${data ? "live" : "ref"}">${data ? `CID ${data.cid}` : "Ref"}</span></div>
@@ -905,6 +939,7 @@
             <div><strong>Exact Mass:</strong> ${data?.exactMass ?? "N/A"}</div>
           </div>
           <div class="muted" style="margin-top:6px;word-break:break-all;"><strong>InChIKey:</strong> ${data?.inchikey || "Pending PubChem sync"}</div>
+          <div class="activity-box">${activityText}</div>
         </div><button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Page 3 (Extract)</button></div>`;
       }).join("");
       chemDiv.querySelectorAll(".extract-btn").forEach((b) => {
@@ -953,6 +988,7 @@
       ];
 
       currentPlant = { scientific: sciName, common: commonName, parts };
+      document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
       const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
 
       document.getElementById("liveSourceLinks").innerHTML = `
@@ -1015,7 +1051,11 @@
               <div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("")}</div>
             </button>`).join("")}
         </div>`;
-      out.querySelectorAll(".part-card").forEach((b) => b.addEventListener("click", () => openPartPage(currentPlant.parts[Number(b.dataset.pidx)])));
+      out.querySelectorAll(".part-card").forEach((b) => b.addEventListener("click", () => {
+        const picked = currentPlant.parts[Number(b.dataset.pidx)];
+        document.getElementById("handoffPart").textContent = picked.name;
+        openPartPage(picked);
+      }));
     }
 
     const chips = ["Neem", "Ginger", "Hibiscus", "Turmeric", "Tulsi"];
@@ -1049,6 +1089,8 @@
       renderFormulation(document.getElementById("dosageFormSelect").value);
     }));
 
+    document.getElementById("formClassSelect").addEventListener("change", populateDosageSelect);
+    document.getElementById("dosageFormSelect").addEventListener("change", (e) => renderFormulation(e.target.value));
     document.getElementById("extractInputQty").addEventListener("input", () => renderFormulation(document.getElementById("dosageFormSelect").value));
 
     ["batchMassGrams", "sensHeat", "sensWater", "sensOil", "polaritySelect", "onlyCompatibleToggle"].forEach((id) => {
