@@ -1,909 +1,538 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PhytoFormulate Studio</title>
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="PhytoFormulate" />
-  <title>PhytoFormulate Studio — Complete 6-Page Intelligence Suite</title>
-  <link id="pwaManifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22PhytoFormulate%20Studio%22%2C%22short_name%22%3A%22PhytoFormulate%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%230f766e%22%7D" />
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
-    button { background: #fff; cursor: pointer; font-weight: 600; }
-    button.primary { background: #0f766e; color: #fff; border: none; }
-    button.primary:hover { background: #115e59; }
-    button.back-btn { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-    button.chip { background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; font-size: 13px; padding: 6px 11px; }
-    button.chip.active { background: #0f766e; color: #fff; border-color: #0f766e; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; background: #f1f5f9; margin-right: 6px; margin-bottom: 4px; color: #334155; }
-    .badge.live { background: #dcfce7; color: #166534; font-weight: 700; }
-    .badge.ref { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
-    .badge.cat { background: #fef3c7; color: #92400e; font-weight: 600; }
-    .badge.fit-best { background: #0f766e; color: #fff; font-weight: 700; }
-    .badge.fit-ok { background: #dcfce7; color: #166534; font-weight: 700; }
-    .badge.fit-warn { background: #fef3c7; color: #92400e; font-weight: 700; }
-    .badge.fit-no { background: #fee2e2; color: #991b1b; font-weight: 700; }
-    .stepper { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .step-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #475569; cursor: pointer; }
-    .step-pill.active { background: #0f766e; color: #fff; }
-    .hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 12px; }
-    .plant-img { width: 175px; height: 175px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0; background: #f1f5f9; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
-    .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
-    .info-box h4 { margin: 0 0 6px; font-size: 13px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }
-    .tax-table, .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
-    .tax-table td { padding: 3px 0; border-bottom: 1px solid #e2e8f0; }
-    .tax-table td:first-child { color: #64748b; width: 42%; }
-    .data-table th, .data-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
-    .data-table th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: #334155; }
-    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
-    .part-card { text-align: left; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: 0.15s; }
-    .part-card:hover { border-color: #0f766e; background: #f0fdfa; }
-    .part-title { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .part-sub { font-size: 12px; color: #475569; margin-top: 4px; }
-    .chem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
-    .chem-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-    .chem-img { width: 100%; height: 150px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; }
-    .const-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; font-size: 12px; margin-top: 8px; background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .activity-box { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid #99f6e4; font-size: 12px; line-height: 1.45; color: #0f172a; }
-    .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    .method-card { text-align: left; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; }
-    .method-card.selected { border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 1px #0f766e; }
-    .method-card.blocked { opacity: 0.78; border-style: dashed; }
-    .alert-box { border-radius: 10px; padding: 12px; font-size: 13px; margin-top: 10px; border: 1px solid #fca5a5; background: #fef2f2; color: #7f1d1d; }
-    .alert-box.warn { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
-    .alert-box.ok { border-color: #86efac; background: #f0fdf4; color: #14532d; }
-    .sop-list { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.75; }
-    .sop-list li { margin-bottom: 8px; }
-    .source-links a { font-size: 12px; color: #1d4ed8; text-decoration: none; margin-right: 12px; }
-    .source-links a:hover { text-decoration: underline; }
-    .muted { color: #64748b; font-size: 13px; }
-    @media print {
-      .no-print, button, #quickChips, #categoryFilters, #subOptionWrap { display: none !important; }
-      body { background: #fff; }
-      .card { border: none; box-shadow: none; padding: 8px 0; }
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
     }
-    @media (max-width: 640px) {
-      .row { flex-direction: column; align-items: stretch; }
-      input, select, button { width: 100%; }
-      .plant-img { width: 100%; height: 210px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 18px; color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    nav button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main { max-width: 1120px; margin: 18px auto; padding: 0 14px 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input, select, button.primary {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    input { flex: 1; min-width: 220px; }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+      margin: 2px 4px 2px 0;
+    }
+    .badge.live { background: var(--accent-soft); color: #115e59; }
+    .badge.ref { background: #e0f2fe; color: #075985; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hero { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+    .plant-img {
+      width: 132px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e2e8f0;
+      border: 1px solid var(--line);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .info-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fcfdfd;
+    }
+    .info-box h4 { margin: 0 0 8px; font-size: 14px; color: var(--accent); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    .tax-table { min-width: 0; }
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .part-card {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .part-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .part-sub { font-size: 13px; color: var(--muted); }
+    .notice {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .links a {
+      display: inline-block;
+      margin: 2px 8px 2px 0;
+      font-size: 13px;
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:flex-start;">
-        <div>
-          <h2 style="margin:0;">PhytoFormulate Studio</h2>
-          <div class="muted">6-Stage Medicinal Plant &rarr; Constituents &rarr; Extraction &rarr; Pharmacology &rarr; Formulation &rarr; Evaluation</div>
-        </div>
-        <div class="row no-print">
-          <button type="button" class="chip" id="installPwaBtn" style="display:none;">Install Mobile App</button>
-          <div class="stepper">
-            <span class="step-pill active" data-goto="1" id="st1">1. Plant</span>
-            <span class="step-pill" data-goto="2" id="st2">2. Constituents</span>
-            <span class="step-pill" data-goto="3" id="st3">3. Extraction</span>
-            <span class="step-pill" data-goto="4" id="st4">4. Activity</span>
-            <span class="step-pill" data-goto="5" id="st5">5. Formulation</span>
-            <span class="step-pill" data-goto="6" id="st6">6. Evaluation</span>
-          </div>
-        </div>
-      </div>
-      <div id="pwaInstallHint" class="muted no-print" style="margin-top:6px;display:none;"></div>
-      <div class="source-links no-print" style="margin-top:8px;" id="liveSourceLinks">
-        <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF Taxonomy</a>
-        <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>
-        <a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Kew POWO</a>
-        <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem</a>
-        <a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a>
-        <a href="https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine" target="_blank" rel="noopener">WHO Monographs</a>
-        <a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA HMPC</a>
-        <a href="https://www.nccih.nih.gov/" target="_blank" rel="noopener">NIH NCCIH</a>
-      </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">PhytoFormulate Studio</div>
+      <nav id="navTabs">
+        <button data-page="1" class="active">1. Plant</button>
+        <button data-page="2">2. Constituents</button>
+        <button data-page="3">3. Extraction</button>
+        <button data-page="4">4. Pharmacology</button>
+        <button data-page="5">5. Formulation</button>
+        <button data-page="6">6. Evaluation</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      Research &amp; educational botanical formulation studio. Uncurated species show verified taxonomy/API links and mark part chemistry as pending monograph verification instead of guessing.
     </div>
 
-    <!-- PAGE 1 -->
-    <div class="card" id="page1">
-      <form id="searchForm" class="row">
-        <input id="plantInput" type="text" value="Neem" placeholder="Enter vernacular, common, or scientific name (e.g. Neem, Ginger, Hibiscus, Turmeric, Tulsi)..." style="flex:1;min-width:220px;" required />
-        <button class="primary" type="submit">Search Multi-Source Registry</button>
-      </form>
-      <div class="row" style="margin-top:10px;" id="quickChips"></div>
-      <div id="sourceBadges" style="margin-top:10px;"></div>
-      <div id="plantOutput" style="margin-top:10px;"></div>
-    </div>
-
-    <!-- PAGE 2 -->
-    <div class="card" id="page2" style="display:none;">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-        <button type="button" class="back-btn" id="backTo1Btn">&larr; Back to Plant Overview (Page 1)</button>
-        <span class="badge ref" id="partBadge">Part</span>
+    <section id="page-1" class="page active card">
+      <h2>Stage 1 — Plant Discovery &amp; Monograph Lookup</h2>
+      <div class="search-row">
+        <input id="plantInput" type="text" placeholder="Search plant (e.g., Curcuma longa, Azadirachta indica, Moringa oleifera, Neem, Tulsi)" />
+        <button id="searchBtn" class="primary" type="button">Search</button>
       </div>
-      <h3 id="page2Title" style="margin:0 0 6px;">Active Chemical Constituents &amp; Constants</h3>
-      <div class="muted" id="page2Sub"></div>
-      <div id="chemOutput" class="chem-grid"></div>
-      <div class="info-box" style="margin-top:14px;">
-        <h4>Stage 2 Handoff</h4>
-        Selected plant: <strong id="handoffPlant">-</strong> &bull; Selected part: <strong id="handoffPart">-</strong>.
-        <div style="margin-top:10px;">
-          <button type="button" class="primary" id="handoffDefaultBtn">Proceed to Page 3 — Compatibility &amp; Extraction</button>
-        </div>
+      <div id="quickChips" style="margin-bottom:10px;"></div>
+      <div id="sourceBadges" style="margin-bottom:8px;"></div>
+      <div id="liveSourceLinks" class="links" style="margin-bottom:12px;"></div>
+      <div id="plantOutput"></div>
+      <div class="muted" style="margin-top:12px;">
+        Active handoff: <strong id="handoffPlant">None</strong> · Part: <strong id="handoffPart">None</strong>
       </div>
-    </div>
+    </section>
 
-    <!-- PAGE 3 -->
-    <div class="card" id="page3" style="display:none;">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-        <button type="button" class="back-btn" id="backTo2Btn">&larr; Back to Constituents (Page 2)</button>
-        <span class="badge live" id="extractionContextBadge">Context</span>
-      </div>
-      <h3 style="margin:0 0 4px;">Isolation, Separation &amp; Extraction Studio</h3>
-      <div class="muted" id="extractionSub"></div>
+    <section id="page-2" class="page card">
+      <h2>Stage 2 — Part-Specific Constituents &amp; PubChem Lookup</h2>
+      <div id="constituentsOutput" class="muted">Select a plant and click a part card on Stage 1.</div>
+    </section>
 
-      <div class="info-box" style="margin-top:10px;">
-        <h4>Batch Scaling &amp; Sensitivity Profile</h4>
-        <div class="row" style="margin-top:6px;">
-          <label class="muted">Plant Material Mass (g):
-            <input id="batchMassGrams" type="number" min="10" max="50000" step="10" value="500" style="width:120px;padding:6px 10px;" />
-          </label>
-          <button type="button" class="chip" data-preset="500">500 g</button>
-          <button type="button" class="chip" data-preset="1000">1 kg (1000 g)</button>
-          <label class="muted"><input type="checkbox" id="sensHeat" /> Heat-sensitive</label>
-          <label class="muted"><input type="checkbox" id="sensWater" /> Water-sensitive</label>
-          <label class="muted"><input type="checkbox" id="sensOil" /> Oil / oxidation-sensitive</label>
-          <label class="muted">Polarity:
-            <select id="polaritySelect" style="padding:6px 10px;">
-              <option value="auto">Auto (PubChem XLogP)</option>
-              <option value="polar">Polar</option>
-              <option value="mid">Mid-polarity</option>
-              <option value="nonpolar">Non-polar</option>
-            </select>
-          </label>
-          <label class="muted"><input type="checkbox" id="onlyCompatibleToggle" /> Hide incompatible</label>
-        </div>
-        <div id="sensitivitySummary" class="muted" style="margin-top:6px;"></div>
-      </div>
-
-      <div id="extractionRankingBanner" class="alert-box ok" style="margin-top:10px;"></div>
-
-      <div class="row" style="margin-top:12px;" id="categoryFilters">
-        <button type="button" class="chip active" data-cat="All">All Methods</button>
-        <button type="button" class="chip" data-cat="Physical">Physical</button>
-        <button type="button" class="chip" data-cat="Chemical">Chemical / Solvent</button>
-        <button type="button" class="chip" data-cat="Mechanical">Mechanical / Assisted</button>
-      </div>
-
-      <div class="method-grid" id="methodCards"></div>
-
-      <div class="info-box" style="margin-top:12px;">
-        <h4>Extraction Method Ranking: Most Suitable vs. Suitable vs. Lower Yield vs. Not Recommended</h4>
-        <div id="extractionRankTable"></div>
-      </div>
-
-      <div id="subOptionPanel" class="info-box" style="margin-top:14px;display:none;">
-        <div class="row" style="justify-content:space-between;">
-          <div>
-            <h4 id="selectedMethodTitle" style="margin:0;">Method Details</h4>
-            <span class="badge cat" id="selectedMethodCat">Category</span>
-            <span class="badge" id="selectedFitBadge">Suitability</span>
-          </div>
-          <div id="subOptionWrap" style="min-width:240px;"></div>
-        </div>
-
-        <div id="compatibilityBanner" class="alert-box ok"></div>
-
-        <div class="info-grid" style="margin-top:12px;">
-          <div class="info-box" style="background:#fff;"><h4>Exact Chemical &amp; Solvent Quantities</h4><div id="sopReagents"></div></div>
-          <div class="info-box" style="background:#fff;"><h4>Equipment &amp; Temperature / Pressure</h4><div id="sopParams"></div></div>
-          <div class="info-box" style="background:#fff;"><h4>Selectivity &amp; QC Notes</h4><div id="sopNotes"></div></div>
-        </div>
-
-        <div class="info-box" style="background:#fff;margin-top:12px;">
-          <h4>Step-by-Step Scaled Isolation &amp; Extraction SOP</h4>
-          <ol class="sop-list" id="sopSteps"></ol>
-        </div>
-
-        <div class="row" style="margin-top:12px;">
-          <button type="button" class="back-btn" id="copySopBtn">Copy Scaled SOP</button>
-          <button type="button" class="primary" id="toPage4Btn">Proceed to Page 4 — Pharmacology &amp; Activity &rarr;</button>
-          <span class="muted" id="copyStatus"></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAGE 4 -->
-    <div class="card" id="page4" style="display:none;">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-        <button type="button" class="back-btn" id="backTo3Btn">&larr; Back to Extraction SOP (Page 3)</button>
-        <span class="badge ref" id="pharmBadge">Bioactivity</span>
-      </div>
-      <h3 id="pharmTitle" style="margin:0 0 4px;">Pharmacological Properties &amp; Therapeutic Profile</h3>
-      <div class="muted" id="pharmSub"></div>
-      <div id="pharmActivities" style="margin-top:10px;"></div>
-      <div class="info-grid" style="margin-top:12px;">
-        <div class="info-box"><h4>Detailed Mechanism of Action</h4><div id="pharmMoa"></div></div>
-        <div class="info-box"><h4>Safety, Toxicity &amp; Compatibility</h4><div id="pharmSafety"></div></div>
-        <div class="info-box"><h4>Regulatory &amp; Monograph Standards</h4><div id="pharmReg"></div></div>
-      </div>
-      <div class="info-box" style="margin-top:12px;">
-        <h4>Ingredient-Level Compatibility &amp; Usage Matrix</h4>
-        <div id="pharmMatrix"></div>
-      </div>
-      <div class="row" style="margin-top:14px;">
-        <button type="button" class="primary" id="toPage5Btn">Proceed to Page 5 — Formulation Design &amp; Batch Recipe &rarr;</button>
-      </div>
-    </div>
-
-    <!-- PAGE 5 -->
-    <div class="card" id="page5" style="display:none;">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-        <button type="button" class="back-btn" id="backTo4Btn">&larr; Back to Pharmacology (Page 4)</button>
-        <button type="button" class="primary" id="toPage6Btn">Proceed to Page 6 — Formulation Evaluation &rarr;</button>
-      </div>
-      <h3 style="margin:0 0 4px;">Formulation Recommendations &amp; Batch Preparation Procedure</h3>
-      <div class="muted" id="formSub"></div>
-      <div class="row" style="margin-top:12px;">
-        <label class="muted">Formulation Class:
-          <select id="formClassSelect" style="padding:6px 10px;">
-            <option value="All">All Classes (30+ Forms)</option>
-            <option value="Topical">Topical / Cosmetic</option>
-            <option value="Oral Solid">Oral Solid</option>
-            <option value="Oral Liquid">Oral Liquid</option>
-            <option value="Lipid / Advanced">Lipid / Advanced</option>
-            <option value="Specialty">Specialty / Hygiene</option>
+    <section id="page-3" class="page card">
+      <h2>Stage 3 — Extraction &amp; Solvent Compatibility</h2>
+      <div class="search-row">
+        <label>Batch Mass (g): <input id="batchMassGrams" type="number" value="500" min="1" /></label>
+        <label>Extract Target (g): <input id="extractInputQty" type="number" value="50" min="1" /></label>
+        <label>Polarity:
+          <select id="polaritySelect">
+            <option value="auto">Auto (from XLogP)</option>
+            <option value="polar">Polar (Aqueous / Ethanolic)</option>
+            <option value="mid">Mid (Hydroalcoholic)</option>
+            <option value="nonpolar">Non-polar (Supercritical / Hexane)</option>
           </select>
         </label>
-        <label class="muted">Dosage Form:
-          <select id="dosageFormSelect" style="min-width:300px;"></select>
-        </label>
-        <label class="muted">Extract / Oil Input (g or mL):
-          <input id="extractInputQty" type="number" min="50" max="50000" step="50" value="500" style="width:130px;padding:6px 10px;" />
-        </label>
-        <button type="button" class="chip" data-fpreset="500">500 g/mL</button>
-        <button type="button" class="chip" data-fpreset="1000">1000 g/mL</button>
       </div>
-      <div id="suitableFormsBanner" class="alert-box ok" style="margin-top:10px;"></div>
-      <div class="info-box" style="margin-top:10px;">
-        <h4>Preparable / Next-Gen Formulations You Can Also Develop (Beyond Current Market Norms)</h4>
-        <div id="preparableFormsList"></div>
+      <div style="margin-bottom:10px;">
+        <label><input id="sensHeat" type="checkbox" /> Heat-sensitive</label>
+        <label style="margin-left:12px;"><input id="sensWater" type="checkbox" /> Hydrolysis-sensitive</label>
+        <label style="margin-left:12px;"><input id="sensOil" type="checkbox" /> Oxidation-sensitive</label>
       </div>
-      <div class="info-grid" style="margin-top:12px;">
-        <div class="info-box"><h4>Rationale &amp; Stability Match</h4><div id="formRationale"></div></div>
-        <div class="info-box"><h4>Target Batch Yield &amp; Concentration</h4><div id="formYield"></div></div>
-        <div class="info-box"><h4>Critical Quality Attributes (CQAs)</h4><div id="formCqa"></div></div>
-      </div>
-      <div class="info-box" style="margin-top:12px;">
-        <h4>Exact Formulation Quantities (Unit-Accurate: mL / g / mg)</h4>
-        <div id="formFormulaTable"></div>
-      </div>
-      <div class="info-box" style="margin-top:12px;">
-        <h4>Detailed Step-by-Step Preparation Procedure (Lab / Pilot SOP)</h4>
-        <ol class="sop-list" id="formSteps"></ol>
-      </div>
-    </div>
+      <div id="extractionOutput"></div>
+    </section>
 
-    <!-- PAGE 6 -->
-    <div class="card" id="page6" style="display:none;">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-        <button type="button" class="back-btn" id="backTo5Btn">&larr; Back to Formulation (Page 5)</button>
-        <div class="row">
-          <button type="button" class="back-btn" id="resetQcBtn">Reset QC Defaults</button>
-          <button type="button" class="back-btn" id="copyQcBtn">Copy QC Summary</button>
-          <button type="button" class="primary" id="printBtn">Print / Save Complete Monograph</button>
-        </div>
+    <section id="page-4" class="page card">
+      <h2>Stage 4 — Pharmacology &amp; Literature Screening</h2>
+      <div id="pharmaOutput" class="muted">Run a plant search on Stage 1 to inspect Europe PMC &amp; reference links.</div>
+    </section>
+
+    <section id="page-5" class="page card">
+      <h2>Stage 5 — Formulation Builder</h2>
+      <div id="formulationOutput" class="muted">Configure batch parameters on Stage 3 to draft excipient ratios.</div>
+    </section>
+
+    <section id="page-6" class="page card">
+      <h2>Stage 6 — Compendial Evaluation &amp; QC Checklist</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Test</th><th>Method</th><th>Acceptance / Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Loss on Drying (LOD)</td><td>Gravimetric (105 °C)</td><td>Per monograph / verify</td></tr>
+            <tr><td>Total Ash &amp; Acid-Insoluble Ash</td><td>Muffle furnace</td><td>Per IP / WHO / API</td></tr>
+            <tr><td>Marker Assay</td><td>HPLC / HPTLC</td><td>Part-specific reference standard</td></tr>
+          </tbody>
+        </table>
       </div>
-      <h3 style="margin:0 0 4px;">Page 6 — Formulation Evaluation &amp; Compendial QC Protocols</h3>
-      <div class="muted" id="evalSub"></div>
-      <span class="muted" id="qcCopyStatus"></span>
-      <div id="evalSummaryBanner" class="alert-box ok" style="margin-top:10px;"></div>
-      <div class="info-box" style="margin-top:12px;">
-        <h4>Formulation-Specific Evaluation Tests, Procedure &amp; Quality Standards</h4>
-        <div id="evalStandardsWrap"></div>
-      </div>
-      <div class="info-box" style="margin-top:12px;">
-        <h4>Interactive QC Test Results (Adjust Observed Values to Simulate Pass/Fail)</h4>
-        <div id="evalTableWrap"></div>
-      </div>
-      <div class="info-grid" style="margin-top:12px;">
-        <div class="info-box"><h4>Stability &amp; Shelf-Life Protocol</h4>ICH Q1A/Q1E accelerated (40 °C / 75% RH) and real-time (25–30 °C / 60% RH) sampling with assay, color shift, phase separation, and microbial tracking.</div>
-        <div class="info-box"><h4>Release &amp; Batch Disposition</h4>Lot passes only when active assay, pH/viscosity, uniformity, and microbial bioburden meet monograph limits with documented COA.</div>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    window.addEventListener("error", (e) => {
-      const box = document.getElementById("plantOutput");
-      if (box && !box.innerHTML.trim()) {
-        box.innerHTML = `<div class="alert-box">Script error: ${e.message} (line ${e.lineno})</div>`;
-      }
-    });
-
-    let deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const btn = document.getElementById("installPwaBtn");
-      if (btn) btn.style.display = "inline-block";
-    });
-    document.getElementById("installPwaBtn").addEventListener("click", async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      document.getElementById("installPwaBtn").style.display = "none";
-    });
-    if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone) {
-      const hint = document.getElementById("pwaInstallHint");
-      hint.style.display = "block";
-      hint.textContent = "iPhone/iPad: Tap Share -> Add to Home Screen to install PhytoFormulate Studio.";
-    }
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
     const PLANT_DB = [
       {
-        keys: ["neem", "azadirachta indica", "vepa", "nimba"],
-        scientific: "Azadirachta indica", common: "Neem",
-        vernacular: ["Vepa (Telugu)", "Neem (Hindi)", "Nimba (Sanskrit)"],
+        keys: ["neem", "azadirachta indica", "vepa"],
+        common: "Neem",
+        scientific: "Azadirachta indica",
+        vernacular: ["Vepa (Telugu)", "Margosa"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Sapindales", family: "Meliaceae", genus: "Azadirachta", species: "indica" },
-        geography: "Native to India and Myanmar; widely cultivated across South/Southeast Asia and arid tropics.",
-        geology: "Deep, well-drained sandy-loam to black cotton soils (pH 6.2–7.5), rainfall 400–1,200 mm.",
-        physicalEval: "Organoleptic: bitter, astringent odor. Microscopy: anomocytic stomata (SI 12–16), unicellular trichomes. LOD: ≤8.5% w/w; Total ash: ≤10.5%; Acid-insoluble ash: ≤1.5%; Alcohol-extractive: ≥14%.",
-        chemicalProfile: "Limonoids (azadirachtin, nimbin, salannin), quercetin, gedunin; HPLC/HPTLC marker fingerprinting.",
+        geography: "Indian subcontinent and tropical dry forests.",
+        geology: "Well-drained sandy loam to black cotton soil; pH 6.2–7.5.",
+        physicalEval: "LOD ≤ 8%, Total ash ≤ 10%, Acid-insoluble ash ≤ 1.5%.",
+        chemicalProfile: "Limonoids (azadirachtin, nimbin) and flavonol glycosides.",
         parts: [
-          { name: "Leaf", use: "Antimicrobial, dermatological, and antioxidant extracts.", compounds: ["Quercetin", "Nimbin", "Azadirachtin"], auth: "Stomatal index 12–16, vein-islet 18–24/mm², palisade ratio 4–6; LOD ≤8.5%, total ash ≤10.5%, acid-insoluble ash ≤1.5%, DNA barcode matK/rbcL.", standards: "WHO Vol. 3, Ayurvedic Pharmacopoeia of India (API), IP" },
-          { name: "Seed / Kernel", use: "Cold-pressed neem oil, limonoid-rich fractions, biopesticide/lipid carriers.", compounds: ["Azadirachtin", "Salannin", "Gedunin"], auth: "Acid value ≤15 mg KOH/g, peroxide value ≤10 mEq/kg, refractive index 1.461–1.470; HPLC azadirachtin A assay.", standards: "ISO / API Seed Oil Standards, EMA Reference" },
-          { name: "Stem Bark", use: "Astringent, gastroprotective, and tannin-polyphenol decoctions.", compounds: ["Nimbin", "Catechin", "Epicatechin"], auth: "Cork cells, stone-cell clusters, phloem fibers; LOD ≤10%, total ash ≤9.0%, water-soluble extractive ≥11%.", standards: "API Bark Monograph, WHO Reference" },
-          { name: "Root", use: "Root-bark triterpenoids and specialized secondary metabolite screening.", compounds: ["Gedunin", "Quercetin"], auth: "Xylem vessels + starch grains; acid-insoluble ash ≤2.0%, HPTLC triterpenoid profile.", standards: "Ethnobotanical / API Reference" }
+          { name: "Leaf", use: "Topical antimicrobial & botanical extract screening.", compounds: ["Quercetin", "Nimbin"], auth: "Stomatal index, vein-islet, HPTLC marker.", standards: "WHO / API" },
+          { name: "Seed Kernel", use: "Lipophilic oil extraction.", compounds: ["Azadirachtin"], auth: "Peroxide & acid value check.", standards: "ISO / Monograph" }
         ]
       },
       {
-        keys: ["ginger", "zingiber officinale", "allam", "adrak", "shunti"],
-        scientific: "Zingiber officinale", common: "Ginger",
-        vernacular: ["Allam (Telugu)", "Adrak (Hindi)", "Shunti (Sanskrit)"],
-        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Zingiber", species: "officinale" },
-        geography: "Cultivated across India, China, Nigeria, and tropical/subtropical Asia.",
-        geology: "Rich, friable sandy-loam or clay-loam soils (pH 6.0–6.5), warm humid climate.",
-        physicalEval: "Organoleptic: pungent aromatic rhizome. Microscopy: abundant starch granules, oleoresin cells. LOD: ≤12% w/w; Total ash: ≤8.0%; Acid-insoluble ash: ≤2.3%; Volatile oil: ≥1.5% v/w.",
-        chemicalProfile: "Gingerols (6-gingerol), shogaols, zingiberene; HPLC total gingerol/shogaol assay.",
-        parts: [
-          { name: "Rhizome / Root", use: "Antiemetic, anti-inflammatory, and oleoresin/essential oil extraction.", compounds: ["Gingerol", "Shogaol", "Zingiberene"], auth: "Starch grain microscopy, volatile oil ≥1.5% v/w, LOD ≤12%, total ash ≤8.0%, acid-insoluble ash ≤2.3%.", standards: "WHO Vol. 1, USP / IP / EMA HMPC" },
-          { name: "Leaf", use: "Aromatic polyphenol and antioxidant screening.", compounds: ["Quercetin", "Kaempferol"], auth: "Stomatal index 15–22, LOD ≤10%, alcohol-soluble extractive ≥12%.", standards: "Botanical / Literature Monograph" }
-        ]
-      },
-      {
-        keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "mandara", "gudhal"],
-        scientific: "Hibiscus rosa-sinensis", common: "Hibiscus (Shoe Flower)",
-        vernacular: ["Mandara (Telugu)", "Gudhal (Hindi)", "Chembarathi (Malayalam)"],
-        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Malvales", family: "Malvaceae", genus: "Hibiscus", species: "rosa-sinensis" },
-        geography: "Cultivated across tropical and subtropical India, Southeast Asia, and Pacific regions.",
-        geology: "Well-drained sandy-loam or alluvial soils (pH 6.0–7.0), 20–35 °C.",
-        physicalEval: "Organoleptic: mucilaginous feel, slight sour note. LOD: ≤10% w/w; Total ash: ≤11.0%; Acid-insoluble ash: ≤1.5%; Water-extractive: ≥18%.",
-        chemicalProfile: "Anthocyanins (cyanidin-3-glucoside), hibiscus acid, quercetin; pH-differential & HPLC assay.",
-        parts: [
-          { name: "Flower / Calyx", use: "Anthocyanin-rich infusions, oil infusions, and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin"], auth: "Mucilage cells + stellate hairs; LOD ≤10%, total ash ≤11.0%, total anthocyanins ≥1.2%.", standards: "WHO / API / EMA Reference" },
-          { name: "Leaf", use: "Mucilaginous conditioning and anti-inflammatory extracts.", compounds: ["Beta-Sitosterol", "Kaempferol"], auth: "Stomatal index 14–20, vein-islet 16–22/mm², palisade ratio 3–5, LOD ≤9.5%.", standards: "API / Pharmacognosy Reference" }
-        ]
-      },
-      {
-        keys: ["turmeric", "haldi", "pasupu", "curcuma longa"],
-        scientific: "Curcuma longa", common: "Turmeric",
-        vernacular: ["Haldi (Hindi)", "Pasupu (Telugu)", "Haridra (Sanskrit)"],
+        keys: ["turmeric", "curcuma longa", "pasupu"],
+        common: "Turmeric",
+        scientific: "Curcuma longa",
+        vernacular: ["Pasupu (Telugu)", "Haldi"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Curcuma", species: "longa" },
-        geography: "Native to South Asia; major cultivation in India.",
-        geology: "Fertile, well-drained loamy soils (pH 4.5–7.5), 20–35 °C.",
-        physicalEval: "Organoleptic: deep orange-yellow, earthy aroma. LOD: ≤10% w/w; Total ash: ≤9.0%; Acid-insoluble ash: ≤1.5%; Alcohol-extractive: ≥8.0%.",
-        chemicalProfile: "Curcuminoids (curcumin, demethoxycurcumin, bisdemethoxycurcumin), ar-turmerone.",
+        geography: "South and Southeast Asia.",
+        geology: "Rich loamy/alluvial soil with good drainage; pH 5.5–7.5.",
+        physicalEval: "LOD ≤ 10%, Total ash ≤ 9%, Acid-insoluble ash ≤ 1.5%.",
+        chemicalProfile: "Curcuminoids (curcumin, demethoxycurcumin) and sesquiterpenes.",
         parts: [
-          { name: "Rhizome / Root", use: "Curcuminoid and essential oil isolation.", compounds: ["Curcumin", "Demethoxycurcumin"], auth: "Gelatinized starch + curcumin cells; total curcuminoids ≥3.0% by UV/HPLC, LOD ≤10%, total ash ≤9.0%.", standards: "WHO Vol. 1, IP, USP, EMA HMPC" }
+          { name: "Rhizome", use: "Standardized curcuminoid extraction.", compounds: ["Curcumin"], auth: "UV/HPLC curcuminoid assay.", standards: "IP / USP / WHO" }
         ]
       },
       {
-        keys: ["tulsi", "tulasi", "ocimum tenuiflorum"],
-        scientific: "Ocimum tenuiflorum", common: "Holy Basil (Tulsi)",
-        vernacular: ["Tulsi (Hindi)", "Tulasi (Telugu/Sanskrit)"],
-        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Lamiales", family: "Lamiaceae", genus: "Ocimum", species: "tenuiflorum" },
-        geography: "Indian subcontinent and Southeast Asia.",
-        geology: "Loamy/sandy-loam soils (pH 6.0–7.5).",
-        physicalEval: "Organoleptic: camphoraceous/clove-like aroma. LOD: ≤10% w/w; Total ash: ≤12.0%; Acid-insoluble ash: ≤2.0%; Essential oil: ≥0.5%.",
-        chemicalProfile: "Eugenol, ursolic acid, rosmarinic acid, apigenin; GC-MS/HPLC marker profile.",
+        keys: ["ginger", "zingiber officinale", "allam"],
+        common: "Ginger",
+        scientific: "Zingiber officinale",
+        vernacular: ["Allam (Telugu)", "Adrak"],
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Zingiber", species: "officinale" },
+        geography: "Tropical Asia, cultivated globally.",
+        geology: "Friable sandy clay loam; pH 6.0–6.8.",
+        physicalEval: "LOD ≤ 12%, Total ash ≤ 8%, Volatile oil ≥ 1.5%.",
+        chemicalProfile: "Gingerols, shogaols, zingiberene.",
         parts: [
-          { name: "Leaf", use: "Volatile phenylpropanoid and triterpenoid extraction.", compounds: ["Eugenol", "Ursolic acid"], auth: "Diacytic stomata (SI 18–26), glandular capitate trichomes; LOD ≤10%, total ash ≤12.0%.", standards: "API Vol. 4, WHO Reference" }
+          { name: "Rhizome", use: "Hydroalcoholic or CO2 extraction.", compounds: ["Gingerol"], auth: "HPLC 6-gingerol assay.", standards: "WHO / EMA" }
+        ]
+      },
+      {
+        keys: ["hibiscus", "hibiscus rosa-sinensis", "m Mandaram", "mandaram"],
+        common: "Hibiscus",
+        scientific: "Hibiscus rosa-sinensis",
+        vernacular: ["Mandaram (Telugu)", "Shoe flower"],
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Malvales", family: "Malvaceae", genus: "Hibiscus", species: "rosa-sinensis" },
+        geography: "Tropical and subtropical regions.",
+        geology: "Fertile well-drained loam; pH 6.0–7.0.",
+        physicalEval: "LOD ≤ 10%, Total ash ≤ 12%.",
+        chemicalProfile: "Anthocyanins, flavonoids, mucilage.",
+        parts: [
+          { name: "Flower / Calyx", use: "Aqueous/acidified extract studies.", compounds: ["Cyanidin"], auth: "Spectrophotometric anthocyanin profile.", standards: "Monograph ref" }
+        ]
+      },
+      {
+        keys: ["tulsi", "ocimum tenuiflorum", "ocimum sanctum", "tulasi"],
+        common: "Tulsi",
+        scientific: "Ocimum tenuiflorum",
+        vernacular: ["Tulasi (Telugu)", "Holy Basil"],
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Lamiales", family: "Lamiaceae", genus: "Ocimum", species: "tenuiflorum" },
+        geography: "Indian subcontinent.",
+        geology: "Well-drained loam; pH 5.5–7.5.",
+        physicalEval: "LOD ≤ 10%, Total ash ≤ 14%.",
+        chemicalProfile: "Eugenol, ursolic acid, rosmarinic acid.",
+        parts: [
+          { name: "Leaf / Aerial", use: "Steam distillation & hydroethanolic extracts.", compounds: ["Eugenol", "Ursolic acid"], auth: "GC/HPLC eugenol marker.", standards: "API / WHO" }
         ]
       }
     ];
 
-    const COMPOUND_PROFILES = {
-      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"], bodyEffect: "Neutralizes free radicals in tissues, inhibits mast-cell histamine release, and lowers COX/LOX & NF-κB inflammatory signaling.", moa: "Stabilizes mast cells, scavenges ROS, and inhibits PI3K/MAPK and COX/LOX pathways.", safety: "Generally well-tolerated; compatible with lipid and hydroalcoholic systems; check high-dose efflux checks.", reg: "Compendial flavonol reference; verify assay % and excipient solubility." },
-      "nimbin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antipyretic", "Antimicrobial"], bodyEffect: "Reduces macrophage cytokine release, lowers fever/inflammation response, and curbs microbial growth.", moa: "Modulates macrophage activation and suppresses pro-inflammatory cytokine release.", safety: "Avoid prolonged high-temperature steam exposure; evaluate hepatic/oral dose limits.", reg: "Ethnobotanical & API limonoid monograph reference." },
-      "azadirachtin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antifeedant", "Insect-growth regulator", "Bioactive screening"], bodyEffect: "Acts as a potent botanical tetranortriterpenoid with endocrine/feeding-deterrent activity; primarily studied in agro-botanical & screening contexts.", moa: "Disrupts ecdysone neuroendocrine signaling and inhibits midgut peristalsis.", safety: "Thermolabile and UV-sensitive; store cold and protected from light.", reg: "Technical/agro-botanical & regulatory registration rules apply (not for unverified human dosing)." },
-      "salannin": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Bioactive limonoid", "Antimicrobial screening"], bodyEffect: "Lipophilic limonoid supporting surface antimicrobial & bioactive screening profiles.", moa: "Tetranortriterpenoid interaction with lipid interfaces and cellular signaling.", safety: "Lipophilic; prefer cold/supercritical or oil-phase extraction.", reg: "Literature & seed-oil profiling reference." },
-      "gedunin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Hsp90 modulator", "Anti-inflammatory screening"], bodyEffect: "Modulates chaperone-assisted stress proteins and inflammatory mediators in preclinical models.", moa: "Interacts with molecular chaperone pathways in preclinical models.", safety: "Requires purified analytical verification before any formulation claim.", reg: "Research monograph reference." },
-      "gingerol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antiemetic", "Anti-inflammatory", "Thermogenic"], bodyEffect: "Blocks gut 5-HT3 nausea signaling, activates TRPV1 warmth receptors, and curbs prostaglandin synthesis.", moa: "Antagonizes 5-HT3 receptors, activates TRPV1, and inhibits COX-2/PGE2 synthesis.", safety: "Dehydrates to shogaol above 80–100 °C; compatible with lipid/SMEDDS carriers.", reg: "WHO, USP, EMA HMPC ginger monographs." },
-      "shogaol": { heat: false, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Anti-inflammatory", "Analgesic"], bodyEffect: "Stronger NF-κB and COX-2 suppression than parent gingerol with heightened sensory pungency.", moa: "Stronger NF-κB and COX-2 suppression than parent gingerol in vitro.", safety: "More pungent/irritating on mucosa; control ratio vs. 6-gingerol.", reg: "HPLC gingerol:shogaol ratio specification." },
-      "zingiberene": { heat: true, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Carminative"], bodyEffect: "Supports GI gas relief and reduces oxidative stress in volatile fractions.", moa: "Sesquiterpene volatile fraction supporting GI motility and radical scavenging.", safety: "Susceptible to oxidation; use N₂ headspace or tocopherol.", reg: "Essential oil / ISO monograph reference." },
-      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"], bodyEffect: "Scavenges vascular ROS, supports nitric-oxide vasodilation, and tempers endothelial inflammation.", moa: "Scavenges ROS, downregulates NF-κB, and supports endothelial nitric oxide.", safety: "Degrades above pH 6 or under UV/heat; use acidified aqueous or encapsulated matrices.", reg: "Botanical/supplement monograph reference." },
-      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"], bodyEffect: "Suppresses NF-κB, COX-2, 5-LOX, and TNF-α pathways to reduce tissue inflammation and oxidative stress.", moa: "Inhibits IKK/NF-κB, COX-2, 5-LOX, and TNF-α; low solubility requires lipid delivery.", safety: "Mild GI upset at high doses; monitor CYP/anticoagulant interactions.", reg: "NIH NCCIH & pharmacopoeial curcuminoid monographs." },
-      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic", "Antimicrobial"], bodyEffect: "Desensitizes local pain nerves (TRPV1/TRP), lowers COX prostaglandins, and disrupts microbial membranes.", moa: "Modulates TRP channels and inhibits COX/prostaglandin synthesis.", safety: "Concentrated oil can irritate mucosa/skin; compatible with lipid/emulsion carriers.", reg: "WHO / EMA HMPC monographs." }
-    };
+    let currentPlant = null;
+    let currentPart = null;
 
-    const PREPARABLE_NEXTGEN_FORMS = [
-      { name: "3D-Printed Extrusion Printlets", why: "Personalized multi-active dose geometry & controlled release from paste/polymer inks." },
-      { name: "Nano-Emulgel Spray", why: "Needle-free mist application with rapid skin absorption and cooling feel." },
-      { name: "Orodispersible Films (ODF)", why: "Instant buccal dissolution without water; ideal for bitter/polar extracts." },
-      { name: "Microneedle / Dissolving Patch", why: "Bypasses stratum corneum barrier for localized dermal delivery." },
-      { name: "Lyophilized Herbal Wafer", why: "Porous freeze-dried matrix protecting heat- and water-sensitive actives." }
-    ];
-
-    const FORMULATION_OPTIONS = [
-      { id: "cream_emulsion", cls: "Topical", qcGroup: "topical_semisolid", name: "Topical Cream / Emulsion (O/W)", polarity: ["polar", "mid", "nonpolar"], rationale: "Smooth, spreadable O/W cream for active delivery.", cqa: "Viscosity 15,000–45,000 cP, pH 5.2–6.5, no phase separation.", ingredients: [{ name: "Standardized Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Cetyl/Stearyl Alcohol", role: "Co-emulsifier", pct: 6, type: "solid" }, { name: "GMS SE", role: "Emulsifier", pct: 4, type: "solid" }, { name: "Coconut / MCT Oil", role: "Oil phase", pct: 14, type: "liquid", density: 0.92 }, { name: "Glycerin", role: "Humectant", pct: 5, type: "liquid", density: 1.26 }, { name: "Preservative", role: "Preservative", pct: 0.8, type: "solid" }, { name: "Purified Water", role: "Vehicle", pct: 60.2, type: "liquid", density: 1.0 }], steps: ["Phase A (Oil): Weigh Cetyl/Stearyl Alcohol, GMS SE, and Preservative; measure Coconut/MCT Oil + Extract; heat in jacketed kettle to 70–75 °C for 10 min until clear.", "Phase B (Aqueous): Measure Purified Water + Glycerin in a separate vessel; heat to 70–75 °C with gentle stirring (150–200 rpm).", "Emulsification: Transfer Phase A into Phase B under high-shear homogenization (3,000–6,000 rpm) for 10–15 min; monitor temperature drop.", "Cooling & IPC: Switch to anchor stirring (80–120 rpm), cool to ≤40 °C, check pH (5.2–6.5) and viscosity, deaerate, and fill into labeled containers."] },
-      { id: "w_o_cream", cls: "Topical", qcGroup: "topical_semisolid", name: "Cold Cream / W/O Emulsion", polarity: ["mid", "nonpolar"], rationale: "Occlusive barrier cream for dry/compromised skin.", cqa: "Water-in-oil stability, occlusivity, pH/assay.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Beeswax", role: "Structurant", pct: 12, type: "solid" }, { name: "Coconut / Mineral Oil", role: "Oil phase", pct: 32, type: "liquid", density: 0.90 }, { name: "Borax / Sorbitan", role: "Emulsifier", pct: 4, type: "solid" }, { name: "Purified Water", role: "Vehicle", pct: 42, type: "liquid", density: 1.0 }], steps: ["Oil Phase: Melt Beeswax in Coconut/Mineral Oil at 75 °C; hold 5 min, then cool slightly to 65–70 °C before adding Extract.", "Water Phase: Dissolve Borax/Sorbitan in Purified Water at 75 °C until clear.", "Inversion Mixing: Add warm aqueous phase slowly in thin streams into the oil phase with continuous shear (1,500–3,000 rpm) to form W/O emulsion.", "Finishing: Cool to ambient under gentle mixing; verify absence of water weeping and pack in amber jars."] },
-      { id: "ointment_hydrocarbon", cls: "Topical", qcGroup: "topical_semisolid", name: "Hydrocarbon Ointment", polarity: ["nonpolar", "mid"], rationale: "Anhydrous occlusive base protecting water-sensitive actives.", cqa: "Cone penetration, extrusion, assay.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "White Petrolatum", role: "Base", pct: 75, type: "semisolid" }, { name: "Microcrystalline Wax", role: "Stiffener", pct: 15, type: "solid" }], steps: ["Fusion: Melt White Petrolatum and Microcrystalline Wax together at 65–70 °C with gentle stirring.", "Thermal Guard: Cool batch to 45–50 °C to protect thermolabile actives.", "Incorporation: Fold in measured Extract/Oil uniformly (15–20 min) and fill collapsible tubes."] },
-      { id: "hydrogel_topical", cls: "Topical", qcGroup: "topical_semisolid", name: "Hydrogel / Carbomer Gel", polarity: ["polar", "mid"], rationale: "Non-greasy cooling gel for polar/water-compatible actives.", cqa: "pH 5.5–7.0, clarity, spreadability.", ingredients: [{ name: "Extract", role: "Active", pct: 8, type: "liquid", density: 1.0 }, { name: "Carbopol 940", role: "Gelling agent", pct: 1.2, type: "solid" }, { name: "Glycerin", role: "Humectant", pct: 10, type: "liquid", density: 1.26 }, { name: "TEA / Buffer", role: "Neutralizer", pct: 0.8, type: "liquid", density: 1.01 }, { name: "Water", role: "Vehicle", pct: 80, type: "liquid", density: 1.0 }], steps: ["Hydration: Sprinkle Carbopol 940 slowly over Purified Water; stir until lump-free and hydrate (2–12 h).", "Active Blend: Incorporate Glycerin and Extract gently without trapping air bubbles.", "Neutralization: Add TEA/buffer dropwise while monitoring pH (5.5–7.0) until clear gel forms; deaerate and pack."] },
-      { id: "emulgel", cls: "Topical", qcGroup: "topical_semisolid", name: "Emulgel (Gel + Emulsion)", polarity: ["mid", "nonpolar"], rationale: "Combines lipid solubilization with gel aesthetics.", cqa: "Globule size, viscosity, drug release.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Polysorbate 80", role: "Surfactant", pct: 5, type: "liquid", density: 1.07 }, { name: "HPMC / Carbomer", role: "Gelling", pct: 2, type: "solid" }, { name: "Water", role: "Vehicle", pct: 83, type: "liquid", density: 1.0 }], steps: ["Emulsion Prep: Homogenize Extract and Polysorbate 80 with minor aqueous portion.", "Gel Base: Hydrate HPMC/Carbomer in remaining Water.", "Coupling: Blend emulsion into gel base (1:1 ratio) under low-shear mixing (200–400 rpm), check pH, and pack."] },
-      { id: "face_serum", cls: "Topical", qcGroup: "liquid_prep", name: "Botanical Face Serum", polarity: ["polar", "mid"], rationale: "Lightweight high-potency serum.", cqa: "Viscosity, clarity, microbial limits.", ingredients: [{ name: "Extract", role: "Active", pct: 10, type: "liquid", density: 1.0 }, { name: "Propanediol", role: "Solvent", pct: 15, type: "liquid", density: 1.05 }, { name: "Xanthan Gum", role: "Rheology", pct: 0.5, type: "solid" }, { name: "Preservative", role: "Preservative", pct: 1, type: "liquid", density: 1.02 }, { name: "Water", role: "Vehicle", pct: 73.5, type: "liquid", density: 1.0 }], steps: ["Dispersion: Disperse Xanthan Gum in Propanediol, then add Water with high-shear mixing until hydrated.", "Compounding: Add Extract and Preservative at ambient temperature; verify clarity.", "Filtration: Polish through 0.45–1.0 µm membrane and fill dropper bottles."] },
-      { id: "body_lotion", cls: "Topical", qcGroup: "topical_semisolid", name: "Pourable Body Lotion", polarity: ["polar", "mid", "nonpolar"], rationale: "Low-viscosity daily skin lotion.", cqa: "Pourability, pH 5.0–6.5, stability.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Stearic Acid", role: "Emulsifier", pct: 4, type: "solid" }, { name: "Glycerin", role: "Humectant", pct: 6, type: "liquid", density: 1.26 }, { name: "Water", role: "Vehicle", pct: 80, type: "liquid", density: 1.0 }], steps: ["Heating: Heat Stearic Acid + Extract/Oil to 70 °C; warm Water + Glycerin to 70 °C.", "Emulsification: Shear-mix oil and water phases for 8–10 min.", "Cooling: Cool to 35 °C under gentle stirring to retain pourable viscosity; bottle."] },
-      { id: "herbal_soap_bar", cls: "Topical", qcGroup: "soap_hygiene", name: "Herbal Bath Soap Bar", polarity: ["nonpolar", "mid"], rationale: "Cleansing bar incorporating botanical actives.", cqa: "Free alkali ≤0.1%, foam height, TFM.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Soap Noodle Base", role: "Surfactant base", pct: 86, type: "solid" }, { name: "Glycerin", role: "Moisturizer", pct: 4, type: "liquid", density: 1.26 }], steps: ["Amalgamation: Charge Soap Noodles into sigma mixer; add Glycerin + Extract at ≤45 °C for 15 min.", "Plodding: Extrude through duplex plodder (70–90 °C barrel) to form homogeneous billet.", "Finishing: Cut, stamp bars, and cure in ventilated racks for 48–72 h."] },
-      { id: "herbal_shampoo", cls: "Topical", qcGroup: "soap_hygiene", name: "Herbal Shampoo", polarity: ["polar", "mid"], rationale: "Scalp-cleansing surfactant system with botanicals.", cqa: "pH 5.0–6.5, foam retention, viscosity.", ingredients: [{ name: "Extract", role: "Active", pct: 10, type: "liquid", density: 1.0 }, { name: "SLES / APG Surfactant", role: "Cleanser", pct: 25, type: "liquid", density: 1.05 }, { name: "Cocamidopropyl Betaine", role: "Co-surfactant", pct: 8, type: "liquid", density: 1.04 }, { name: "Water", role: "Vehicle", pct: 57, type: "liquid", density: 1.0 }], steps: ["Surfactant Base: Charge Water and primary surfactant under slow agitation to avoid excess foam.", "Incorporation: Add Cocamidopropyl Betaine and Extract; adjust pH to 5.5–6.2.", "Deaeration: Hold 12 h or vacuum-deaerate, then fill bottles."] },
-      { id: "hair_oil", cls: "Topical", qcGroup: "lipid_prep", name: "Medicated Hair Oil", polarity: ["nonpolar", "mid"], rationale: "Lipophilic scalp nourishment oil.", cqa: "Peroxide value, viscosity, clarity.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 20, type: "liquid", density: 0.92 }, { name: "Coconut / Sesame Oil", role: "Carrier oil", pct: 79.5, type: "liquid", density: 0.92 }, { name: "Tocopherol", role: "Antioxidant", pct: 0.5, type: "liquid", density: 0.95 }], steps: ["Blending: Measure Coconut/Sesame Oil, Extract, and Tocopherol under N₂ blanket; stir 20 min.", "Filtration: Filter through 1 µm cartridge to remove particulates.", "Packaging: Fill amber glass/PET bottles and cap."] },
-      { id: "lip_balm", cls: "Topical", qcGroup: "topical_semisolid", name: "Herbal Lip Balm Stick", polarity: ["nonpolar", "mid"], rationale: "Molded wax stick for lip protection.", cqa: "Melting point 55–65 °C, payoff.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 15, type: "liquid", density: 0.92 }, { name: "Beeswax", role: "Structurant", pct: 25, type: "solid" }, { name: "Shea / Coconut Oil", role: "Base", pct: 60, type: "liquid", density: 0.92 }], steps: ["Melting: Melt Beeswax in Coconut/Shea Oil at 65–70 °C; add Extract at 60–65 °C.", "Molding: Dispense into stick molds at ~60 °C to prevent sinkholes.", "Cooling: Chill at 15–20 °C, demold, and cap."] },
-      { id: "clay_mask", cls: "Topical", qcGroup: "topical_semisolid", name: "Botanical Clay Mask", polarity: ["polar", "mid"], rationale: "Adsorptive kaolin/bentonite mask.", cqa: "Moisture, spreadability, microbial limits.", ingredients: [{ name: "Extract", role: "Active", pct: 10, type: "liquid", density: 1.0 }, { name: "Kaolin Clay", role: "Adsorbent", pct: 35, type: "solid" }, { name: "Glycerin", role: "Humectant", pct: 10, type: "liquid", density: 1.26 }, { name: "Water", role: "Vehicle", pct: 45, type: "liquid", density: 1.0 }], steps: ["Sieving: Pass Kaolin Clay through #100 mesh.", "Paste Mixing: Blend Glycerin and Water; add Extract, then fold clay under planetary mixing.", "Packing: Deaerate and fill airtight jars."] },
-      { id: "film_tablet", cls: "Oral Solid", qcGroup: "oral_solid", name: "Direct-Compressed Film Tablet", polarity: ["polar", "mid"], rationale: "Accurate unit dose with moisture coat.", cqa: "Hardness, DT <30 min, assay 90–110%.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 45, type: "solid" }, { name: "MCC", role: "Diluent", pct: 35, type: "solid" }, { name: "Croscarmellose", role: "Disintegrant", pct: 6, type: "solid" }, { name: "Mg Stearate", role: "Lubricant", pct: 1.5, type: "solid" }, { name: "Film Coat", role: "Coating", pct: 12.5, type: "solid" }], steps: ["Blending: Sieve Dry Extract, MCC, and Croscarmellose (#40 mesh); tumble-blend 10–15 min.", "Lubrication: Add Mg Stearate and blend 2–3 min max to preserve compressibility.", "Compression & Coating: Compress on rotary press (check hardness/weight every 15 min) and apply moisture-barrier film coat."] },
-      { id: "hard_capsule", cls: "Oral Solid", qcGroup: "oral_solid", name: "Hard Gelatin / HPMC Capsule", polarity: ["polar", "mid"], rationale: "Masks bitter taste without compression heat.", cqa: "Weight variation, dissolution, assay.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 60, type: "solid" }, { name: "MCC / Starch", role: "Diluent", pct: 38, type: "solid" }, { name: "Talc", role: "Glidant", pct: 2, type: "solid" }], steps: ["Pre-blending: Geometrically mix Dry Extract, diluent, and Talc for uniform flow.", "Encapsulation: Fill into calibrated HPMC/gelatin capsule shells.", "Finishing: De-dust, polish, and run 100% check-weighing."] },
-      { id: "effervescent_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Effervescent Tablet", polarity: ["polar"], rationale: "Rapid dispersion in water.", cqa: "Effervescence time <3 min, pH.", ingredients: [{ name: "Extract", role: "Active", pct: 20, type: "solid" }, { name: "Citric Acid", role: "Acid", pct: 25, type: "solid" }, { name: "Sodium Bicarbonate", role: "Base", pct: 35, type: "solid" }, { name: "Mannitol", role: "Filler", pct: 20, type: "solid" }], steps: ["Environment Control: Maintain RH <25% and 20–22 °C.", "Granulation & Compression: Granulate acid/base components separately or dry-blend, then compress.", "Packaging: Immediately seal in foil strips or desiccant tubes."] },
-      { id: "chewable_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Chewable Tablet", polarity: ["polar", "mid"], rationale: "Palatable oral chewable unit.", cqa: "Friability, hardness, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 25, type: "solid" }, { name: "Mannitol", role: "Sweetener", pct: 65, type: "solid" }, { name: "PVP Binder", role: "Binder", pct: 8, type: "solid" }, { name: "Mg Stearate", role: "Lubricant", pct: 2, type: "solid" }], steps: ["Granulation: Wet-granulate Extract + Mannitol with PVP binder, dry to LOD <3%, and size.", "Lubrication & Tableting: Blend Mg Stearate and compress to target chewable hardness.", "Packaging: Pack in HDPE bottles with induction seal."] },
-      { id: "herbal_lozenge", cls: "Oral Solid", qcGroup: "oral_solid", name: "Medicated Throat Lozenge", polarity: ["polar", "mid"], rationale: "Slow buccal dissolution.", cqa: "Dissolution time, hardness.", ingredients: [{ name: "Extract", role: "Active", pct: 15, type: "solid" }, { name: "Isomalt / Sucrose", role: "Base", pct: 80, type: "solid" }, { name: "Menthol / Flavor", role: "Flavor", pct: 5, type: "liquid", density: 0.9 }], steps: ["Cooking: Dissolve sugar/isomalt base and cook to low moisture, then cool to ~110 °C.", "Addition: Fold in Extract and Menthol/Flavor rapidly.", "Depositing: Deposit into molds, cool, and wrap."] },
-      { id: "granules_sachet", cls: "Oral Solid", qcGroup: "oral_solid", name: "Oral Granules / Sachet", polarity: ["polar", "mid"], rationale: "High-dose reconstitutable granules.", cqa: "Mesh size, moisture, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 40, type: "solid" }, { name: "Maltodextrin", role: "Carrier", pct: 55, type: "solid" }, { name: "Flavor/Sweetener", role: "Palatability", pct: 5, type: "solid" }], steps: ["Blending: Mix Extract, Maltodextrin, and sweetener.", "Granulation: Granulate, dry to LOD <5%, and sieve to uniform mesh.", "Filling: Fill into heat-sealed sachets."] },
-      { id: "sr_matrix_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Sustained-Release Matrix Tablet", polarity: ["polar", "mid"], rationale: "Extended release via HPMC matrix.", cqa: "Dissolution profile, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 35, type: "solid" }, { name: "HPMC K100M", role: "Matrix", pct: 45, type: "solid" }, { name: "MCC", role: "Filler", pct: 18, type: "solid" }, { name: "Mg Stearate", role: "Lubricant", pct: 2, type: "solid" }], steps: ["Matrix Blending: Blend Extract, HPMC K100M, and MCC for 15 min.", "Lubrication & Compression: Add Mg Stearate and compress at uniform force.", "QC: Verify dissolution profile across 1, 4, 8, and 12 h."] },
-      { id: "sublingual_tab", cls: "Oral Solid", qcGroup: "oral_solid", name: "Sublingual Tablet", polarity: ["mid"], rationale: "Rapid mucosal uptake bypassing first-pass.", cqa: "Disintegration <60 s, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 20, type: "solid" }, { name: "Mannitol", role: "Diluent", pct: 74, type: "solid" }, { name: "Crospovidone", role: "Disintegrant", pct: 5, type: "solid" }, { name: "Lubricant", role: "Lubricant", pct: 1, type: "solid" }], steps: ["Dry Blending: Mix weighed powders with superdisintegrant.", "Low-Force Compression: Compress for rapid wetting (<60 s DT).", "Packaging: Blister pack."] },
-      { id: "std_syrup", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Standardized Syrup", polarity: ["polar"], rationale: "Sweetened oral liquid for polar actives.", cqa: "Specific gravity, pH, assay.", ingredients: [{ name: "Extract", role: "Active", pct: 12, type: "liquid", density: 1.05 }, { name: "Sucrose/Sorbitol", role: "Base", pct: 55, type: "liquid", density: 1.32 }, { name: "Buffer/Preservative", role: "Stabilizer", pct: 0.7, type: "solid" }, { name: "Water", role: "Vehicle", pct: 32.3, type: "liquid", density: 1.0 }], steps: ["Base Solution: Dissolve Sucrose/Sorbitol and Buffer in Water, cool to ambient.", "Active Addition: Mix in Extract and Preservative with gentle stirring.", "Filtration & Fill: Filter and fill amber bottles."] },
-      { id: "suspension_oral", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Oral Suspension", polarity: ["mid", "nonpolar"], rationale: "Dispersed insoluble actives for oral dosing.", cqa: "Redispersibility, sedimentation volume.", ingredients: [{ name: "Extract", role: "Active", pct: 15, type: "solid" }, { name: "Xanthan Gum", role: "Suspending", pct: 0.6, type: "solid" }, { name: "Sorbitol", role: "Vehicle", pct: 30, type: "liquid", density: 1.28 }, { name: "Water", role: "Vehicle", pct: 54.4, type: "liquid", density: 1.0 }], steps: ["Vehicle Prep: Hydrate Xanthan Gum in Water and Sorbitol.", "Levigation & Homogenization: Triturate Extract into smooth paste, then homogenize into vehicle.", "Volume Adjustment: Adjust final volume and fill."] },
-      { id: "tincture_drops", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Hydroalcoholic Tincture / Drops", polarity: ["mid", "nonpolar"], rationale: "Concentrated dropper dosing.", cqa: "Alcohol %, marker assay.", ingredients: [{ name: "Extract", role: "Active", pct: 30, type: "liquid", density: 0.95 }, { name: "Ethanol/Water", role: "Menstruum", pct: 70, type: "liquid", density: 0.88 }], steps: ["Blending: Combine measured Extract with Ethanol/Water menstruum.", "Clarification: Polish filter to remove haze.", "Packaging: Fill graduated dropper vials."] },
-      { id: "elixir_oral", cls: "Oral Liquid", qcGroup: "liquid_prep", name: "Botanical Elixir", polarity: ["polar", "mid"], rationale: "Clear hydro-glycolic oral liquid.", cqa: "Clarity, assay, pH.", ingredients: [{ name: "Extract", role: "Active", pct: 15, type: "liquid", density: 1.0 }, { name: "Glycerin/Ethanol", role: "Co-solvent", pct: 35, type: "liquid", density: 1.05 }, { name: "Water", role: "Vehicle", pct: 50, type: "liquid", density: 1.0 }], steps: ["Co-solvent Blend: Mix Glycerin/Ethanol with Water.", "Dissolution: Dissolve Extract and filter to clarity.", "Packaging: Bottle and seal."] },
-      { id: "nano_lipid", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "SMEDDS / Lipid Carrier", polarity: ["mid", "nonpolar"], rationale: "Boosts bioavailability of lipophilic actives.", cqa: "Droplet <200 nm, assay.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 25, type: "liquid", density: 0.92 }, { name: "MCT Oil", role: "Carrier", pct: 30, type: "liquid", density: 0.94 }, { name: "Polysorbate 80", role: "Surfactant", pct: 33, type: "liquid", density: 1.07 }, { name: "Co-solvent", role: "Co-solvent", pct: 11.5, type: "liquid", density: 0.9 }, { name: "Tocopherol", role: "Antioxidant", pct: 0.5, type: "liquid", density: 0.95 }], steps: ["Lipid Dissolution: Dissolve Tocopherol and Extract in MCT Oil.", "Surfactant Mixing: Add Polysorbate 80 and Co-solvent; vortex/stir until isotropic clear liquid.", "Verification: Test self-emulsification time in aqueous media and encapsulate or vial."] },
-      { id: "softgel_fill", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "Softgel Lipid Fill", polarity: ["nonpolar", "mid"], rationale: "Hermetic soft capsule for oils.", cqa: "Leaker test, fill weight.", ingredients: [{ name: "Oil Active", role: "Active", pct: 50, type: "liquid", density: 0.92 }, { name: "Coconut/Sunflower Oil", role: "Carrier", pct: 49, type: "liquid", density: 0.92 }, { name: "Tocopherol", role: "Antioxidant", pct: 1, type: "liquid", density: 0.95 }], steps: ["Blending: Blend Oil Active, carrier oil, and Tocopherol.", "Deaeration: Vacuum-deaerate to remove dissolved air.", "Encapsulation: Encapsulate on rotary die machine and inspect leakers."] },
-      { id: "nLC_dispersion", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "Nanostructured Lipid Carrier (NLC)", polarity: ["mid", "nonpolar"], rationale: "Solid+liquid lipid matrix for controlled release.", cqa: "Z-average, PDI, EE%.", ingredients: [{ name: "Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Glyceryl Behenate", role: "Solid lipid", pct: 15, type: "solid" }, { name: "MCT Oil", role: "Liquid lipid", pct: 10, type: "liquid", density: 0.94 }, { name: "Poloxamer", role: "Surfactant", pct: 5, type: "solid" }, { name: "Water", role: "Phase", pct: 60, type: "liquid", density: 1.0 }], steps: ["Melt Phase: Melt lipids + Active at 75 °C.", "Homogenization: High-pressure homogenize with hot Poloxamer aqueous phase.", "Crystallization: Cool to room/cold temperature to form NLC dispersion."] },
-      { id: "liposome_gel", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "Liposomal Delivery System", polarity: ["polar", "mid"], rationale: "Phospholipid vesicles for targeted uptake.", cqa: "Vesicle size, entrapment.", ingredients: [{ name: "Active", role: "Active", pct: 10, type: "liquid", density: 1.0 }, { name: "Phosphatidylcholine", role: "Lipid", pct: 15, type: "solid" }, { name: "Cholesterol", role: "Stabilizer", pct: 3, type: "solid" }, { name: "Buffer", role: "Medium", pct: 72, type: "liquid", density: 1.0 }], steps: ["Hydration: Hydrate lipid film with Buffer + Active.", "Sizing: Extrude/sonicate to target vesicle size.", "QC: Measure entrapment efficiency and store cold."] },
-      { id: "transdermal_patch", cls: "Specialty", qcGroup: "topical_semisolid", name: "Transdermal Matrix Patch", polarity: ["mid", "nonpolar"], rationale: "Steady percutaneous delivery.", cqa: "Flux, peel adhesion, assay.", ingredients: [{ name: "Active", role: "Active", pct: 15, type: "liquid", density: 0.95 }, { name: "Acrylic/PSA Matrix", role: "Adhesive", pct: 75, type: "semisolid" }, { name: "Permeation Enhancer", role: "Enhancer", pct: 10, type: "liquid", density: 0.92 }], steps: ["Casting Solution: Blend PSA Matrix, Enhancer, and Active.", "Casting & Drying: Cast film on release liner and dry residual solvent.", "Converting: Die-cut and heat-seal protective pouches."] },
-      { id: "suppository_base", cls: "Specialty", qcGroup: "lipid_prep", name: "Suppository / Pessary", polarity: ["mid", "nonpolar"], rationale: "Rectal/vaginal localized delivery.", cqa: "Softening time, mass.", ingredients: [{ name: "Active", role: "Active", pct: 10, type: "solid" }, { name: "Witepsol / Cocoa Butter", role: "Base", pct: 90, type: "solid" }], steps: ["Melting: Melt base at 45–50 °C.", "Dispersion: Disperse Active uniformly.", "Molding: Pour into molds and chill."] },
-      { id: "mouthwash_rinse", cls: "Specialty", qcGroup: "liquid_prep", name: "Herbal Mouthwash / Rinse", polarity: ["polar", "mid"], rationale: "Oral antimicrobial rinse.", cqa: "pH 5.5–7.0, microbial limits.", ingredients: [{ name: "Extract", role: "Active", pct: 5, type: "liquid", density: 1.0 }, { name: "Poloxamer", role: "Solubilizer", pct: 2, type: "solid" }, { name: "Glycerin", role: "Humectant", pct: 10, type: "liquid", density: 1.26 }, { name: "Water", role: "Vehicle", pct: 83, type: "liquid", density: 1.0 }], steps: ["Solubilization: Solubilize Extract with Poloxamer.", "Compounding: Mix Glycerin and Water, adjust pH (5.5–7.0).", "Packaging: Filter and bottle."] },
-      { id: "herbal_toothpaste", cls: "Specialty", qcGroup: "topical_semisolid", name: "Herbal Toothpaste", polarity: ["polar", "mid"], rationale: "Abrasive + botanical gum care paste.", cqa: "Abrasion, foam, pH.", ingredients: [{ name: "Extract", role: "Active", pct: 5, type: "liquid", density: 1.0 }, { name: "Hydrated Silica", role: "Abrasive", pct: 20, type: "solid" }, { name: "Sorbitol", role: "Humectant", pct: 40, type: "liquid", density: 1.28 }, { name: "SLS", role: "Surfactant", pct: 2, type: "solid" }, { name: "Water", role: "Vehicle", pct: 33, type: "liquid", density: 1.0 }], steps: ["Dispersion: Disperse Silica in Sorbitol/Water.", "Blending: Fold in Extract and SLS under vacuum.", "Packaging: Fill laminated tubes."] },
-      { id: "dusting_powder", cls: "Specialty", qcGroup: "oral_solid", name: "Medicated Dusting Powder", polarity: ["polar", "nonpolar"], rationale: "Dry topical moisture-absorbing powder.", cqa: "Fineness, caking, microbial.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 15, type: "solid" }, { name: "Talc / Corn Starch", role: "Carrier", pct: 83, type: "solid" }, { name: "Zinc Stearate", role: "Lubricant", pct: 2, type: "solid" }], steps: ["Milling: Mill and sieve Dry Extract, carrier, and lubricant.", "Blending: Tumble-blend until uniform.", "Packaging: Fill perforated tins."] }
-    ];
-
-    const EVAL_PROTOCOLS = {
-      topical_semisolid: [
-        { test: "pH Determination", method: "Digital pH meter on 10% aqueous dispersion at 25 °C", req: "5.0–7.0 (skin-compatible)" },
-        { test: "Viscosity & Rheology", method: "Brookfield viscometer (spindle/rpm per monograph)", req: "Within ±15% of target; shear-thinning" },
-        { test: "Spreadability", method: "Parallel glass-plate slip diameter test", req: "Uniform spread without grittiness" },
-        { test: "Phase Separation / Centrifugation", method: "3,000 rpm for 30 min", req: "No oil/water separation or creaming" },
-        { test: "Assay & Microbial Limits", method: "HPLC/UV marker assay + TAMC/TYMC", req: "Assay 90–110%; TAMC ≤1000 CFU/g" }
-      ],
-      soap_hygiene: [
-        { test: "Total Fatty Matter (TFM) / Surfactant Assay", method: "Acid-splitting / gravimetric or HPLC", req: "Meets soap/syndet grade spec" },
-        { test: "Free Alkali / pH", method: "Titrimetric free alkali & 1%–10% solution pH", req: "Free alkali ≤0.1%; shampoo pH 5.0–6.5" },
-        { test: "Foam Height & Retention", method: "Ross-Miles / cylinder shake test", req: "Consistent lather & stability" },
-        { test: "Moisture & Microbial Limits", method: "LOD oven/KF + plate count", req: "Controlled moisture; no pathogens" }
-      ],
-      oral_solid: [
-        { test: "Weight Variation & Content Uniformity", method: "USP/IP analytical balance (20 units)", req: "Within ±5%–7.5% limits" },
-        { test: "Hardness & Friability", method: "Monsanto/Erweka tester + Roche friabilator", req: "Friability ≤1.0% (uncoated)" },
-        { test: "Disintegration & Dissolution", method: "USP Apparatus I/II + HPLC/UV", req: "DT per monograph; Q ≥75–80%" },
-        { test: "Assay & Residual Solvents", method: "HPLC/GC headspace", req: "Assay 90–110%; ICH Q3C pass" }
-      ],
-      liquid_prep: [
-        { test: "Specific Gravity & pH", method: "Pycnometer & calibrated pH meter", req: "Within ±0.02–0.05 of target" },
-        { test: "Clarity / Sedimentation Volume", method: "Visual/turbidity & graduated cylinder", req: "No precipitation; F ≥0.9 (suspensions)" },
-        { test: "Assay & Preservative Efficacy", method: "HPLC + USP <51> challenge test", req: "Assay 90–110%; passes bioburden" }
-      ],
-      lipid_prep: [
-        { test: "Droplet / Particle Size & PDI", method: "DLS (Zetasizer)", req: "SMEDDS <200 nm; PDI <0.3" },
-        { test: "Peroxide & Acid Value", method: "Iodometric/titrimetric lipid QC", req: "Low oxidation; meets shelf spec" },
-        { test: "Assay & Self-Emulsification", method: "HPLC + visual dispersion time", req: "Rapid emulsification; 90–110% assay" }
-      ]
-    };
-
-    const EXTRACTION_METHODS = [
-      { id: "maceration", name: "Cold Maceration", category: "Chemical", baseYield: "Moderate (55–70%)", summary: "Ambient soaking preserving thermolabile constituents.", equipment: "Amber glass/SS maceration tank, overhead stirrer, Büchner funnel, rotary evaporator.", subOptions: [{ id: "anhydrous_soak", label: "Anhydrous / Non-Aqueous Soak", thermalLoad: "none", usesWater: false, polarityFit: ["mid", "nonpolar"], solventName: "Absolute Ethanol / Ethyl Acetate (moisture-controlled)", solventRatioMlPerG: 6, auxReagent: "Molecular sieves / CaCl₂ guard tube (10 g per 500 g batch)", tempRange: "20–25 °C (ambient, light-shielded)", duration: "48 h", notes: "Avoids thermal degradation and hydrolysis.", steps: ["Charge scaled plant mass into vessel.", "Add measured solvent and verify moisture guard.", "Agitate intermittently, filter, and concentrate under vacuum."] }, { id: "hydroalcoholic_soak", label: "Hydroalcoholic Maceration", thermalLoad: "none", usesWater: true, polarityFit: ["polar", "mid"], solventName: "Ethanol:Water (70:30 v/v)", solventRatioMlPerG: 7, auxReagent: "Citric acid buffer (0.2% w/v if anthocyanin-rich)", tempRange: "25–30 °C", duration: "24–48 h", notes: "Gentle on heat; check hydrolysis risk.", steps: ["Wet biomass with calculated menstruum.", "Press marc and combine filtrates.", "Concentrate under reduced pressure."] }] },
-      { id: "uae", name: "Ultrasound-Assisted Extraction", category: "Mechanical", baseYield: "High (78–92%)", summary: "Cavitation with temperature control.", equipment: "Jacketed ultrasonic bath/probe (35–40 kHz), chiller, centrifuge, 0.45 µm filter.", subOptions: [{ id: "jacketed_uae", label: "Temperature-Controlled UAE", thermalLoad: "low", usesWater: false, polarityFit: ["polar", "mid", "nonpolar"], solventName: "Ethanol / Organic solvent", solventRatioMlPerG: 8, auxReagent: "Ascorbic acid or tocopherol antioxidant (0.05% w/v if oxidation-prone)", tempRange: "25–35 °C (chiller-controlled)", duration: "30 min (pulsed)", notes: "Fast, low-temperature cell disruption.", steps: ["Disperse scaled biomass in measured solvent.", "Sonicate in jacketed vessel below 35 °C.", "Centrifuge (4,000 rpm) and filter."] }] },
-      { id: "scfe", name: "Supercritical CO₂ Extraction", category: "Physical", baseYield: "High (80–94%)", summary: "Low-temperature, residue-free extraction.", equipment: "High-pressure scCO₂ extractor, co-solvent HPLC pump, cyclonic separator.", subOptions: [{ id: "sfe_cosolvent", label: "scCO₂ + Ethanol Modifier", thermalLoad: "low", usesWater: false, polarityFit: ["nonpolar", "mid"], solventName: "Supercritical CO₂ + Ethanol co-solvent (10% v/w of biomass)", solventRatioMlPerG: 12, auxReagent: "Food/pharma-grade N₂ purge for collection vial", tempRange: "35–50 °C at 150–250 bar", duration: "90 min", notes: "Ideal for heat/water/oxygen-sensitive actives.", steps: ["Load low-moisture scaled biomass into vessel.", "Pressurize CO₂ and meter co-solvent.", "Depressurize into separator and collect."] }] },
-      { id: "distillation", name: "Distillation Separation", category: "Physical", baseYield: "Low–Moderate (35–65%)", summary: "Vapor/pressure separation.", equipment: "Steam/vacuum distillation assembly, condenser, Florentine separator.", subOptions: [{ id: "vacuum", label: "Vacuum Distillation", thermalLoad: "low", usesWater: false, polarityFit: ["nonpolar", "mid"], solventName: "Pre-extract / carrier phase", solventRatioMlPerG: 5, auxReagent: "Anhydrous Na₂SO₄ drying agent (15 g per 500 g batch)", tempRange: "40–65 °C at 20–100 mbar", duration: "2 h", notes: "Protects thermolabile volatiles.", steps: ["Charge pre-extract to ≤60% flask volume.", "Apply vacuum and maintain bath T.", "Collect and dry over Na₂SO₄."] }, { id: "steam", label: "Steam Distillation", thermalLoad: "high", usesWater: true, polarityFit: ["nonpolar", "mid"], solventName: "Purified / Distilled Water (steam)", solventRatioMlPerG: 8, auxReagent: "Anhydrous Na₂SO₄ (drying) + NaCl (optional salting-out)", tempRange: "98–100 °C at 1 atm", duration: "3 h", notes: "High heat/water load.", steps: ["Load scaled biomass above steam grid.", "Pass steam upward and condense.", "Separate oil layer and dry."] }] },
-      { id: "soxhlet", name: "Soxhlet Reflux", category: "Chemical", baseYield: "Very High (85–96%)", summary: "Exhaustive hot-solvent reflux.", equipment: "Soxhlet extractor, cellulose thimble, heating mantle, rotary evaporator.", subOptions: [{ id: "ethanol_reflux", label: "Ethanol Reflux", thermalLoad: "high", usesWater: true, polarityFit: ["polar", "mid"], solventName: "Ethanol (70–95%)", solventRatioMlPerG: 10, auxReagent: "Boiling chips / anti-bumping granules", tempRange: "75–80 °C", duration: "5 h (10 cycles)", notes: "Exhaustive but thermally harsh.", steps: ["Pack scaled biomass into thimble.", "Reflux until siphon returns clear.", "Evaporate under reduced pressure."] }] }
-    ];
-
-    const QC_TESTS = [
-      { test: "Active Marker Assay (HPLC/UV)", spec: "90.0–110.0% label claim", defaultVal: "98.4", unit: "%", check: (v) => v >= 90 && v <= 110 },
-      { test: "pH (10% dispersion / topical)", spec: "4.5–6.8", defaultVal: "5.8", unit: "pH", check: (v) => v >= 4.5 && v <= 6.8 },
-      { test: "Viscosity / Homogeneity", spec: "No phase separation; 85–115% target", defaultVal: "96", unit: "% target", check: (v) => v >= 85 && v <= 115 },
-      { test: "Weight / Fill Uniformity", spec: "≤ 5.0% RSD", defaultVal: "2.1", unit: "% RSD", check: (v) => v >= 0 && v <= 5.0 },
-      { test: "Total Aerobic Microbial Count", spec: "≤ 1000 CFU/g", defaultVal: "40", unit: "CFU/g", check: (v) => v >= 0 && v <= 1000 }
-    ];
-
-    let currentPlant = null, currentPart = null, currentCompound = "Quercetin", currentPubChem = null;
-    let activeCategory = "All", selectedMethodId = "maceration", selectedSubId = "anhydrous_soak";
-    let qcValues = QC_TESTS.map((q) => q.defaultVal);
-
-    function formatIngredientQuantity(ing, massUnits) {
-      const density = ing.density || 1.0;
-      if (ing.type === "liquid") {
-        const ml = massUnits / density;
-        const mainStr = ml >= 1000 ? `${(ml / 1000).toFixed(2)} L` : `${ml.toFixed(1)} mL`;
-        const eqStr = massUnits < 1 ? `${(massUnits * 1000).toFixed(0)} mg` : `${massUnits.toFixed(1)} g`;
-        return `<strong>${mainStr}</strong> <span class="muted">(≈ ${eqStr}, ρ=${density.toFixed(2)})</span>`;
-      }
-      if (massUnits < 1) return `<strong>${(massUnits * 1000).toFixed(0)} mg</strong> <span class="muted">(${massUnits.toFixed(3)} g)</span>`;
-      return `<strong>${massUnits.toFixed(1)} g</strong> <span class="muted">(${Math.round(massUnits * 1000).toLocaleString()} mg)</span>`;
-    }
-
-    function setPage(n) {
-      [1, 2, 3, 4, 5, 6].forEach((i) => {
-        document.getElementById(`page${i}`).style.display = i === n ? "block" : "none";
-        document.getElementById(`st${i}`).className = "step-pill" + (i === n ? " active" : "");
-      });
+    function showPage(num) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+      document.getElementById(`page-${num}`).classList.add("active");
+      document.querySelector(`nav button[data-page="${num}"]`).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function findLocalPlant(q) { const s = q.trim().toLowerCase(); return PLANT_DB.find((p) => p.keys.some((k) => s === k || s.includes(k) || k.includes(s))) || null; }
-    async function fetchJson(url) { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } }
+    document.querySelectorAll("nav button").forEach((btn) => {
+      btn.addEventListener("click", () => showPage(Number(btn.dataset.page)));
+    });
+
+    function findLocalPlant(q) {
+      const s = q.trim().toLowerCase();
+      if (!s) return null;
+      return PLANT_DB.find((p) => p.keys.some((k) => k.trim() === s || s.includes(k.trim()) || k.trim().includes(s))) || null;
+    }
+
+    async function fetchJson(url) {
+      try {
+        const r = await fetch(url);
+        return r.ok ? await r.json() : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function resolveScientificName(query) {
+      const local = findLocalPlant(query);
+      if (local?.scientific) return { local, scientific: local.scientific };
+
+      const [gbif, inat] = await Promise.all([
+        fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(query)}`),
+        fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(query)}&per_page=1`)
+      ]);
+
+      const sci =
+        (gbif?.matchType && gbif.matchType !== "NONE" && gbif?.canonicalName) ||
+        inat?.results?.[0]?.name ||
+        query;
+
+      return { local: null, scientific: sci };
+    }
+
     async function fetchPubChemCompound(name) {
-      const d = await fetchJson(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/property/Title,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,ExactMass,InChIKey/JSON`);
+      const d = await fetchJson(
+        `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/property/Title,MolecularFormula,MolecularWeight,XLogP,TPSA/JSON`
+      );
       const p = d?.PropertyTable?.Properties?.[0];
       if (!p) return null;
-      return { cid: p.CID, title: p.Title || name, formula: p.MolecularFormula || "N/A", mw: p.MolecularWeight ?? "N/A", xlogp: p.XLogP ?? null, tpsa: p.TPSA ?? "N/A", hbd: p.HBondDonorCount ?? "N/A", hba: p.HBondAcceptorCount ?? "N/A", exactMass: p.ExactMass ?? "N/A", inchikey: p.InChIKey || "N/A", img: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${p.CID}/PNG?image_size=260x260` };
-    }
-    function getBatchMass() { const val = Number(document.getElementById("batchMassGrams")?.value || 500); return Number.isFinite(val) && val > 0 ? val : 500; }
-    function getExtractQty() { const val = Number(document.getElementById("extractInputQty")?.value || 500); return Number.isFinite(val) && val > 0 ? val : 500; }
-    function inferPolarity(xlogp) { const sel = document.getElementById("polaritySelect").value; if (sel !== "auto") return sel; if (typeof xlogp !== "number") return "mid"; return xlogp < 1 ? "polar" : xlogp <= 3.5 ? "mid" : "nonpolar"; }
-
-    function evaluateSubCompatibility(sub) {
-      const heat = document.getElementById("sensHeat").checked;
-      const water = document.getElementById("sensWater").checked;
-      const oil = document.getElementById("sensOil").checked;
-      const polarity = inferPolarity(currentPubChem?.xlogp);
-      const reasons = [];
-      let status = "ok";
-      let score = 70;
-      if (heat && sub.thermalLoad === "high") { status = "no"; score -= 50; reasons.push("High thermal load risks heat-sensitive degradation."); }
-      if (water && sub.usesWater) { status = "no"; score -= 45; reasons.push("Aqueous/hydroalcoholic media risks hydrolysis."); }
-      if (oil && sub.thermalLoad === "high") { if (status !== "no") status = "warn"; score -= 20; reasons.push("Oxidation risk under prolonged heating."); }
-      if (sub.polarityFit.includes(polarity)) score += 15;
-      else { if (status === "ok") status = "warn"; score -= 15; reasons.push(`Polarity leans ${polarity}; mode favors ${sub.polarityFit.join("/")}.`); }
-      if (sub.thermalLoad === "low" || sub.thermalLoad === "none") score += 10;
-      if (!reasons.length) reasons.push("Compatible with current stability and polarity profile.");
-      const tier = status === "no" ? "not_recommended" : (status === "warn" ? "lower_yield" : (score >= 90 ? "most_suitable" : "suitable"));
-      return { status, tier, score, reasons, polarity };
+      return {
+        cid: p.CID,
+        title: p.Title || name,
+        formula: p.MolecularFormula || "N/A",
+        mw: p.MolecularWeight ?? "N/A",
+        xlogp: p.XLogP ?? null,
+        tpsa: p.TPSA ?? "N/A"
+      };
     }
 
-    function evaluateMethod(m) {
-      const evals = m.subOptions.map((s) => ({ s, fit: evaluateSubCompatibility(s) }));
-      evals.sort((a, b) => b.fit.score - a.fit.score);
-      const best = evals[0];
-      return { status: best.fit.status, tier: best.fit.tier, score: best.fit.score, bestSubId: best.s.id, reasons: best.fit.reasons };
-    }
+    async function runSearch(query) {
+      const trimmed = query.trim();
+      if (!trimmed) return;
 
-    function tierMeta(tier) {
-      if (tier === "most_suitable") return { label: "Most Suitable (High Yield)", cls: "fit-best" };
-      if (tier === "suitable") return { label: "Suitable (Good Yield)", cls: "fit-ok" };
-      if (tier === "lower_yield") return { label: "Suitable / Lower Yield", cls: "fit-warn" };
-      return { label: "Not Recommended", cls: "fit-no" };
-    }
+      const out = document.getElementById("plantOutput");
+      out.innerHTML = `<div class="muted">Querying GBIF, iNaturalist, Wikipedia, and Europe PMC for <strong>${trimmed}</strong>...</div>`;
 
-    function openExtractionPage(name, data = null) {
-      currentCompound = name || currentPart?.compounds?.[0] || "Target Constituent";
-      currentPubChem = data;
-      const prof = COMPOUND_PROFILES[currentCompound.toLowerCase()] || { heat: false, water: false, oil: false, polarity: "auto" };
-      document.getElementById("sensHeat").checked = prof.heat;
-      document.getElementById("sensWater").checked = prof.water;
-      document.getElementById("sensOil").checked = prof.oil;
-      document.getElementById("polaritySelect").value = prof.polarity;
-      setPage(3);
-      document.getElementById("extractionContextBadge").textContent = `${currentPlant.common} • ${currentPart.name} • ${currentCompound}`;
-      document.getElementById("extractionSub").textContent = `Compatibility, yield ranking & batch scaling for ${currentCompound}.`;
-      const rankedAll = EXTRACTION_METHODS.map((m) => ({ m, ev: evaluateMethod(m) })).sort((a, b) => b.ev.score - a.ev.score);
-      selectedMethodId = rankedAll[0].m.id;
-      selectedSubId = rankedAll[0].ev.bestSubId;
-      renderExtraction();
-    }
+      const { local, scientific: lookup } = await resolveScientificName(trimmed);
 
-    function renderExtraction() {
-      const massG = getBatchMass();
-      const polarity = inferPolarity(currentPubChem?.xlogp);
-      document.getElementById("sensitivitySummary").textContent = `Batch: ${massG} g (${(massG / 1000).toFixed(2)} kg) • Polarity: ${polarity} (XLogP: ${currentPubChem?.xlogp ?? "N/A"}).`;
+      const [gbif, inat, wiki, epmc] = await Promise.all([
+        fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(lookup)}`),
+        fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(lookup)}&per_page=1`),
+        fetchJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(lookup)}`),
+        fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup)}&format=json&pageSize=1`)
+      ]);
 
-      const rankedAll = EXTRACTION_METHODS
-        .map((m) => ({ m, ev: evaluateMethod(m) }))
-        .sort((a, b) => b.ev.score - a.ev.score);
+      const itaxon = inat?.results?.[0];
+      const pubCount = epmc?.hitCount ?? null;
 
-      const best = rankedAll[0];
-      const runnerUp = rankedAll.find((x) => x.ev.tier === "suitable" || x.ev.tier === "lower_yield");
-      const blocked = rankedAll.filter((x) => x.ev.tier === "not_recommended").map((x) => x.m.name);
+      document.getElementById("sourceBadges").innerHTML =
+        `<span class="badge ${gbif?.family ? "live" : ""}">GBIF: ${gbif?.family ? "live" : "curated"}</span>` +
+        `<span class="badge ${itaxon?.name ? "live" : ""}">iNaturalist: ${itaxon?.name ? "live" : "curated"}</span>` +
+        `<span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>` +
+        `<span class="badge ${typeof pubCount === "number" ? "live" : ""}">Europe PMC: ${typeof pubCount === "number" ? `${pubCount.toLocaleString()} refs` : "link"}</span>`;
 
-      document.getElementById("extractionRankingBanner").innerHTML =
-        `<strong>Most Suitable (High Output):</strong> ${best.m.name} (${best.m.baseYield}) &bull; ` +
-        `<strong>Suitable / Alternative:</strong> ${runnerUp ? `${runnerUp.m.name} (${runnerUp.m.baseYield})` : "See table"} &bull; ` +
-        `<strong>Not Recommended:</strong> ${blocked.length ? blocked.join(", ") : "None under current profile"}`;
+      const sciName = local?.scientific || gbif?.canonicalName || itaxon?.name || trimmed;
+      const commonName = local?.common || itaxon?.preferred_common_name || wiki?.title || trimmed;
 
-      const hideBlocked = document.getElementById("onlyCompatibleToggle").checked;
-      let list = (activeCategory === "All" ? rankedAll : rankedAll.filter((x) => x.m.category === activeCategory));
-      if (hideBlocked && list.some((x) => x.ev.tier !== "not_recommended")) list = list.filter((x) => x.ev.tier !== "not_recommended");
-      if (!list.some((x) => x.m.id === selectedMethodId) && list.length) { selectedMethodId = list[0].m.id; selectedSubId = list[0].ev.bestSubId; }
+      const tax = {
+        kingdom: gbif?.kingdom || itaxon?.ancestors?.find((a) => a.rank === "kingdom")?.name || local?.taxonomy?.kingdom || "Plantae",
+        phylum: gbif?.phylum || itaxon?.ancestors?.find((a) => a.rank === "phylum")?.name || local?.taxonomy?.phylum || "Tracheophyta",
+        class: gbif?.class || itaxon?.ancestors?.find((a) => a.rank === "class")?.name || local?.taxonomy?.class || "Magnoliopsida",
+        order: gbif?.order || itaxon?.ancestors?.find((a) => a.rank === "order")?.name || local?.taxonomy?.order || "Verify via GBIF/POWO",
+        family: gbif?.family || itaxon?.ancestors?.find((a) => a.rank === "family")?.name || local?.taxonomy?.family || "Verify via GBIF/POWO",
+        genus: gbif?.genus || local?.taxonomy?.genus || sciName.split(" ")[0] || "—",
+        species: gbif?.species?.replace(/^[^\s]+\s+/, "") || local?.taxonomy?.species || sciName.split(" ").slice(1).join(" ") || "—"
+      };
 
-      const grid = document.getElementById("methodCards");
-      grid.innerHTML = list.map(({ m, ev }) => {
-        const tm = tierMeta(ev.tier);
-        return `<button type="button" class="method-card ${m.id === selectedMethodId ? "selected" : ""} ${ev.tier === "not_recommended" ? "blocked" : ""}" data-mid="${m.id}"><span class="badge cat">${m.category}</span><span class="badge ${tm.cls}">${tm.label}</span><div class="part-title" style="margin-top:4px;">${m.name}</div><div class="part-sub">Yield: ${m.baseYield} &bull; ${ev.reasons[0]}</div></button>`;
-      }).join("");
-      grid.querySelectorAll(".method-card").forEach((b) => b.addEventListener("click", () => { selectedMethodId = b.dataset.mid; selectedSubId = evaluateMethod(EXTRACTION_METHODS.find((x) => x.id === selectedMethodId)).bestSubId; renderExtraction(); }));
+      const parts = local?.parts || [
+        {
+          name: "Leaf / Aerial",
+          use: "Part-level phytochemistry not in local curated DB; verify against primary monographs.",
+          compounds: [],
+          auth: "Verify stomatal index, vein-islet, LOD & ash via WHO/POWO.",
+          standards: "Pending verification"
+        },
+        {
+          name: "Root / Subterranean",
+          use: "Part-level phytochemistry not in local curated DB; verify against primary monographs.",
+          compounds: [],
+          auth: "Verify microscopy, acid-insoluble ash & assay via API/EMA.",
+          standards: "Pending verification"
+        }
+      ];
 
-      document.getElementById("extractionRankTable").innerHTML = `<table class="data-table"><thead><tr><th>Rank</th><th>Method</th><th>Expected Output / Yield</th><th>Suitability Tier</th><th>Reason</th></tr></thead><tbody>${rankedAll.map(({ m, ev }, idx) => {
-        const tm = tierMeta(ev.tier);
-        return `<tr><td><strong>#${idx + 1}</strong></td><td><strong>${m.name}</strong></td><td>${m.baseYield}</td><td><span class="badge ${tm.cls}">${tm.label}</span></td><td>${ev.reasons[0]}</td></tr>`;
-      }).join("")}</tbody></table>`;
+      currentPlant = { scientific: sciName, common: commonName, parts, isCurated: Boolean(local) };
+      document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
 
-      const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
-      const panel = document.getElementById("subOptionPanel");
-      if (!m) { panel.style.display = "none"; return; }
-      panel.style.display = "block";
-      const sub = m.subOptions.find((s) => s.id === selectedSubId) || m.subOptions[0];
-      selectedSubId = sub.id;
-      const fit = evaluateSubCompatibility(sub);
-      const tm = tierMeta(fit.tier);
-      const solventMl = massG * sub.solventRatioMlPerG;
+      const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
+      document.getElementById("liveSourceLinks").innerHTML =
+        `<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">GBIF</a>` +
+        `<a href="https://www.inaturalist.org/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">iNaturalist</a>` +
+        `<a href="https://powo.science.kew.org/results?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Kew POWO</a>` +
+        `<a href="https://europepmc.org/search?query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Europe PMC</a>` +
+        `<a href="https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">PubChem</a>`;
 
-      document.getElementById("selectedMethodTitle").textContent = `${m.name} — ${sub.label}`;
-      document.getElementById("selectedMethodCat").textContent = m.category;
-      const fb = document.getElementById("selectedFitBadge");
-      fb.className = "badge " + tm.cls;
-      fb.textContent = tm.label;
+      out.innerHTML =
+        `<div class="hero">${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}<div style="flex:1;min-width:240px;"><h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3><div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div><div style="font-size:13px;">${wiki?.extract || "Botanical record loaded from GBIF/iNaturalist/curated DB."}</div></div></div>` +
+        `<div class="info-grid"><div class="info-box"><h4>Taxonomy</h4><table class="tax-table"><tr><td>Kingdom</td><td>${tax.kingdom}</td></tr><tr><td>Phylum</td><td>${tax.phylum}</td></tr><tr><td>Class</td><td>${tax.class}</td></tr><tr><td>Order</td><td>${tax.order}</td></tr><tr><td>Family</td><td><strong>${tax.family}</strong></td></tr><tr><td>Genus</td><td><em>${tax.genus}</em></td></tr><tr><td>Species</td><td><em>${tax.species}</em></td></tr></table></div><div class="info-box"><h4>Geography</h4>${local?.geography || `Occurrence lookup via GBIF/POWO for <em>${sciName}</em>.`}</div><div class="info-box"><h4>Soil &amp; Climate</h4>${local?.geology || "Verify via regional flora / POWO."}</div><div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical:</strong> ${local?.physicalEval || "Verify LOD, ash, and extractive values."}</div><div style="margin-top:6px;"><strong>Chemical:</strong> ${local?.chemicalProfile || "Pending part-specific monograph curation."}</div></div></div>` +
+        `<div class="info-box" style="margin-top:12px;"><h4>Authentication Factors, Quantitative Indices &amp; Standards</h4><div class="table-wrap"><table class="data-table"><thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${p.name}</strong></td><td>${p.compounds.length ? p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("") : `<span class="muted">Pending verification</span>`}</td><td>${p.auth}</td><td>${p.standards}</td></tr>`).join("")}</tbody></table></div></div>` +
+        `<div class="parts-grid" style="margin-top:14px;">${parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div><div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.length ? p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("") : `<span class="muted">Pending verification</span>`}</div></button>`).join("")}</div>`;
 
-      document.getElementById("subOptionWrap").innerHTML = `<select id="subSelect" style="width:100%;">${m.subOptions.map((s) => `<option value="${s.id}" ${s.id === sub.id ? "selected" : ""}>${s.label}</option>`).join("")}</select>`;
-      document.getElementById("subSelect").addEventListener("change", (e) => { selectedSubId = e.target.value; renderExtraction(); });
+      out.querySelectorAll(".part-card").forEach((b) =>
+        b.addEventListener("click", () => {
+          const picked = currentPlant.parts[Number(b.dataset.pidx)];
+          currentPart = picked;
+          document.getElementById("handoffPart").textContent = picked.name;
+          openPartPage(picked);
+          showPage(2);
+        })
+      );
 
-      const ban = document.getElementById("compatibilityBanner");
-      ban.className = "alert-box " + (fit.tier === "most_suitable" || fit.tier === "suitable" ? "ok" : fit.tier === "lower_yield" ? "warn" : "");
-      ban.innerHTML = `<strong>${tm.label}:</strong> ${fit.reasons.join(" ")} (Estimated yield: ${m.baseYield})`;
+      document.getElementById("pharmaOutput").innerHTML =
+        `<strong>${commonName} (<em>${sciName}</em>)</strong> — Europe PMC records: <strong>${typeof pubCount === "number" ? pubCount.toLocaleString() : "Verify online"}</strong>. <a href="https://europepmc.org/search?query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Open literature search</a>`;
 
-      document.getElementById("sopReagents").innerHTML = `<div><strong>Plant Material:</strong> ${massG} g (${currentPart.name})</div><div><strong>Solvent:</strong> ${sub.solventName} &mdash; <strong>${solventMl.toLocaleString()} mL (${(solventMl / 1000).toFixed(2)} L)</strong></div><div><strong>Aux / Reagent:</strong> ${sub.auxReagent} (~${(massG / 500).toFixed(2)}&times; 500 g baseline)</div>`;
-      document.getElementById("sopParams").innerHTML = `<div><strong>Temperature / Pressure:</strong> ${sub.tempRange}</div><div><strong>Duration:</strong> ${sub.duration}</div><div><strong>Equipment:</strong> ${m.equipment}</div>`;
-      document.getElementById("sopNotes").textContent = sub.notes;
-      document.getElementById("sopSteps").innerHTML = sub.steps.map((st, idx) => idx === 0 ? `<li>Weigh <strong>${massG} g</strong> of ${currentPart.name} (${currentPlant.scientific}) and ${st.charAt(0).toLowerCase() + st.slice(1)}</li>` : idx === 1 ? `<li>Add <strong>${solventMl.toLocaleString()} mL</strong> of ${sub.solventName} at <strong>${sub.tempRange}</strong>; ${st.charAt(0).toLowerCase() + st.slice(1)}</li>` : `<li>${st}</li>`).join("");
-    }
-
-    function openPage4() {
-      setPage(4);
-      const prof = COMPOUND_PROFILES[currentCompound.toLowerCase()] || { activities: ["Antioxidant", "Anti-inflammatory", "Botanical Screening"], moa: "Review peer-reviewed pharmacology and PubChem bioassays for target pathways.", safety: "Verify acute/chronic toxicology, dose ceiling, and herb-drug interactions.", reg: "Cross-check WHO, EMA HMPC, NIH NCCIH, and national pharmacopoeial monographs." };
-      document.getElementById("pharmBadge").textContent = `${currentPlant.common} • ${currentCompound}`;
-      document.getElementById("pharmTitle").textContent = `Pharmacology — ${currentCompound}`;
-      document.getElementById("pharmSub").textContent = `Isolated from ${currentPart.name} (${currentPlant.scientific}).`;
-      document.getElementById("pharmActivities").innerHTML = prof.activities.map((a) => `<span class="badge live">${a}</span>`).join("");
-      document.getElementById("pharmMoa").textContent = prof.moa;
-      document.getElementById("pharmSafety").textContent = prof.safety;
-      document.getElementById("pharmReg").textContent = prof.reg;
-      const compounds = currentPart?.compounds || [currentCompound];
-      document.getElementById("pharmMatrix").innerHTML = `<table class="data-table"><thead><tr><th>Constituent</th><th>Thermal / Water Fit</th><th>Recommended Use</th><th>Regulatory / Monograph Check</th></tr></thead><tbody>${compounds.map((c) => { const p = COMPOUND_PROFILES[c.toLowerCase()]; return `<tr><td><strong>${c}</strong></td><td>${p ? `${p.heat ? "Heat-sensitive" : "Heat-stable"}, ${p.water ? "Water-sensitive" : "Hydro-tolerant"}` : "Verify stability"}</td><td>${p ? p.activities.join(", ") : "Pharmacognosy screening"}</td><td>${p ? p.reg : "WHO / IP / EMA reference"}</td></tr>`; }).join("")}</tbody></table>`;
-    }
-
-    function populateDosageSelect() {
-      const cls = document.getElementById("formClassSelect").value;
-      const polarity = inferPolarity(currentPubChem?.xlogp);
-      const filtered = cls === "All" ? FORMULATION_OPTIONS : FORMULATION_OPTIONS.filter((f) => f.cls === cls);
-      const sel = document.getElementById("dosageFormSelect");
-      const prev = sel.value;
-      sel.innerHTML = filtered.map((f) => `<option value="${f.id}">[${f.cls}] ${f.name}${f.polarity.includes(polarity) ? " ★ Suitable" : ""}</option>`).join("");
-      const suitable = FORMULATION_OPTIONS.filter((f) => f.polarity.includes(polarity)).slice(0, 6).map((f) => f.name);
-      document.getElementById("suitableFormsBanner").innerHTML = `<strong>Market-Available Suitability Advisory (${currentCompound} • ${polarity}):</strong> Most suitable options include <strong>${suitable.join(", ")}</strong>. Total catalog: <strong>${FORMULATION_OPTIONS.length}</strong> formulations.`;
-      document.getElementById("preparableFormsList").innerHTML = PREPARABLE_NEXTGEN_FORMS.map((p) => `<div style="margin-bottom:4px;"><span class="badge ref">Preparable</span> <strong>${p.name}:</strong> ${p.why}</div>`).join("");
-      const nextId = filtered.some((f) => f.id === prev) ? prev : (filtered.find((f) => f.polarity.includes(polarity)) || filtered[0]).id;
-      sel.value = nextId;
-      renderFormulation(nextId);
-    }
-
-    function openPage5() { setPage(5); populateDosageSelect(); }
-
-    function renderFormulation(id) {
-      const f = FORMULATION_OPTIONS.find((x) => x.id === id) || FORMULATION_OPTIONS[0];
-      const activeQty = getExtractQty();
-      const activeRow = f.ingredients[0];
-      const totalBatchQty = activeQty / (activeRow.pct / 100);
-      const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
-      const sub = m?.subOptions.find((s) => s.id === selectedSubId) || m?.subOptions[0];
-      document.getElementById("formSub").textContent = `${currentPlant.common} • ${currentPart.name} • ${currentCompound} • Extract Input: ${activeQty} • Extraction: ${m?.name || ""} (${sub?.label || ""})`;
-      document.getElementById("formRationale").textContent = f.rationale;
-      document.getElementById("formYield").innerHTML = `<div><strong>Total Batch Equivalent:</strong> ${totalBatchQty.toFixed(1)} units</div><div><strong>Active Loading:</strong> ${activeRow.pct}% (${activeQty} units)</div>`;
-      document.getElementById("formCqa").textContent = f.cqa;
-      document.getElementById("formFormulaTable").innerHTML = `<table class="data-table"><thead><tr><th>Ingredient</th><th>Phase / Type</th><th>% w/w</th><th>Scaled Quantity (Unit-Accurate)</th></tr></thead><tbody>${f.ingredients.map((ing) => { const qty = totalBatchQty * ing.pct / 100; return `<tr><td><strong>${ing.name}</strong></td><td>${ing.role} (${ing.type})</td><td>${ing.pct}%</td><td>${formatIngredientQuantity(ing, qty)}</td></tr>`; }).join("")}</tbody></table>`;
-      document.getElementById("formSteps").innerHTML = f.steps.map((s) => `<li>${s}</li>`).join("");
-    }
-
-    function openPage6() {
-      setPage(6);
-      const f = FORMULATION_OPTIONS.find((x) => x.id === document.getElementById("dosageFormSelect")?.value) || FORMULATION_OPTIONS[0];
-      document.getElementById("evalSub").textContent = `${currentPlant.common} (${currentPlant.scientific}) • ${currentPart.name} • ${currentCompound} • ${f.name}`;
-      const tests = EVAL_PROTOCOLS[f.qcGroup] || EVAL_PROTOCOLS.topical_semisolid;
-      document.getElementById("evalStandardsWrap").innerHTML = `<table class="data-table"><thead><tr><th>Evaluation Test</th><th>How to Perform (Procedure)</th><th>Quality Standard / Requirement</th></tr></thead><tbody>${tests.map((t) => `<tr><td><strong>${t.test}</strong></td><td>${t.method}</td><td>${t.req}</td></tr>`).join("")}</tbody></table>`;
-      renderEvaluationTable();
-    }
-
-    function renderEvaluationTable() {
-      const wrap = document.getElementById("evalTableWrap");
-      let allPass = true;
-      wrap.innerHTML = `<table class="data-table"><thead><tr><th>Evaluation Parameter</th><th>Compendial Spec</th><th>Observed</th><th>Unit</th><th>Status</th></tr></thead><tbody>${QC_TESTS.map((q, idx) => { const num = Number(qcValues[idx]); const ok = Number.isFinite(num) && q.check(num); if (!ok) allPass = false; return `<tr><td><strong>${q.test}</strong></td><td>${q.spec}</td><td><input type="number" step="0.1" value="${qcValues[idx]}" data-qidx="${idx}" style="width:95px;padding:6px 8px;" /></td><td>${q.unit}</td><td><span class="badge ${ok ? "fit-ok" : "fit-no"}">${ok ? "PASS" : "FAIL"}</span></td></tr>`; }).join("")}</tbody></table>`;
-      wrap.querySelectorAll("input[data-qidx]").forEach((inp) => inp.addEventListener("input", () => { qcValues[Number(inp.dataset.qidx)] = inp.value; renderEvaluationTable(); }));
-      const banner = document.getElementById("evalSummaryBanner");
-      banner.className = "alert-box " + (allPass ? "ok" : "");
-      banner.innerHTML = allPass ? "<strong>QC Disposition — PASS:</strong> All formulation evaluation parameters meet acceptance criteria." : "<strong>QC Disposition — OOS / HOLD:</strong> One or more parameters are out of specification; review formula/process before release.";
+      updateExtractionAndFormulation();
     }
 
     async function openPartPage(part) {
-      currentPart = part;
-      setPage(2);
-      document.getElementById("partBadge").textContent = `${currentPlant.common} • ${part.name}`;
-      document.getElementById("page2Title").textContent = `Active Constituents & Constants in ${part.name}`;
-      document.getElementById("page2Sub").textContent = part.use;
-      const chemDiv = document.getElementById("chemOutput");
-      chemDiv.innerHTML = `<div class="muted">Querying PubChem chemical constants...</div>`;
-      const results = await Promise.all(part.compounds.map(async (c) => ({ name: c, data: await fetchPubChemCompound(c) })));
-      chemDiv.innerHTML = results.map(({ name, data }, i) => {
-        const title = data?.title || name;
-        const prof = COMPOUND_PROFILES[name.toLowerCase()] || COMPOUND_PROFILES[title.toLowerCase()];
-        const activityText = prof ? `<strong>Body Activity:</strong> ${prof.bodyEffect} <div style="margin-top:4px;">${prof.activities.map((a) => `<span class="badge live">${a}</span>`).join("")}</div>` : `<strong>Body Activity:</strong> Botanical constituent under screening; review pharmacology &amp; PubChem bioassays on Page 4.`;
-        return `<div class="chem-card"><div>${data ? `<img class="chem-img" src="${data.img}" alt="${title}" />` : ""}<div style="display:flex;justify-content:space-between;"><strong>${title}</strong><span class="badge ${data ? "live" : "ref"}">${data ? `CID ${data.cid}` : "Ref"}</span></div><div class="const-grid"><div><strong>Formula:</strong> ${data?.formula || "N/A"}</div><div><strong>MW:</strong> ${data?.mw ?? "N/A"}</div><div><strong>XLogP:</strong> ${data?.xlogp ?? "N/A"}</div><div><strong>TPSA:</strong> ${data?.tpsa ?? "N/A"}</div><div><strong>HBD/HBA:</strong> ${data ? `${data.hbd}/${data.hba}` : "N/A"}</div><div><strong>Exact Mass:</strong> ${data?.exactMass ?? "N/A"}</div></div><div class="muted" style="margin-top:6px;word-break:break-all;"><strong>InChIKey:</strong> ${data?.inchikey || "Pending PubChem sync"}</div><div class="activity-box">${activityText}</div></div><button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Page 3 (Extract)</button></div>`;
-      }).join("");
-      chemDiv.querySelectorAll(".extract-btn").forEach((b) => { const item = results[Number(b.dataset.idx)]; b.addEventListener("click", () => openExtractionPage(item.data?.title || item.name, item.data)); });
-    }
-    async function resolveScientificName(query) {
-  const local = findLocalPlant(query);
-  if (local?.scientific) return { local, scientific: local.scientific };
-
-  const [gbif, inat] = await Promise.all([
-    fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(query)}`),
-    fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(query)}&per_page=1`)
-  ]);
-
-  const sci =
-    (gbif?.matchType && gbif.matchType !== "NONE" && gbif?.canonicalName) ||
-    inat?.results?.[0]?.name ||
-    query;
-
-  return { local: null, scientific: sci };
-}
-
-async function fetchPlantCompoundsFallback(scientificName) {
-  const data = await fetchJson(
-    `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(scientificName)}/cids/JSON`
-  );
-  if (data?.IdentifierList?.CID?.length) {
-    return [scientificName];
-  }
-  return [];
-}
-
-async function runSearch(query) {
-  const out = document.getElementById("plantOutput");
-  out.innerHTML = `<div class="muted">Querying GBIF, iNaturalist, Wikipedia, and Europe PMC for <strong>${query}</strong>...</div>`;
-
-  const { local, scientific: lookup } = await resolveScientificName(query);
-
-  const [gbif, inat, wiki, epmc] = await Promise.all([
-    fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(lookup)}`),
-    fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(lookup)}&per_page=1`),
-    fetchJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(lookup)}`),
-    fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup)}&format=json&pageSize=1`)
-  ]);
-
-  const itaxon = inat?.results?.[0];
-  const pubCount = epmc?.hitCount ?? null;
-
-  document.getElementById("sourceBadges").innerHTML =
-    `<span class="badge ${gbif?.family ? "live" : ""}">GBIF: ${gbif?.family ? "live" : "curated"}</span>` +
-    `<span class="badge ${itaxon?.name ? "live" : ""}">iNaturalist: ${itaxon?.name ? "live" : "curated"}</span>` +
-    `<span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>` +
-    `<span class="badge ${typeof pubCount === "number" ? "live" : ""}">Europe PMC: ${typeof pubCount === "number" ? `${pubCount.toLocaleString()} refs` : "link"}</span>`;
-
-  const sciName = local?.scientific || gbif?.canonicalName || itaxon?.name || query;
-  const commonName = local?.common || itaxon?.preferred_common_name || wiki?.title || query;
-
-  const tax = {
-    kingdom: gbif?.kingdom || itaxon?.ancestors?.find((a) => a.rank === "kingdom")?.name || local?.taxonomy?.kingdom || "Plantae",
-    phylum: gbif?.phylum || itaxon?.ancestors?.find((a) => a.rank === "phylum")?.name || local?.taxonomy?.phylum || "Tracheophyta",
-    class: gbif?.class || itaxon?.ancestors?.find((a) => a.rank === "class")?.name || local?.taxonomy?.class || "Magnoliopsida",
-    order: gbif?.order || itaxon?.ancestors?.find((a) => a.rank === "order")?.name || local?.taxonomy?.order || "Verify via GBIF/POWO",
-    family: gbif?.family || itaxon?.ancestors?.find((a) => a.rank === "family")?.name || local?.taxonomy?.family || "Verify via GBIF/POWO",
-    genus: gbif?.genus || local?.taxonomy?.genus || sciName.split(" ")[0] || "—",
-    species: gbif?.species?.replace(/^[^\s]+\s+/, "") || local?.taxonomy?.species || sciName.split(" ").slice(1).join(" ") || "—"
-  };
-
-  let parts = local?.parts;
-  if (!parts) {
-    const apiCompounds = await fetchPlantCompoundsFallback(sciName);
-    parts = [
-      {
-        name: "Aerial / Leaf",
-        use: "Part-specific chemistry pending curation; verify against primary monographs.",
-        compounds: apiCompounds,
-        auth: "Verify stomatal index, vein-islet, LOD, and ash via WHO/POWO.",
-        standards: "Pending verification"
-      },
-      {
-        name: "Root / Subterranean",
-        use: "Part-specific chemistry pending curation; verify against primary monographs.",
-        compounds: [],
-        auth: "Verify microscopy, acid-insoluble ash, and assay via API/EMA.",
-        standards: "Pending verification"
+      const target = document.getElementById("constituentsOutput");
+      if (!part.compounds.length) {
+        target.innerHTML = `<div class="notice">No verified part-level constituents are curated yet for <strong>${currentPlant.scientific}</strong> (${part.name}). Use the PubChem or Kew POWO links on Stage 1.</div>`;
+        return;
       }
-    ];
-  }
+      target.innerHTML = `<div class="muted">Fetching PubChem properties for ${part.compounds.join(", ")}...</div>`;
+      const rows = await Promise.all(part.compounds.map((c) => fetchPubChemCompound(c)));
+      target.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>Compound</th><th>CID</th><th>Formula</th><th>MW</th><th>XLogP</th><th>TPSA</th></tr></thead><tbody>${rows.map((r, i) => r ? `<tr><td><strong>${r.title}</strong></td><td>${r.cid}</td><td>${r.formula}</td><td>${r.mw}</td><td>${r.xlogp ?? "N/A"}</td><td>${r.tpsa}</td></tr>` : `<tr><td><strong>${part.compounds[i]}</strong></td><td colspan="5" class="muted">Not found in PubChem</td></tr>`).join("")}</tbody></table></div>`;
+    }
 
-  currentPlant = { scientific: sciName, common: commonName, parts };
-  document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
+    function updateExtractionAndFormulation() {
+      const batch = Number(document.getElementById("batchMassGrams").value) || 500;
+      const target = Number(document.getElementById("extractInputQty").value) || 50;
+      const pol = document.getElementById("polaritySelect").value;
+      const solvent = pol === "nonpolar" ? "Supercritical CO2 / n-Hexane" : pol === "polar" ? "Distilled Water / 70% Ethanol" : "50:50 Ethanol-Water";
+      document.getElementById("extractionOutput").innerHTML =
+        `<div class="info-box"><h4>Recommended Extraction Draft</h4><div>Solvent system: <strong>${solvent}</strong></div><div>Target extract: <strong>${target} g</strong> from <strong>${batch} g</strong> batch</div></div>`;
+      document.getElementById("formulationOutput").innerHTML =
+        `<div class="info-box"><h4>Draft Excipient Ratio (${currentPlant ? currentPlant.common : "General"})</h4><div>Extract active: <strong>${target} g</strong> · Diluent / Binder: <strong>${Math.max(0, batch - target)} g</strong> (verify against IID &amp; monograph limits).</div></div>`;
+    }
 
-  const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
-  document.getElementById("liveSourceLinks").innerHTML =
-    `<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">GBIF (${sciName})</a>` +
-    `<a href="https://www.inaturalist.org/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">iNaturalist</a>` +
-    `<a href="https://powo.science.kew.org/results?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Kew POWO</a>` +
-    `<a href="https://europepmc.org/search?query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Europe PMC</a>` +
-    `<a href="https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">PubChem</a>` +
-    `<a href="https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine" target="_blank" rel="noopener">WHO Monographs</a>` +
-    `<a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA HMPC</a>`;
+    ["batchMassGrams", "extractInputQty", "polaritySelect", "sensHeat", "sensWater", "sensOil"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", updateExtractionAndFormulation);
+    });
 
-  out.innerHTML =
-    `<div class="hero">${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}<div style="flex:1;min-width:240px;"><h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3><div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div><div style="font-size:13px;line-height:1.55;">${wiki?.extract || "Multi-source botanical record loaded from GBIF/iNaturalist/curated monograph."}</div></div></div>` +
-    `<div class="info-grid"><div class="info-box"><h4>Taxonomical Classification</h4><table class="tax-table"><tr><td>Kingdom</td><td>${tax.kingdom}</td></tr><tr><td>Phylum</td><td>${tax.phylum}</td></tr><tr><td>Class</td><td>${tax.class}</td></tr><tr><td>Order</td><td>${tax.order}</td></tr><tr><td>Family</td><td><strong>${tax.family}</strong></td></tr><tr><td>Genus</td><td><em>${tax.genus}</em></td></tr><tr><td>Species</td><td><em>${tax.species}</em></td></tr></table></div><div class="info-box"><h4>Geographical Distribution</h4>${local?.geography || `Global occurrence check via GBIF & iNaturalist for <em>${sciName}</em>.`}</div><div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${local?.geology || "Soil pH, drainage, and climatic range verified via POWO/regional flora."}</div><div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical Evaluation:</strong> ${local?.physicalEval || "LOD, total ash, acid-insoluble ash, and extractive values per monograph."}</div><div style="margin-top:6px;"><strong>Chemical Profile:</strong> ${local?.chemicalProfile || "Part-specific chemistry pending curation; verify via PubChem/Europe PMC."}</div></div></div>` +
-    `<div class="info-box" style="margin-top:12px;"><h4>Authentication Factors, Quantitative Indices &amp; Standards</h4><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="data-table"><thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${p.name}</strong></td><td>${p.compounds.length ? p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("") : `<span class="muted">Pending verification</span>`}</td><td>${p.auth}</td><td>${p.standards}</td></tr>`).join("")}</tbody></table></div></div>` +
-    `<div class="parts-grid" style="margin-top:14px;">${parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div><div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.length ? p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("") : `<span class="muted">Pending verification</span>`}</div></button>`).join("")}</div>`;
+    const chips = document.getElementById("quickChips");
+    PLANT_DB.forEach((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "badge";
+      b.textContent = p.common;
+      b.style.cursor = "pointer";
+      b.addEventListener("click", () => {
+        document.getElementById("plantInput").value = p.scientific;
+        runSearch(p.scientific);
+      });
+      chips.appendChild(b);
+    });
 
-  out.querySelectorAll(".part-card").forEach((b) =>
-    b.addEventListener("click", () => {
-      const picked = currentPlant.parts[Number(b.dataset.pidx)];
-      document.getElementById("handoffPart").textContent = picked.name;
-      openPartPage(picked);
-    })
-  );
-}
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      runSearch(document.getElementById("plantInput").value);
+    });
+    document.getElementById("plantInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runSearch(e.target.value);
+    });
 
-    
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
 
-    const chips = ["Neem", "Ginger", "Hibiscus", "Turmeric", "Tulsi"];
-    const chipWrap = document.getElementById("quickChips");
-    chipWrap.innerHTML = chips.map((c) => `<button type="button" class="chip">${c}</button>`).join("");
-    chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { document.getElementById("plantInput").value = b.textContent; runSearch(b.textContent); }));
-
-    document.querySelectorAll(".step-pill[data-goto]").forEach((pill) => pill.addEventListener("click", () => { const target = Number(pill.dataset.goto); if (!currentPlant && target > 1) return; if (target === 2 && currentPart) openPartPage(currentPart); else if (target === 3 && currentPart) openExtractionPage(currentCompound, currentPubChem); else if (target === 4 && currentPart) openPage4(); else if (target === 5 && currentPart) openPage5(); else if (target === 6 && currentPart) openPage6(); else setPage(1); }));
-    document.querySelectorAll("[data-preset]").forEach((el) => el.addEventListener("click", () => { document.getElementById("batchMassGrams").value = el.dataset.preset; renderExtraction(); }));
-    document.querySelectorAll("[data-fpreset]").forEach((el) => el.addEventListener("click", () => { document.getElementById("extractInputQty").value = el.dataset.fpreset; renderFormulation(document.getElementById("dosageFormSelect").value); }));
-    document.getElementById("formClassSelect").addEventListener("change", populateDosageSelect);
-    document.getElementById("dosageFormSelect").addEventListener("change", (e) => renderFormulation(e.target.value));
-    document.getElementById("extractInputQty").addEventListener("input", () => renderFormulation(document.getElementById("dosageFormSelect").value));
-    ["batchMassGrams", "sensHeat", "sensWater", "sensOil", "polaritySelect", "onlyCompatibleToggle"].forEach((id) => { const el = document.getElementById(id); el.addEventListener("change", renderExtraction); el.addEventListener("input", renderExtraction); });
-    document.getElementById("categoryFilters").querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => { activeCategory = btn.dataset.cat; document.getElementById("categoryFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn)); renderExtraction(); }));
-    document.getElementById("copySopBtn").addEventListener("click", async () => { const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId); const s = m?.subOptions.find((o) => o.id === selectedSubId) || m?.subOptions[0]; if (!m || !s) return; const massG = getBatchMass(); const text = `${currentPlant.common} (${currentPart.name}, ${massG} g) -> ${currentCompound}\nMethod: ${m.name} - ${s.label}\nSolvent: ${s.solventName} (${(massG * s.solventRatioMlPerG).toLocaleString()} mL)\nTemp/Press: ${s.tempRange}`; try { await navigator.clipboard.writeText(text); document.getElementById("copyStatus").textContent = "Copied."; } catch { document.getElementById("copyStatus").textContent = "Copy manually."; } });
-    document.getElementById("resetQcBtn").addEventListener("click", () => { qcValues = QC_TESTS.map((q) => q.defaultVal); renderEvaluationTable(); });
-    document.getElementById("copyQcBtn").addEventListener("click", async () => { const lines = QC_TESTS.map((q, i) => `${q.test}: ${qcValues[i]} ${q.unit} (Spec: ${q.spec})`); try { await navigator.clipboard.writeText(lines.join("\n")); document.getElementById("qcCopyStatus").textContent = "QC summary copied."; } catch { document.getElementById("qcCopyStatus").textContent = "Copy manually."; } });
-    document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); runSearch(document.getElementById("plantInput").value.trim()); });
-    document.getElementById("backTo1Btn").addEventListener("click", () => setPage(1));
-    document.getElementById("backTo2Btn").addEventListener("click", () => setPage(2));
-    document.getElementById("backTo3Btn").addEventListener("click", () => setPage(3));
-    document.getElementById("backTo4Btn").addEventListener("click", () => setPage(4));
-    document.getElementById("backTo5Btn").addEventListener("click", () => setPage(5));
-    document.getElementById("toPage4Btn").addEventListener("click", openPage4);
-    document.getElementById("toPage5Btn").addEventListener("click", openPage5);
-    document.getElementById("toPage6Btn").addEventListener("click", openPage6);
-    document.getElementById("handoffDefaultBtn").addEventListener("click", () => openExtractionPage(currentPart?.compounds?.[0]));
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
-
-    runSearch("Neem");
+    runSearch("Azadirachta indica");
   </script>
 </body>
 </html>
