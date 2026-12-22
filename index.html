@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PhytoFormulate Studio — Stage 3 (Batch Scaling)</title>
+  <title>PhytoFormulate Studio — Complete 5-Stage App</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
@@ -93,7 +93,7 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 1: PLANT DISCOVERY ==================== -->
+    <!-- PAGE 1 -->
     <div class="card" id="page1">
       <form id="searchForm" class="row">
         <input id="plantInput" type="text" value="Hibiscus" placeholder="Enter vernacular, common, or scientific name (e.g. Hibiscus, Turmeric, Tulsi, Neem)..." style="flex:1;min-width:220px;" required />
@@ -104,7 +104,7 @@
       <div id="plantOutput" style="margin-top:10px;"></div>
     </div>
 
-    <!-- ==================== PAGE 2: PART-SPECIFIC CONSTITUENTS ==================== -->
+    <!-- PAGE 2 -->
     <div class="card" id="page2" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <button type="button" class="back-btn" id="backTo1Btn">&larr; Back to Plant Overview (Page 1)</button>
@@ -122,7 +122,7 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 3: ISOLATION & EXTRACTION STUDIO ==================== -->
+    <!-- PAGE 3 -->
     <div class="card" id="page3" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <button type="button" class="back-btn" id="backTo2Btn">&larr; Back to Constituents (Page 2)</button>
@@ -137,8 +137,8 @@
           <label class="muted">Plant Material Mass (g):
             <input id="batchMassGrams" type="number" min="10" max="50000" step="10" value="500" style="width:120px;padding:6px 10px;" />
           </label>
-          <span class="chip" style="cursor:pointer;" data-preset="500">500 g</span>
-          <span class="chip" style="cursor:pointer;" data-preset="1000">1 kg (1000 g)</span>
+          <button type="button" class="chip" data-preset="500">500 g</button>
+          <button type="button" class="chip" data-preset="1000">1 kg (1000 g)</button>
           <label class="muted"><input type="checkbox" id="sensHeat" /> Heat-sensitive</label>
           <label class="muted"><input type="checkbox" id="sensWater" /> Water-sensitive</label>
           <label class="muted"><input type="checkbox" id="sensOil" /> Oil / oxidation-sensitive</label>
@@ -195,7 +195,7 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 4: PHARMACOLOGY & BIOACTIVITY ==================== -->
+    <!-- PAGE 4 -->
     <div class="card" id="page4" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <button type="button" class="back-btn" id="backTo3Btn">&larr; Back to Extraction SOP (Page 3)</button>
@@ -214,7 +214,7 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 5: FORMULATION RECOMMENDATIONS ==================== -->
+    <!-- PAGE 5 -->
     <div class="card" id="page5" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <button type="button" class="back-btn" id="backTo4Btn">&larr; Back to Pharmacology (Page 4)</button>
@@ -240,15 +240,22 @@
   </div>
 
   <script>
+    window.addEventListener("error", (e) => {
+      const box = document.getElementById("plantOutput");
+      if (box && !box.innerHTML.trim()) {
+        box.innerHTML = `<div class="alert-box">Script error: ${e.message} (line ${e.lineno})</div>`;
+      }
+    });
+
     const PLANT_DB = [
       {
-        keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "mandara"],
+        keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "mandara", "gudhal"],
         scientific: "Hibiscus rosa-sinensis", common: "Hibiscus (Shoe Flower)",
         vernacular: ["Mandara (Telugu)", "Gudhal (Hindi)", "Chembarathi (Malayalam)"],
         family: "Malvaceae",
         geography: "Cultivated across tropical and subtropical India, Southeast Asia, and Pacific regions.",
         geology: "Well-drained sandy-loam or alluvial soils (pH 6.0–7.0), 20–35 °C.",
-        physical: "Evergreen woody shrub (2–5 m) with glossy leaves and large funnel-shaped flowers.",
+        physical: "Evergreen woody shrub (2–5 m) with glossy serrate leaves and large funnel-shaped flowers.",
         chemical: "Anthocyanins (cyanidin-3-glucoside), organic acids, flavonoids, mucilage.",
         parts: [
           { name: "Flower / Calyx", use: "Anthocyanin-rich infusions and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin", "Hibiscus acid"] },
@@ -312,7 +319,7 @@
             auxReagent: "Citric acid buffer (0.2% w/v if anthocyanin-rich)",
             tempRange: "25–30 °C", duration: "24–48 h",
             notes: "Gentle on heat; check hydrolysis risk.",
-            steps: ["Wet biomass with calculated menstruum.", "Press marc and combine filtrates.", "Concentrate under reduced pressure."] }
+            steps: ["Wet biomass with calculated menstruum.", "Press marc and combine filtrates.", "Concentrate under reduced pressure."]
           }
         ]
       },
@@ -326,7 +333,8 @@
             auxReagent: "Ascorbic acid or tocopherol antioxidant (0.05% w/v if oxidation-prone)",
             tempRange: "25–35 °C (chiller-controlled)", duration: "30 min (pulsed)",
             notes: "Fast, low-temperature cell disruption.",
-            steps: ["Disperse scaled biomass in measured solvent.", "Sonicate in jacketed vessel below 35 °C.", "Centrifuge (4,000 rpm) and filter."] }
+            steps: ["Disperse scaled biomass in measured solvent.", "Sonicate in jacketed vessel below 35 °C.", "Centrifuge (4,000 rpm) and filter."]
+          }
         ]
       },
       {
@@ -339,7 +347,8 @@
             auxReagent: "Food/pharma-grade N₂ purge for collection vial",
             tempRange: "35–50 °C at 150–250 bar", duration: "90 min",
             notes: "Ideal for heat/water/oxygen-sensitive actives.",
-            steps: ["Load low-moisture scaled biomass into vessel.", "Pressurize CO₂ and meter co-solvent.", "Depressurize into separator and collect."] }
+            steps: ["Load low-moisture scaled biomass into vessel.", "Pressurize CO₂ and meter co-solvent.", "Depressurize into separator and collect."]
+          }
         ]
       },
       {
@@ -352,14 +361,16 @@
             auxReagent: "Anhydrous Na₂SO₄ drying agent (15 g per 500 g batch)",
             tempRange: "40–65 °C at 20–100 mbar", duration: "2 h",
             notes: "Protects thermolabile volatiles.",
-            steps: ["Charge pre-extract to ≤60% flask volume.", "Apply vacuum and maintain bath T.", "Collect and dry over Na₂SO₄."] },
+            steps: ["Charge pre-extract to ≤60% flask volume.", "Apply vacuum and maintain bath T.", "Collect and dry over Na₂SO₄."]
+          },
           {
             id: "steam", label: "Steam Distillation", thermalLoad: "high", usesWater: true, polarityFit: ["nonpolar", "mid"],
             solventName: "Purified / Distilled Water (steam)", solventRatioMlPerG: 8,
             auxReagent: "Anhydrous Na₂SO₄ (drying) + NaCl (optional salting-out)",
             tempRange: "98–100 °C at 1 atm", duration: "3 h",
             notes: "High heat/water load.",
-            steps: ["Load scaled biomass above steam grid.", "Pass steam upward and condense.", "Separate oil layer and dry."] }
+            steps: ["Load scaled biomass above steam grid.", "Pass steam upward and condense.", "Separate oil layer and dry."]
+          }
         ]
       },
       {
@@ -372,7 +383,8 @@
             auxReagent: "Boiling chips / anti-bumping granules",
             tempRange: "75–80 °C", duration: "5 h (10 cycles)",
             notes: "Exhaustive but thermally harsh.",
-            steps: ["Pack scaled biomass into thimble.", "Reflux until siphon returns clear.", "Evaporate under reduced pressure."] }
+            steps: ["Pack scaled biomass into thimble.", "Reflux until siphon returns clear.", "Evaporate under reduced pressure."]
+          }
         ]
       }
     ];
@@ -515,7 +527,7 @@
       document.getElementById("sopReagents").innerHTML = `
         <div><strong>Plant Material:</strong> ${massG} g (${currentPart.name})</div>
         <div><strong>Solvent:</strong> ${sub.solventName} &mdash; <strong>${solventMl.toLocaleString()} mL (${solventL} L)</strong> [${sub.solventRatioMlPerG}:1 mL/g]</div>
-        <div><strong>Aux / Reagent:</strong> ${sub.auxReagent} (scaled ~${scaleFactor.toFixed(2)}&times; 500 g baseline)</div>
+        <div><strong>Aux / Reagent:</strong> ${sub.auxReagent} (~${scaleFactor.toFixed(2)}&times; 500 g baseline)</div>
       `;
       document.getElementById("sopParams").innerHTML = `
         <div><strong>Temperature / Pressure:</strong> ${sub.tempRange}</div>
@@ -685,6 +697,8 @@
     document.getElementById("toPage5Btn").addEventListener("click", openPage5);
     document.getElementById("handoffDefaultBtn").addEventListener("click", () => openExtractionPage(currentPart?.compounds?.[0]));
     document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    runSearch("Hibiscus");
   </script>
 </body>
 </html>
