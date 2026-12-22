@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PhytoFormulate Studio — Stage 1</title>
+  <title>PhytoFormulate Studio — Stage 1 (Parts 1 & 2)</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
@@ -27,7 +27,7 @@
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
     .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
     .info-box h4 { margin: 0 0 6px; font-size: 13px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }
-    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
     .part-card { text-align: left; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: 0.15s; }
     .part-card:hover { border-color: #0f766e; background: #f0fdfa; }
     .part-title { font-size: 15px; font-weight: 700; color: #0f172a; }
@@ -51,7 +51,7 @@
       <div class="row" style="justify-content:space-between;align-items:flex-start;">
         <div>
           <h2 style="margin:0;">PhytoFormulate Studio</h2>
-          <div class="muted">Global Medicinal Plant &rarr; Active Constituents &rarr; Extraction &rarr; Formulation Intelligence (Stage 1)</div>
+          <div class="muted">Stage 1 (Part 1: Discovery &amp; Characteristics &bull; Part 2: Part-Specific Constituents)</div>
         </div>
         <div class="stepper">
           <span class="step-pill active" id="st1">1. Plant</span>
@@ -71,10 +71,10 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 1: PLANT DISCOVERY ==================== -->
+    <!-- ==================== STAGE 1, PART 1: PLANT DISCOVERY ==================== -->
     <div class="card" id="page1">
       <form id="searchForm" class="row">
-        <input id="plantInput" type="text" value="Turmeric" placeholder="Enter vernacular, common, or scientific name (e.g. Turmeric, Haldi, Tulsi, Neem, Curcuma longa)..." style="flex:1;min-width:220px;" required />
+        <input id="plantInput" type="text" value="Hibiscus" placeholder="Enter vernacular, common, or scientific name (e.g. Hibiscus, Turmeric, Tulsi, Neem)..." style="flex:1;min-width:220px;" required />
         <button class="primary" type="submit">Search Standard Sources</button>
       </form>
 
@@ -83,18 +83,19 @@
       <div id="plantOutput" style="margin-top:10px;"></div>
     </div>
 
-    <!-- ==================== PAGE 2: PART-SPECIFIC CONSTITUENTS ==================== -->
+    <!-- ==================== STAGE 1, PART 2: PART-SPECIFIC CONSTITUENTS ==================== -->
     <div class="card" id="page2" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-        <button type="button" class="back-btn" id="backBtn">&larr; Back to Plant Overview (Page 1)</button>
+        <button type="button" class="back-btn" id="backBtn">&larr; Back to Plant Overview (Part 1)</button>
         <span class="badge ref" id="partBadge">Part</span>
       </div>
       <h3 id="page2Title" style="margin:0 0 6px;">Active Chemical Constituents</h3>
       <div class="muted" id="page2Sub"></div>
       <div id="chemOutput" class="chem-grid"></div>
       <div class="info-box" style="margin-top:14px;">
-        <h4>Next Step (Stage 2)</h4>
-        In Stage 2, clicking any constituent or this plant part will open the <strong>Isolation, Separation &amp; Extraction Studio</strong> (Soxhlet, Distillation &rarr; Steam/Vacuum, Maceration, Ultrasound, Supercritical CO<sub>2</sub>) with solvents/chemicals and step-by-step SOPs.
+        <h4>Ready for Stage 2 — Isolation, Separation &amp; Extraction Studio</h4>
+        Selected plant: <strong id="handoffPlant">-</strong> &bull; Selected part: <strong id="handoffPart">-</strong>.
+        Next stage will generate Soxhlet, Steam/Vacuum Distillation, Maceration, Ultrasound, and Supercritical CO<sub>2</sub> SOPs with solvents and step-by-step procedures.
       </div>
     </div>
   </div>
@@ -102,24 +103,52 @@
   <script>
     const PLANT_DB = [
       {
+        keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "m Mandara", "mandara", "java shoe flower", "gongura"],
+        scientific: "Hibiscus rosa-sinensis",
+        common: "Hibiscus (Shoe Flower)",
+        vernacular: ["Mandara (Telugu)", "Gudhal (Hindi)", "Chembarathi (Malayalam)", "Japa (Sanskrit)"],
+        family: "Malvaceae",
+        geography: "Widely cultivated across tropical and subtropical regions including India, Southeast Asia, Southern China, and the Pacific islands.",
+        geology: "Prefers well-drained, fertile sandy-loam or alluvial soils (pH 6.0–7.0), full sun to partial shade, and warm humid temperatures (20–35 °C).",
+        physical: "Evergreen woody shrub (2–5 m) with glossy ovate-serrate leaves and large solitary funnel-shaped red, pink, yellow, or white flowers.",
+        chemical: "Anthocyanins (cyanidin-3-glucoside), organic acids (hibiscus/citric acid), flavonoids (quercetin, gossypetin), mucilage, and phytosterols.",
+        parts: [
+          {
+            name: "Flower / Calyx",
+            use: "Used in herbal infusions, antihypertensive/antioxidant extracts, and hair/scalp care formulations.",
+            compounds: ["Cyanidin-3-glucoside", "Quercetin", "Hibiscus acid"]
+          },
+          {
+            name: "Leaf",
+            use: "Traditional mucilaginous paste and decoction for conditioning, soothing, and mild anti-inflammatory use.",
+            compounds: ["Beta-Sitosterol", "Kaempferol", "Rutin"]
+          },
+          {
+            name: "Root",
+            use: "Ethnobotanical decoctions for demulcent and digestive support.",
+            compounds: ["Taraxeryl acetate", "Beta-Sitosterol"]
+          }
+        ]
+      },
+      {
         keys: ["turmeric", "haldi", "pasupu", "manjal", "curcuma longa", "curcuma"],
         scientific: "Curcuma longa",
         common: "Turmeric",
         vernacular: ["Haldi (Hindi)", "Pasupu (Telugu)", "Manjal (Tamil/Malayalam)", "Haridra (Sanskrit)"],
         family: "Zingiberaceae",
-        geography: "Native to the Indian subcontinent and Southeast Asia; widely cultivated in India (Telangana, Andhra Pradesh, Tamil Nadu, Maharashtra), China, and tropical regions.",
-        geology: "Thrives in well-drained, fertile loamy or alluvial soils with pH 4.5–7.5; warm humid climate (20–35 °C) and 1,500–2,000 mm annual rainfall.",
-        physical: "Perennial herbaceous plant (up to 1 m tall) with large oblong green leaves, pale yellow flower spikes, and branched orange-yellow aromatic rhizomes.",
-        chemical: "Rich in polyphenolic curcuminoids (2–5%), volatile essential oils (turmerones, zingiberene, 3–7%), starch, and bitter resins.",
+        geography: "Native to South Asia; major cultivation in India (Telangana, Andhra Pradesh, Tamil Nadu, Maharashtra) and tropical Asia.",
+        geology: "Thrives in fertile, well-drained loamy/alluvial soils (pH 4.5–7.5), 20–35 °C, and 1,500–2,000 mm rainfall.",
+        physical: "Perennial herb (up to 1 m) with oblong leaves and branched orange-yellow aromatic rhizomes.",
+        chemical: "Curcuminoids (2–5%), volatile sesquiterpenes (turmerones, zingiberene), starch, and resins.",
         parts: [
           {
             name: "Rhizome / Root",
-            use: "Primary medicinal part used in anti-inflammatory, antioxidant, digestive, and wound-healing preparations.",
+            use: "Primary medicinal part for anti-inflammatory, antioxidant, and hepatoprotective applications.",
             compounds: ["Curcumin", "Demethoxycurcumin", "Bisdemethoxycurcumin", "ar-Turmerone"]
           },
           {
             name: "Leaf",
-            use: "Source of aromatic essential oil used in traditional topical and digestive remedies.",
+            use: "Source of aromatic essential oil.",
             compounds: ["Eucalyptol", "alpha-Phellandrene", "p-Cymene"]
           }
         ]
@@ -130,25 +159,20 @@
         common: "Holy Basil (Tulsi)",
         vernacular: ["Tulsi (Hindi)", "Tulasi (Telugu/Sanskrit)", "Thulasi (Tamil/Malayalam)"],
         family: "Lamiaceae",
-        geography: "Native to the Indian subcontinent; widespread across Southeast Asia, tropics, and home gardens.",
-        geology: "Adaptable to loamy, sandy-loam, and well-drained soils (pH 6.0–7.5); prefers full sunlight and warm climates.",
-        physical: "Aromatic erect subshrub (30–60 cm) with hairy stems, toothed green/purple leaves, and purplish flowers in racemes.",
-        chemical: "Contains phenylpropanoids (eugenol), monoterpenes, triterpenoids (ursolic acid), and flavonoids (apigenin, luteolin).",
+        geography: "Native to the Indian subcontinent; widely cultivated across South and Southeast Asia.",
+        geology: "Adaptable to loamy and sandy-loam soils (pH 6.0–7.5) with good drainage and warm sunlight.",
+        physical: "Aromatic erect subshrub (30–60 cm) with toothed leaves and purplish flower spikes.",
+        chemical: "Eugenol, ursolic acid, rosmarinic acid, apigenin, and beta-caryophyllene.",
         parts: [
           {
             name: "Leaf",
-            use: "Most commonly used for respiratory support, adaptogenic stress relief, and antimicrobial formulations.",
+            use: "Primary part for respiratory, adaptogenic, and antimicrobial extracts.",
             compounds: ["Eugenol", "Ursolic acid", "Rosmarinic acid", "Apigenin"]
           },
           {
             name: "Seed",
-            use: "Mucilaginous seeds used for cooling drinks and demulcent soothing preparations.",
+            use: "Mucilaginous demulcent preparations.",
             compounds: ["Linoleic acid", "Linolenic acid"]
-          },
-          {
-            name: "Root / Stem",
-            use: "Traditional decoctions for fever management and immunomodulatory tonics.",
-            compounds: ["Beta-Caryophyllene", "Oleanolic acid"]
           }
         ]
       },
@@ -158,66 +182,38 @@
         common: "Neem",
         vernacular: ["Neem (Hindi)", "Vepa (Telugu)", "Vembu (Tamil)", "Nimba (Sanskrit)"],
         family: "Meliaceae",
-        geography: "Native to India, Myanmar, and South Asia; naturalized across tropical Africa and the Americas.",
-        geology: "Hardy drought-resistant tree growing in dry, stony, clayey, or sandy soils (pH 5.0–8.5).",
-        physical: "Fast-growing evergreen tree (15–20 m) with serrated pinnate leaves, fragrant white flowers, and olive-like drupe fruits.",
-        chemical: "Rich in tetranortriterpenoids (limonoids such as azadirachtin, nimbin, gedunin) and polyphenolic flavonoids.",
+        geography: "Native to India and South Asia; naturalized across tropical Africa and Americas.",
+        geology: "Hardy across dry, stony, clayey, or sandy soils (pH 5.0–8.5).",
+        physical: "Fast-growing evergreen tree (15–20 m) with pinnate leaves and drupe fruits.",
+        chemical: "Limonoids (azadirachtin, nimbin, gedunin), quercetin, and catechins.",
         parts: [
           {
             name: "Leaf",
-            use: "Used in skin disorders, antimicrobial washes, and oral hygiene products.",
+            use: "Antimicrobial and dermatological washes.",
             compounds: ["Quercetin", "Nimbin", "Beta-Sitosterol"]
           },
           {
             name: "Seed / Kernel",
-            use: "Pressed for neem oil with strong antifungal, antiparasitic, and insecticidal activity.",
+            use: "Cold-pressed oil with antifungal and antiparasitic activity.",
             compounds: ["Azadirachtin", "Salannin", "Gedunin"]
-          },
-          {
-            name: "Bark",
-            use: "Traditional bitter tonic, astringent, and periodontal care.",
-            compounds: ["Catechin", "Gallic acid", "Nimbidin"]
           }
         ]
       },
       {
-        keys: ["ashwagandha", "withania somnifera", "penneru", "indian ginseng"],
+        keys: ["ashwagandha", "withania somnifera", "penneru"],
         scientific: "Withania somnifera",
-        common: "Ashwagandha (Indian Ginseng)",
-        vernacular: ["Ashwagandha (Hindi/Sanskrit)", "Penneru (Telugu)", "Amukkara (Tamil)"],
+        common: "Ashwagandha",
+        vernacular: ["Ashwagandha (Hindi/Sanskrit)", "Penneru (Telugu)"],
         family: "Solanaceae",
-        geography: "Native to dry regions of India, the Middle East, and North Africa.",
-        geology: "Prefers sandy-loam or light red soils with good drainage (pH 7.5–8.0) and semi-arid climates.",
-        physical: "Small evergreen shrub (35–75 cm) with dull green ovate leaves, small green-yellow flowers, and red berries inside papery calyces.",
-        chemical: "Characterized by steroidal lactones (withanolides, withaferin A), alkaloids, and sitoindosides.",
+        geography: "Dry regions of India, Middle East, and North Africa.",
+        geology: "Sandy-loam or light red soils (pH 7.5–8.0), semi-arid climate.",
+        physical: "Small evergreen shrub (35–75 cm) with dull ovate leaves and red berries in calyces.",
+        chemical: "Withanolides (withaferin A, withanolide A), alkaloids, and sitoindosides.",
         parts: [
           {
             name: "Root",
-            use: "Principal adaptogenic part used for stress reduction, vitality, sleep, and neuroprotection.",
+            use: "Adaptogenic, antistress, and neuroprotective extracts.",
             compounds: ["Withaferin A", "Withanolide A", "Withanoside IV"]
-          },
-          {
-            name: "Leaf",
-            use: "Used in topical anti-inflammatory pastes and immunomodulatory extracts.",
-            compounds: ["Withanone", "Withaferin A"]
-          }
-        ]
-      },
-      {
-        keys: ["ginger", "adrak", "allam", "inji", "zingiber officinale"],
-        scientific: "Zingiber officinale",
-        common: "Ginger",
-        vernacular: ["Adrak (Hindi)", "Allam (Telugu)", "Inji (Tamil/Malayalam)", "Shunthi (Sanskrit)"],
-        family: "Zingiberaceae",
-        geography: "Originates in Maritime Southeast Asia; extensively cultivated in India, Nigeria, China, and Indonesia.",
-        geology: "Needs deep, well-drained, humus-rich sandy or clay loam soil (pH 5.5–6.5) and warm humid conditions.",
-        physical: "Herbaceous perennial with pseudostems, narrow lanceolate leaves, and pale yellow fibrous aromatic rhizomes.",
-        chemical: "Contains pungent phenolic ketones (gingerols, shogaols) and volatile sesquiterpenes (zingiberene).",
-        parts: [
-          {
-            name: "Rhizome / Root",
-            use: "Used for nausea, motion sickness, digestion, and anti-inflammatory preparations.",
-            compounds: ["6-Gingerol", "6-Shogaol", "Zingiberene", "Zingerone"]
           }
         ]
       }
@@ -227,7 +223,7 @@
 
     function findLocalPlant(query) {
       const q = query.trim().toLowerCase();
-      return PLANT_DB.find((p) => p.keys.some((k) => q.includes(k) || k.includes(q))) || null;
+      return PLANT_DB.find((p) => p.keys.some((k) => q.includes(k.trim()) || k.trim().includes(q))) || null;
     }
 
     async function fetchGbif(name) {
@@ -235,7 +231,16 @@
         const res = await fetch(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(name)}`);
         if (!res.ok) return null;
         const d = await res.json();
-        return d && d.scientificName ? d : null;
+        if (!d || !d.scientificName) return null;
+        let occurrenceCount = null;
+        if (d.usageKey) {
+          const occRes = await fetch(`https://api.gbif.org/v1/occurrence/search?taxonKey=${d.usageKey}&limit=0`);
+          if (occRes.ok) {
+            const occ = await occRes.json();
+            occurrenceCount = occ.count ?? null;
+          }
+        }
+        return { ...d, occurrenceCount };
       } catch {
         return null;
       }
@@ -273,6 +278,21 @@
       }
     }
 
+    function buildDynamicCharacteristics(local, gbif, wiki, sciName) {
+      const extract = wiki?.extract || "";
+      const sentences = extract.split(/(?<=\.)\s+/).filter(Boolean);
+      const occText = typeof gbif?.occurrenceCount === "number"
+        ? `GBIF records ${gbif.occurrenceCount.toLocaleString()} georeferenced occurrences for ${sciName}.`
+        : "Consult GBIF/POWO occurrence maps for regional distribution.";
+
+      return {
+        geography: local?.geography || `${sentences[0] || "Angiosperm taxon."} ${occText}`,
+        geology: local?.geology || `Kingdom: ${gbif?.kingdom || "Plantae"}, Order: ${gbif?.order || "N/A"}. Verify soil pH, drainage, and elevation in Kew POWO / regional flora.`,
+        physical: local?.physical || (sentences.slice(0, 2).join(" ") || "Morphological traits available in botanical monographs."),
+        chemical: local?.chemical || "Select any medicinal part card below to query live PubChem phytochemical markers."
+      };
+    }
+
     function setPage(num) {
       document.getElementById("page1").style.display = num === 1 ? "block" : "none";
       document.getElementById("page2").style.display = num === 2 ? "block" : "none";
@@ -286,6 +306,9 @@
       document.getElementById("partBadge").textContent = `${currentPlant.common} • ${part.name}`;
       document.getElementById("page2Title").textContent = `Active Constituents in ${part.name}`;
       document.getElementById("page2Sub").textContent = part.use;
+      document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
+      document.getElementById("handoffPart").textContent = part.name;
+
       const chemDiv = document.getElementById("chemOutput");
       chemDiv.innerHTML = `<div class="muted">Querying PubChem for ${part.compounds.length} compound(s)...</div>`;
 
@@ -295,7 +318,7 @@
           return `
             <div class="chem-card">
               <div style="font-weight:700;font-size:15px;">${name}</div>
-              <div class="muted" style="margin-top:6px;">No live PubChem property record returned. Verify name/synonym in PubChem.</div>
+              <div class="muted" style="margin-top:6px;">No live PubChem record matched this exact synonym; verify via PubChem search.</div>
             </div>`;
         }
         return `
@@ -332,23 +355,29 @@
       badges.innerHTML = `
         <span class="badge ${gbif ? "live" : ""}">GBIF: ${gbif ? "live" : "no match"}</span>
         <span class="badge ${wiki ? "live" : ""}">Wikipedia: ${wiki ? "live" : "no match"}</span>
-        <span class="badge ${local ? "ref" : ""}">Botanical Map: ${local ? "matched" : "generic"}</span>
+        <span class="badge ${local ? "ref" : ""}">Monograph Map: ${local ? "curated" : "dynamic"}</span>
       `;
 
       const sciName = gbif?.canonicalName || gbif?.scientificName || local?.scientific || query;
       const commonName = local?.common || wiki?.title || query;
-      const family = gbif?.family || local?.family || "Consult GBIF / POWO";
+      const family = gbif?.family || local?.family || "Verify in GBIF / POWO";
       const photo = wiki?.thumbnail?.source || "";
       const summary = wiki?.extract || "";
+      const chars = buildDynamicCharacteristics(local, gbif, wiki, sciName);
 
       currentPlant = {
         scientific: sciName,
         common: commonName,
         parts: local?.parts || [
           {
-            name: "Whole Plant / Primary Medicinal Part",
-            use: "Add curated monograph part mapping in Stage 2 or search a known medicinal species.",
-            compounds: ["Beta-Sitosterol", "Quercetin", "Gallic acid"]
+            name: "Leaf / Aerial Parts",
+            use: "General botanical screening part; verify ethnobotanical monograph.",
+            compounds: ["Quercetin", "Kaempferol", "Beta-Sitosterol"]
+          },
+          {
+            name: "Flower / Root",
+            use: "Secondary medicinal part for phytochemical profiling.",
+            compounds: ["Gallic acid", "Catechin"]
           }
         ]
       };
@@ -369,24 +398,24 @@
         <div class="info-grid">
           <div class="info-box">
             <h4>Geographical Distribution</h4>
-            ${local?.geography || "Global occurrence data available via GBIF taxonomy record."}
+            ${chars.geography}
           </div>
           <div class="info-box">
             <h4>Geological / Soil &amp; Climate</h4>
-            ${local?.geology || "Verify soil pH, drainage, and climate zone in Kew POWO / regional pharmacopoeia."}
+            ${chars.geology}
           </div>
           <div class="info-box">
             <h4>Physical Characteristics</h4>
-            ${local?.physical || "Morphological traits should be cross-checked against pharmacognosy monographs."}
+            ${chars.physical}
           </div>
           <div class="info-box">
             <h4>Chemical Profile</h4>
-            ${local?.chemical || "Select a plant part below to fetch live PubChem compound properties."}
+            ${chars.chemical}
           </div>
         </div>
 
         <div style="margin-top:16px;">
-          <h4 style="margin:0 0 4px;font-size:14px;">Select a Medicinal Plant Part (opens Page 2 — Active Constituents)</h4>
+          <h4 style="margin:0 0 4px;font-size:14px;">Part 2 — Select a Medicinal Plant Part (opens Active Constituents)</h4>
           <div class="parts-grid" id="partsGrid">
             ${currentPlant.parts.map((p, idx) => `
               <button type="button" class="part-card" data-pidx="${idx}">
@@ -404,7 +433,7 @@
       });
     }
 
-    const chips = ["Turmeric", "Haldi", "Tulsi", "Neem", "Ashwagandha", "Ginger"];
+    const chips = ["Hibiscus", "Turmeric", "Tulsi", "Neem", "Ashwagandha"];
     const chipWrap = document.getElementById("quickChips");
     chipWrap.innerHTML = chips.map((c) => `<button type="button" class="chip">${c}</button>`).join("");
     chipWrap.querySelectorAll(".chip").forEach((btn) => {
