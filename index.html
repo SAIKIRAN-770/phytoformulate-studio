@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PhytoFormulate Studio — Stage 2 (Compatibility Guardrails)</title>
+  <title>PhytoFormulate Studio — Stage 3</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
@@ -52,6 +52,11 @@
     .source-links a { font-size: 12px; color: #1d4ed8; text-decoration: none; margin-right: 12px; }
     .source-links a:hover { text-decoration: underline; }
     .muted { color: #64748b; font-size: 13px; }
+    @media print {
+      .no-print, button, #quickChips, #categoryFilters, #subOptionWrap { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; padding: 8px 0; }
+    }
     @media (max-width: 640px) {
       .row { flex-direction: column; align-items: stretch; }
       input, select, button { width: 100%; }
@@ -65,17 +70,17 @@
       <div class="row" style="justify-content:space-between;align-items:flex-start;">
         <div>
           <h2 style="margin:0;">PhytoFormulate Studio</h2>
-          <div class="muted">Stage 1 (Discovery &amp; Constituents) &bull; Stage 2 (Compatibility-Aware Isolation &amp; Extraction SOP)</div>
+          <div class="muted">5-Stage Medicinal Plant &rarr; Constituents &rarr; Extraction &rarr; Pharmacology &rarr; Formulation Intelligence</div>
         </div>
-        <div class="stepper">
+        <div class="stepper no-print">
           <span class="step-pill active" id="st1">1. Plant</span>
           <span class="step-pill" id="st2">2. Constituents</span>
           <span class="step-pill" id="st3">3. Extraction</span>
-          <span class="step-pill">4. Activity</span>
-          <span class="step-pill">5. Formulation</span>
+          <span class="step-pill" id="st4">4. Activity</span>
+          <span class="step-pill" id="st5">5. Formulation</span>
         </div>
       </div>
-      <div class="source-links" style="margin-top:8px;">
+      <div class="source-links no-print" style="margin-top:8px;">
         <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF Taxonomy</a>
         <a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Kew POWO</a>
         <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem</a>
@@ -124,20 +129,20 @@
       <div class="muted" id="extractionSub"></div>
 
       <div class="info-box" style="margin-top:10px;">
-        <h4>Target Compound Sensitivity Profile (Editable for Scenario Testing)</h4>
+        <h4>Target Compound Sensitivity Profile</h4>
         <div class="row" style="margin-top:6px;">
-          <label class="muted"><input type="checkbox" id="sensHeat" /> Heat-sensitive (degrades under high T)</label>
-          <label class="muted"><input type="checkbox" id="sensWater" /> Water-sensitive (hydrolysis / leaching risk)</label>
+          <label class="muted"><input type="checkbox" id="sensHeat" /> Heat-sensitive</label>
+          <label class="muted"><input type="checkbox" id="sensWater" /> Water-sensitive</label>
           <label class="muted"><input type="checkbox" id="sensOil" /> Oil / oxidation-sensitive</label>
           <label class="muted">Polarity:
             <select id="polaritySelect" style="padding:6px 10px;">
-              <option value="auto">Auto (from PubChem XLogP)</option>
-              <option value="polar">Polar (aqueous / hydroalcoholic)</option>
-              <option value="mid">Mid-polarity (ethanol / EtOAc)</option>
-              <option value="nonpolar">Non-polar / lipophilic (scCO₂ / oil)</option>
+              <option value="auto">Auto (PubChem XLogP)</option>
+              <option value="polar">Polar</option>
+              <option value="mid">Mid-polarity</option>
+              <option value="nonpolar">Non-polar</option>
             </select>
           </label>
-          <label class="muted"><input type="checkbox" id="onlyCompatibleToggle" /> Hide incompatible methods</label>
+          <label class="muted"><input type="checkbox" id="onlyCompatibleToggle" /> Hide incompatible</label>
         </div>
         <div id="sensitivitySummary" class="muted" style="margin-top:6px;"></div>
       </div>
@@ -164,18 +169,9 @@
         <div id="compatibilityBanner" class="alert-box ok"></div>
 
         <div class="info-grid" style="margin-top:12px;">
-          <div class="info-box" style="background:#fff;">
-            <h4>Required Solvents &amp; Chemicals</h4>
-            <div id="sopReagents"></div>
-          </div>
-          <div class="info-box" style="background:#fff;">
-            <h4>Equipment &amp; Operating Parameters</h4>
-            <div id="sopParams"></div>
-          </div>
-          <div class="info-box" style="background:#fff;">
-            <h4>Selectivity &amp; QC Notes</h4>
-            <div id="sopNotes"></div>
-          </div>
+          <div class="info-box" style="background:#fff;"><h4>Required Solvents &amp; Chemicals</h4><div id="sopReagents"></div></div>
+          <div class="info-box" style="background:#fff;"><h4>Equipment &amp; Parameters</h4><div id="sopParams"></div></div>
+          <div class="info-box" style="background:#fff;"><h4>Selectivity &amp; QC Notes</h4><div id="sopNotes"></div></div>
         </div>
 
         <div class="info-box" style="background:#fff;margin-top:12px;">
@@ -185,8 +181,58 @@
 
         <div class="row" style="margin-top:12px;">
           <button type="button" class="back-btn" id="copySopBtn">Copy SOP Summary</button>
+          <button type="button" class="primary" id="toPage4Btn">Proceed to Stage 3 — Pharmacology &amp; Activity &rarr;</button>
           <span class="muted" id="copyStatus"></span>
         </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 4: PHARMACOLOGY & BIOACTIVITY ==================== -->
+    <div class="card" id="page4" style="display:none;">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <button type="button" class="back-btn" id="backTo3Btn">&larr; Back to Extraction SOP (Page 3)</button>
+        <span class="badge ref" id="pharmBadge">Bioactivity</span>
+      </div>
+      <h3 id="pharmTitle" style="margin:0 0 4px;">Pharmacological Properties &amp; Therapeutic Profile</h3>
+      <div class="muted" id="pharmSub"></div>
+
+      <div id="pharmActivities" style="margin-top:10px;"></div>
+
+      <div class="info-grid" style="margin-top:12px;">
+        <div class="info-box"><h4>Mechanism of Action</h4><div id="pharmMoa"></div></div>
+        <div class="info-box"><h4>Safety, Toxicity &amp; Interactions</h4><div id="pharmSafety"></div></div>
+        <div class="info-box"><h4>Regulatory &amp; Monograph Context</h4><div id="pharmReg"></div></div>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button type="button" class="primary" id="toPage5Btn">Proceed to Stage 3 — Formulation Design &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 5: FORMULATION RECOMMENDATIONS ==================== -->
+    <div class="card" id="page5" style="display:none;">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <button type="button" class="back-btn" id="backTo4Btn">&larr; Back to Pharmacology (Page 4)</button>
+        <button type="button" class="primary" id="printBtn">Print / Save Monograph</button>
+      </div>
+      <h3 style="margin:0 0 4px;">Formulation Recommendations &amp; Preparation Procedure</h3>
+      <div class="muted" id="formSub"></div>
+
+      <div class="row" style="margin-top:12px;">
+        <label class="muted">Dosage Form:
+          <select id="dosageFormSelect" style="min-width:260px;"></select>
+        </label>
+      </div>
+
+      <div class="info-grid" style="margin-top:12px;">
+        <div class="info-box"><h4>Rationale &amp; Stability Match</h4><div id="formRationale"></div></div>
+        <div class="info-box"><h4>Recommended Excipient Classes</h4><div id="formExcipients"></div></div>
+        <div class="info-box"><h4>Critical Quality Attributes (CQAs)</h4><div id="formCqa"></div></div>
+      </div>
+
+      <div class="info-box" style="margin-top:12px;">
+        <h4>Preparation Procedure (Lab / Pilot SOP)</h4>
+        <ol class="sop-list" id="formSteps"></ol>
       </div>
     </div>
   </div>
@@ -195,8 +241,7 @@
     const PLANT_DB = [
       {
         keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "mandara"],
-        scientific: "Hibiscus rosa-sinensis",
-        common: "Hibiscus (Shoe Flower)",
+        scientific: "Hibiscus rosa-sinensis", common: "Hibiscus (Shoe Flower)",
         vernacular: ["Mandara (Telugu)", "Gudhal (Hindi)", "Chembarathi (Malayalam)"],
         family: "Malvaceae",
         geography: "Cultivated across tropical and subtropical India, Southeast Asia, and Pacific regions.",
@@ -210,233 +255,91 @@
       },
       {
         keys: ["turmeric", "haldi", "pasupu", "curcuma longa"],
-        scientific: "Curcuma longa",
-        common: "Turmeric",
+        scientific: "Curcuma longa", common: "Turmeric",
         vernacular: ["Haldi (Hindi)", "Pasupu (Telugu)", "Haridra (Sanskrit)"],
         family: "Zingiberaceae",
         geography: "Native to South Asia; major cultivation in India.",
         geology: "Fertile, well-drained loamy soils (pH 4.5–7.5), 20–35 °C.",
         physical: "Perennial herb with orange-yellow aromatic rhizomes.",
         chemical: "Curcuminoids (2–5%), volatile sesquiterpenes (turmerones).",
-        parts: [
-          { name: "Rhizome / Root", use: "Curcuminoid and essential oil isolation.", compounds: ["Curcumin", "Demethoxycurcumin", "ar-Turmerone"] }
-        ]
+        parts: [{ name: "Rhizome / Root", use: "Curcuminoid and essential oil isolation.", compounds: ["Curcumin", "Demethoxycurcumin", "ar-Turmerone"] }]
       },
       {
         keys: ["tulsi", "tulasi", "ocimum tenuiflorum"],
-        scientific: "Ocimum tenuiflorum",
-        common: "Holy Basil (Tulsi)",
+        scientific: "Ocimum tenuiflorum", common: "Holy Basil (Tulsi)",
         vernacular: ["Tulsi (Hindi)", "Tulasi (Telugu/Sanskrit)"],
         family: "Lamiaceae",
         geography: "Indian subcontinent and Southeast Asia.",
         geology: "Loamy/sandy-loam soils (pH 6.0–7.5).",
         physical: "Aromatic subshrub with toothed leaves and purplish racemes.",
         chemical: "Eugenol, ursolic acid, rosmarinic acid, apigenin.",
-        parts: [
-          { name: "Leaf", use: "Volatile phenylpropanoid and triterpenoid extraction.", compounds: ["Eugenol", "Ursolic acid", "Rosmarinic acid"] }
-        ]
+        parts: [{ name: "Leaf", use: "Volatile phenylpropanoid and triterpenoid extraction.", compounds: ["Eugenol", "Ursolic acid", "Rosmarinic acid"] }]
       }
     ];
 
     const COMPOUND_PROFILES = {
-      "eugenol": { heat: true, water: false, oil: true, polarity: "mid" },
-      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar" },
-      "curcumin": { heat: true, water: false, oil: true, polarity: "mid" },
-      "ar-turmerone": { heat: true, water: false, oil: true, polarity: "nonpolar" },
-      "quercetin": { heat: false, water: false, oil: true, polarity: "polar" },
-      "azadirachtin": { heat: true, water: true, oil: false, polarity: "mid" }
+      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic", "Antimicrobial", "Anti-inflammatory"], moa: "Modulates TRP channels, inhibits COX/prostaglandin synthesis, and disrupts microbial membranes.", safety: "Concentrated oil can irritate mucosa/skin; monitor hepatotoxicity at high doses.", reg: "WHO / EMA HMPC reference monographs for clove/tulsi volatile fractions." },
+      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"], moa: "Scavenges reactive oxygen species and downregulates NF-κB inflammatory signaling.", safety: "pH- and light-sensitive; generally well-tolerated in standardized extracts.", reg: "Literature & food/botanical monograph evidence; verify regional novel-food/herbal rules." },
+      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"], moa: "Inhibits COX-2, LOX, TNF-α, and STAT3 pathways; low intrinsic aqueous bioavailability.", safety: "GI upset at high doses; potential CYP/anticoagulant interaction.", reg: "NIH NCCIH & pharmacopoeial curcuminoid monographs." },
+      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"], moa: "Stabilizes mast cells and inhibits lipid peroxidation and kinase cascades.", safety: "Generally well-tolerated; check efflux transporter interactions.", reg: "Compendial flavonol reference; confirm dose limits per jurisdiction." }
     };
 
-    const EXTRACTION_METHODS = [
-      {
-        id: "distillation",
-        name: "Distillation Separation",
-        category: "Physical",
-        summary: "Thermal vapor/pressure separation for volatile fractions.",
-        subOptions: [
-          {
-            id: "steam",
-            label: "Steam Distillation",
-            thermalLoad: "high",
-            usesWater: true,
-            polarityFit: ["nonpolar", "mid"],
-            reagents: "Purified water (steam), anhydrous Na₂SO₄.",
-            params: "100 °C at 1 atm; 2–4 h.",
-            notes: "Not suitable for thermolabile or water-hydrolyzable actives.",
-            steps: [
-              "Load comminuted biomass above steam grid.",
-              "Pass saturated steam upward through the bed.",
-              "Condense and separate volatile fraction; dry over Na₂SO₄."
-            ]
-          },
-          {
-            id: "vacuum",
-            label: "Vacuum Distillation",
-            thermalLoad: "low",
-            usesWater: false,
-            polarityFit: ["nonpolar", "mid"],
-            reagents: "Inert N₂ bleed (optional), drying agent.",
-            params: "40–65 °C at 20–100 mbar.",
-            notes: "Protects heat-sensitive compounds by lowering boiling points.",
-            steps: [
-              "Clarify pre-extract and charge to ≤60% flask volume.",
-              "Establish vacuum and monitor bath temperature.",
-              "Collect stabilized distillate under N₂."
-            ]
-          }
-        ]
-      },
-      {
-        id: "soxhlet",
-        name: "Soxhlet Continuous Extraction",
-        category: "Chemical",
-        summary: "Exhaustive hot-solvent reflux for medium/low-polarity actives.",
-        subOptions: [
-          {
-            id: "ethanol_reflux",
-            label: "Ethanol / Hydroalcoholic Reflux",
-            thermalLoad: "high",
-            usesWater: true,
-            polarityFit: ["polar", "mid"],
-            reagents: "70–95% ethanol, cellulose thimble.",
-            params: "75–80 °C; 8–12 siphon cycles.",
-            notes: "High recovery, but prolonged reflux can degrade heat-sensitive analytes.",
-            steps: [
-              "Pack milled biomass into thimble and assemble Soxhlet.",
-              "Reflux until siphon returns clear.",
-              "Concentrate under reduced pressure."
-            ]
-          }
-        ]
-      },
-      {
-        id: "maceration",
-        name: "Cold Maceration",
-        category: "Chemical",
-        summary: "Ambient soaking preserving thermolabile constituents.",
-        subOptions: [
-          {
-            id: "anhydrous_soak",
-            label: "Anhydrous / Non-Aqueous Organic Soak",
-            thermalLoad: "none",
-            usesWater: false,
-            polarityFit: ["mid", "nonpolar"],
-            reagents: "Absolute ethanol or ethyl acetate (moisture-controlled).",
-            params: "20–25 °C; 24–72 h; light-shielded.",
-            notes: "Avoids both thermal degradation and aqueous hydrolysis.",
-            steps: [
-              "Submerge dried biomass in moisture-controlled solvent.",
-              "Agitate intermittently in amber vessel.",
-              "Filter, clarify, and evaporate gently."
-            ]
-          },
-          {
-            id: "hydroalcoholic_soak",
-            label: "Hydroalcoholic Static / Agitated Maceration",
-            thermalLoad: "none",
-            usesWater: true,
-            polarityFit: ["polar", "mid"],
-            reagents: "Ethanol:water (50:50 or 70:30 v/v).",
-            params: "25–30 °C; 24–72 h.",
-            notes: "Gentle on heat, but avoid if compound is hydrolysis-sensitive.",
-            steps: [
-              "Wet biomass with hydroalcoholic menstruum.",
-              "Hold with periodic mixing and press marc.",
-              "Filter and concentrate under vacuum."
-            ]
-          }
-        ]
-      },
-      {
-        id: "uae",
-        name: "Ultrasound-Assisted Extraction (UAE)",
-        category: "Mechanical",
-        summary: "Acoustic cavitation with controlled temperature.",
-        subOptions: [
-          {
-            id: "jacketed_uae",
-            label: "Temperature-Controlled / N₂-Blanketed UAE",
-            thermalLoad: "low",
-            usesWater: false,
-            polarityFit: ["polar", "mid", "nonpolar"],
-            reagents: "Ethanol or organic solvent + antioxidant (if oxidation-prone).",
-            params: "35–40 kHz; 25–35 °C; 20–35 min.",
-            notes: "Preferred over hot reflux for heat- and oxidation-sensitive actives.",
-            steps: [
-              "Disperse biomass in chilled/ambient solvent.",
-              "Sonicate in pulsed cycles with temperature control.",
-              "Centrifuge and filter (0.45 µm)."
-            ]
-          }
-        ]
-      },
-      {
-        id: "scfe",
-        name: "Supercritical CO₂ Extraction",
-        category: "Physical",
-        summary: "Low-temperature, residue-free selective extraction.",
-        subOptions: [
-          {
-            id: "sfe_cosolvent",
-            label: "scCO₂ + Optional Ethanol Modifier",
-            thermalLoad: "low",
-            usesWater: false,
-            polarityFit: ["nonpolar", "mid"],
-            reagents: "Food/pharma CO₂; 0–10% ethanol modifier.",
-            params: "150–300 bar; 35–50 °C; 60–120 min.",
-            notes: "Ideal for heat-, water-, and oxygen-sensitive lipophilic compounds.",
-            steps: [
-              "Load low-moisture biomass into extraction vessel.",
-              "Equilibrate scCO₂ and optional modifier.",
-              "Depressurize into separator to collect clean extract."
-            ]
-          }
-        ]
-      }
+    const FORMULATION_OPTIONS = [
+      { id: "nano_lipid", name: "Self-Emulsifying / Lipid Carrier (SMEDDS / Softgel)", polarity: ["mid", "nonpolar"], rationale: "Improves dissolution and bioavailability of lipophilic or poorly water-soluble actives.", excipients: "Medium-chain triglycerides, polysorbate/lecithin surfactants, antioxidant (tocopherol).", cqa: "Droplet size (<200 nm), emulsification time, assay uniformity, peroxide value.", steps: ["Disperse standardized extract in lipid phase under N₂.", "Add surfactant/co-surfactant and homogenize.", "Check clarity/self-emulsification and encapsulate or fill amber vials."] },
+      { id: "film_tablet", name: "Direct-Compressed / Film-Coated Tablet", polarity: ["polar", "mid"], rationale: "Accurate unit dosing and moisture/light protection via film coating.", excipients: "MCC, croscarmellose/crospovidone, magnesium stearate, moisture-barrier film coat.", cqa: "Uniformity of mass, hardness, disintegration time, dissolution profile, assay.", steps: ["Blend standardized dry extract with diluent and disintegrant.", "Lubricate and compress at target hardness.", "Apply protective polymeric film coat and inspect defects."] },
+      { id: "hydrogel_topical", name: "Topical Gel / Emulgel", polarity: ["polar", "mid"], rationale: "Targeted local delivery for antiseptic, anti-inflammatory, or soothing applications.", excipients: "Carbomer/HPMC gelling agent, humectant (glycerin), pH buffer, preservative.", cqa: "Viscosity/rheology, pH (5.0–6.5), spreadability, microbial limits.", steps: ["Hydrate polymer in buffered aqueous phase.", "Incorporate pre-dispersed extract gently to avoid aeration.", "Adjust pH, deaerate, and pack in collapsible laminate tubes."] },
+      { id: "std_syrup", name: "Standardized Liquid Extract / Syrup", polarity: ["polar"], rationale: "Flexible pediatric/geriatric oral dosing for water-soluble fractions.", excipients: "Sucrose/sorbitol base, cosolvent (if permitted), citric acid buffer, preservative.", cqa: "Specific gravity, pH, assay potency, microbial stability.", steps: ["Dissolve sweeteners/buffers in purified water.", "Add standardized extract under gentle agitation.", "Filter, adjust final volume, and fill amber bottles."] }
     ];
 
-    let currentPlant = null;
-    let currentPart = null;
-    let currentCompound = "Cyanidin-3-glucoside";
-    let currentPubChem = null;
-    let activeCategory = "All";
-    let selectedMethodId = "maceration";
-    let selectedSubId = "anhydrous_soak";
+    const EXTRACTION_METHODS = [
+      { id: "maceration", name: "Cold Maceration", category: "Chemical", summary: "Ambient soaking preserving thermolabile constituents.", subOptions: [
+        { id: "anhydrous_soak", label: "Anhydrous / Non-Aqueous Soak", thermalLoad: "none", usesWater: false, polarityFit: ["mid", "nonpolar"], reagents: "Absolute ethanol or EtOAc (moisture-controlled).", params: "20–25 °C; 24–72 h.", notes: "Avoids thermal degradation and hydrolysis.", steps: ["Soak biomass in light-shielded vessel.", "Agitate intermittently.", "Filter and concentrate gently."] },
+        { id: "hydroalcoholic_soak", label: "Hydroalcoholic Maceration", thermalLoad: "none", usesWater: true, polarityFit: ["polar", "mid"], reagents: "Ethanol:water (50:50–70:30).", params: "25–30 °C; 24–72 h.", notes: "Gentle on heat; check hydrolysis risk.", steps: ["Wet biomass with menstruum.", "Press marc and combine filtrates.", "Concentrate under vacuum."] }
+      ]},
+      { id: "uae", name: "Ultrasound-Assisted Extraction", category: "Mechanical", summary: "Cavitation with temperature control.", subOptions: [
+        { id: "jacketed_uae", label: "Temperature-Controlled UAE", thermalLoad: "low", usesWater: false, polarityFit: ["polar", "mid", "nonpolar"], reagents: "Ethanol/organic solvent + antioxidant.", params: "35–40 kHz; 25–35 °C; 20–35 min.", notes: "Fast, low-temperature cell disruption.", steps: ["Disperse biomass in solvent.", "Sonicate with thermal jacket.", "Centrifuge and filter (0.45 µm)."] }
+      ]},
+      { id: "scfe", name: "Supercritical CO₂ Extraction", category: "Physical", summary: "Low-temperature, residue-free extraction.", subOptions: [
+        { id: "sfe_cosolvent", label: "scCO₂ + Ethanol Modifier", thermalLoad: "low", usesWater: false, polarityFit: ["nonpolar", "mid"], reagents: "CO₂ + 0–10% ethanol.", params: "150–300 bar; 35–50 °C.", notes: "Ideal for heat/water/oxygen-sensitive actives.", steps: ["Pressurize CO₂ + modifier.", "Extract through packed bed.", "Depressurize to collect extract."] }
+      ]},
+      { id: "distillation", name: "Distillation Separation", category: "Physical", summary: "Vapor/pressure separation.", subOptions: [
+        { id: "vacuum", label: "Vacuum Distillation", thermalLoad: "low", usesWater: false, polarityFit: ["nonpolar", "mid"], reagents: "Optional N₂ bleed.", params: "40–65 °C; 20–100 mbar.", notes: "Protects thermolabile volatiles.", steps: ["Charge pre-extract.", "Apply controlled vacuum.", "Collect under N₂."] },
+        { id: "steam", label: "Steam Distillation", thermalLoad: "high", usesWater: true, polarityFit: ["nonpolar", "mid"], reagents: "Water; Na₂SO₄.", params: "100 °C; 1 atm.", notes: "High heat/water load.", steps: ["Pass steam through bed.", "Condense and separate.", "Dry over Na₂SO₄."] }
+      ]},
+      { id: "soxhlet", name: "Soxhlet Reflux", category: "Chemical", summary: "Exhaustive hot-solvent reflux.", subOptions: [
+        { id: "ethanol_reflux", label: "Ethanol Reflux", thermalLoad: "high", usesWater: true, polarityFit: ["polar", "mid"], reagents: "70–95% ethanol.", params: "75–80 °C; 8–12 cycles.", notes: "Exhaustive but thermally harsh.", steps: ["Pack thimble.", "Reflux until clear.", "Evaporate under vacuum."] }
+      ]}
+    ];
 
-    function findLocalPlant(query) {
-      const q = query.trim().toLowerCase();
-      return PLANT_DB.find((p) => p.keys.some((k) => q.includes(k) || k.includes(q))) || null;
+    let currentPlant = null, currentPart = null, currentCompound = "Cyanidin-3-glucoside", currentPubChem = null;
+    let activeCategory = "All", selectedMethodId = "maceration", selectedSubId = "anhydrous_soak";
+
+    function setPage(n) {
+      [1, 2, 3, 4, 5].forEach((i) => {
+        document.getElementById(`page${i}`).style.display = i === n ? "block" : "none";
+        document.getElementById(`st${i}`).className = "step-pill" + (i === n ? " active" : "");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function findLocalPlant(q) {
+      const s = q.trim().toLowerCase();
+      return PLANT_DB.find((p) => p.keys.some((k) => s.includes(k) || k.includes(s))) || null;
     }
 
     async function fetchGbif(name) {
-      try {
-        const res = await fetch(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(name)}`);
-        return res.ok ? await res.json() : null;
-      } catch { return null; }
+      try { const r = await fetch(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(name)}`); return r.ok ? await r.json() : null; } catch { return null; }
     }
-
     async function fetchWikiSummary(name) {
-      try {
-        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name)}`);
-        return res.ok ? await res.json() : null;
-      } catch { return null; }
+      try { const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name)}`); return r.ok ? await r.json() : null; } catch { return null; }
     }
-
     async function fetchPubChemCompound(name) {
       try {
-        const url = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/property/Title,MolecularFormula,MolecularWeight,XLogP/JSON`;
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        const p = (await res.json())?.PropertyTable?.Properties?.[0];
+        const r = await fetch(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/property/Title,MolecularFormula,MolecularWeight,XLogP/JSON`);
+        if (!r.ok) return null;
+        const p = (await r.json())?.PropertyTable?.Properties?.[0];
         if (!p) return null;
-        return {
-          cid: p.CID,
-          title: p.Title || name,
-          formula: p.MolecularFormula || "N/A",
-          mw: p.MolecularWeight ?? "N/A",
-          xlogp: p.XLogP ?? null,
-          img: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${p.CID}/PNG?image_size=260x260`
-        };
+        return { cid: p.CID, title: p.Title || name, formula: p.MolecularFormula || "N/A", mw: p.MolecularWeight ?? "N/A", xlogp: p.XLogP ?? null, img: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${p.CID}/PNG?image_size=260x260` };
       } catch { return null; }
     }
 
@@ -444,77 +347,41 @@
       const sel = document.getElementById("polaritySelect").value;
       if (sel !== "auto") return sel;
       if (typeof xlogp !== "number") return "mid";
-      if (xlogp < 1) return "polar";
-      if (xlogp <= 3.5) return "mid";
-      return "nonpolar";
+      return xlogp < 1 ? "polar" : xlogp <= 3.5 ? "mid" : "nonpolar";
     }
 
     function evaluateSubCompatibility(sub) {
-      const heatSens = document.getElementById("sensHeat").checked;
-      const waterSens = document.getElementById("sensWater").checked;
-      const oilSens = document.getElementById("sensOil").checked;
+      const heat = document.getElementById("sensHeat").checked;
+      const water = document.getElementById("sensWater").checked;
+      const oil = document.getElementById("sensOil").checked;
       const polarity = inferPolarity(currentPubChem?.xlogp);
-
       const reasons = [];
-      let status = "ok"; // ok | warn | no
-
-      if (heatSens && sub.thermalLoad === "high") {
-        status = "no";
-        reasons.push("Incompatible with heat-sensitive compound (high thermal load causes degradation).");
-      } else if (heatSens && sub.thermalLoad === "low") {
-        reasons.push("Low-temperature operation protects thermolabile actives.");
-      }
-
-      if (waterSens && sub.usesWater) {
-        status = "no";
-        reasons.push("Incompatible with water-sensitive compound (aqueous/hydroalcoholic media risks hydrolysis).");
-      }
-
-      if (oilSens && sub.thermalLoad === "high") {
-        if (status !== "no") status = "warn";
-        reasons.push("Oxidation risk for oil/lipid-sensitive actives under prolonged heating.");
-      }
-
-      if (!sub.polarityFit.includes(polarity)) {
-        if (status === "ok") status = "warn";
-        reasons.push(`Polarity mismatch: target profile leans ${polarity}, while this mode favors ${sub.polarityFit.join("/")}.`);
-      }
-
+      let status = "ok";
+      if (heat && sub.thermalLoad === "high") { status = "no"; reasons.push("High thermal load risks heat-sensitive degradation."); }
+      if (water && sub.usesWater) { status = "no"; reasons.push("Aqueous/hydroalcoholic media risks hydrolysis."); }
+      if (oil && sub.thermalLoad === "high") { if (status !== "no") status = "warn"; reasons.push("Oxidation risk under prolonged heating."); }
+      if (!sub.polarityFit.includes(polarity)) { if (status === "ok") status = "warn"; reasons.push(`Polarity leans ${polarity}; mode favors ${sub.polarityFit.join("/")}.`); }
       if (!reasons.length) reasons.push("Compatible with current stability and polarity profile.");
       return { status, reasons, polarity };
     }
 
-    function evaluateMethod(method) {
-      const evals = method.subOptions.map((s) => ({ sub: s, fit: evaluateSubCompatibility(s) }));
+    function evaluateMethod(m) {
+      const evals = m.subOptions.map((s) => ({ s, fit: evaluateSubCompatibility(s) }));
       const best = evals.find((e) => e.fit.status === "ok") || evals.find((e) => e.fit.status === "warn") || evals[0];
-      return { status: best.fit.status, bestSubId: best.sub.id, reasons: best.fit.reasons, polarity: best.fit.polarity };
+      return { status: best.fit.status, bestSubId: best.s.id, reasons: best.fit.reasons };
     }
 
-    function applyCompoundDefaults(name) {
-      const prof = COMPOUND_PROFILES[name.toLowerCase()] || { heat: false, water: false, oil: false, polarity: "auto" };
+    function openExtractionPage(name, data = null) {
+      currentCompound = name || currentPart?.compounds?.[0] || "Target Constituent";
+      currentPubChem = data;
+      const prof = COMPOUND_PROFILES[currentCompound.toLowerCase()] || { heat: false, water: false, oil: false, polarity: "auto" };
       document.getElementById("sensHeat").checked = prof.heat;
       document.getElementById("sensWater").checked = prof.water;
       document.getElementById("sensOil").checked = prof.oil;
       document.getElementById("polaritySelect").value = prof.polarity;
-    }
-
-    function setPage(num) {
-      document.getElementById("page1").style.display = num === 1 ? "block" : "none";
-      document.getElementById("page2").style.display = num === 2 ? "block" : "none";
-      document.getElementById("page3").style.display = num === 3 ? "block" : "none";
-      document.getElementById("st1").className = "step-pill" + (num === 1 ? " active" : "");
-      document.getElementById("st2").className = "step-pill" + (num === 2 ? " active" : "");
-      document.getElementById("st3").className = "step-pill" + (num === 3 ? " active" : "");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openExtractionPage(compoundName, pubchemData = null) {
-      currentCompound = compoundName || currentPart?.compounds?.[0] || "Target Constituent";
-      currentPubChem = pubchemData;
-      applyCompoundDefaults(currentCompound);
       setPage(3);
       document.getElementById("extractionContextBadge").textContent = `${currentPlant.common} • ${currentPart.name} • ${currentCompound}`;
-      document.getElementById("extractionSub").textContent = `Automatic compatibility screening for ${currentCompound} (${currentPart.name}).`;
+      document.getElementById("extractionSub").textContent = `Compatibility screening for ${currentCompound}.`;
       const firstOk = EXTRACTION_METHODS.find((m) => evaluateMethod(m).status === "ok") || EXTRACTION_METHODS[0];
       selectedMethodId = firstOk.id;
       selectedSubId = evaluateMethod(firstOk).bestSubId;
@@ -523,77 +390,98 @@
 
     function renderExtraction() {
       const polarity = inferPolarity(currentPubChem?.xlogp);
-      const xText = typeof currentPubChem?.xlogp === "number" ? `PubChem XLogP: ${currentPubChem.xlogp}` : "XLogP: N/A";
-      document.getElementById("sensitivitySummary").textContent = `Active screening polarity: ${polarity} (${xText}). Incompatible methods are flagged before SOP generation.`;
-
+      document.getElementById("sensitivitySummary").textContent = `Screening polarity: ${polarity} (XLogP: ${currentPubChem?.xlogp ?? "N/A"}).`;
       const hideBlocked = document.getElementById("onlyCompatibleToggle").checked;
-      let list = activeCategory === "All" ? EXTRACTION_METHODS : EXTRACTION_METHODS.filter((m) => m.category === activeCategory);
-      list = list.map((m) => ({ method: m, evalRes: evaluateMethod(m) }));
-      if (hideBlocked) {
-        const filtered = list.filter((x) => x.evalRes.status !== "no");
-        if (filtered.length) list = filtered;
-      }
-
-      if (!list.some((x) => x.method.id === selectedMethodId) && list.length) {
-        selectedMethodId = list[0].method.id;
-        selectedSubId = list[0].evalRes.bestSubId;
+      let list = (activeCategory === "All" ? EXTRACTION_METHODS : EXTRACTION_METHODS.filter((m) => m.category === activeCategory))
+        .map((m) => ({ m, ev: evaluateMethod(m) }));
+      if (hideBlocked && list.some((x) => x.ev.status !== "no")) list = list.filter((x) => x.ev.status !== "no");
+      if (!list.some((x) => x.m.id === selectedMethodId) && list.length) {
+        selectedMethodId = list[0].m.id;
+        selectedSubId = list[0].ev.bestSubId;
       }
 
       const grid = document.getElementById("methodCards");
-      grid.innerHTML = list.map(({ method, evalRes }) => {
-        const cls = evalRes.status === "ok" ? "fit-ok" : evalRes.status === "warn" ? "fit-warn" : "fit-no";
-        const label = evalRes.status === "ok" ? "Compatible" : evalRes.status === "warn" ? "Caution" : "Not Recommended";
-        return `
-          <button type="button" class="method-card ${method.id === selectedMethodId ? "selected" : ""} ${evalRes.status === "no" ? "blocked" : ""}" data-mid="${method.id}">
-            <span class="badge cat">${method.category}</span>
-            <span class="badge ${cls}">${label}</span>
-            <div class="part-title" style="margin-top:4px;">${method.name}</div>
-            <div class="part-sub">${evalRes.reasons[0]}</div>
-          </button>`;
+      grid.innerHTML = list.map(({ m, ev }) => {
+        const cls = ev.status === "ok" ? "fit-ok" : ev.status === "warn" ? "fit-warn" : "fit-no";
+        const lbl = ev.status === "ok" ? "Compatible" : ev.status === "warn" ? "Caution" : "Not Recommended";
+        return `<button type="button" class="method-card ${m.id === selectedMethodId ? "selected" : ""} ${ev.status === "no" ? "blocked" : ""}" data-mid="${m.id}">
+          <span class="badge cat">${m.category}</span><span class="badge ${cls}">${lbl}</span>
+          <div class="part-title" style="margin-top:4px;">${m.name}</div><div class="part-sub">${ev.reasons[0]}</div>
+        </button>`;
       }).join("");
+      grid.querySelectorAll(".method-card").forEach((b) => b.addEventListener("click", () => {
+        selectedMethodId = b.dataset.mid;
+        selectedSubId = evaluateMethod(EXTRACTION_METHODS.find((x) => x.id === selectedMethodId)).bestSubId;
+        renderExtraction();
+      }));
 
-      grid.querySelectorAll(".method-card").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedMethodId = btn.dataset.mid;
-          const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
-          selectedSubId = evaluateMethod(m).bestSubId;
-          renderExtraction();
-        });
-      });
-
-      const method = EXTRACTION_METHODS.find((m) => m.id === selectedMethodId);
+      const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
       const panel = document.getElementById("subOptionPanel");
-      if (!method) { panel.style.display = "none"; return; }
+      if (!m) { panel.style.display = "none"; return; }
       panel.style.display = "block";
-
-      const sub = method.subOptions.find((s) => s.id === selectedSubId) || method.subOptions[0];
+      const sub = m.subOptions.find((s) => s.id === selectedSubId) || m.subOptions[0];
       selectedSubId = sub.id;
       const fit = evaluateSubCompatibility(sub);
 
-      document.getElementById("selectedMethodTitle").textContent = `${method.name} — ${sub.label}`;
-      document.getElementById("selectedMethodCat").textContent = method.category;
-      const fitBadge = document.getElementById("selectedFitBadge");
-      fitBadge.className = "badge " + (fit.status === "ok" ? "fit-ok" : fit.status === "warn" ? "fit-warn" : "fit-no");
-      fitBadge.textContent = fit.status === "ok" ? "Compatible" : fit.status === "warn" ? "Caution" : "Incompatible — Switch Mode";
+      document.getElementById("selectedMethodTitle").textContent = `${m.name} — ${sub.label}`;
+      document.getElementById("selectedMethodCat").textContent = m.category;
+      const fb = document.getElementById("selectedFitBadge");
+      fb.className = "badge " + (fit.status === "ok" ? "fit-ok" : fit.status === "warn" ? "fit-warn" : "fit-no");
+      fb.textContent = fit.status === "ok" ? "Compatible" : fit.status === "warn" ? "Caution" : "Incompatible";
 
-      document.getElementById("subOptionWrap").innerHTML = `
-        <label class="muted" for="subSelect" style="display:block;margin-bottom:4px;">Sub-Option / Mode</label>
-        <select id="subSelect" style="width:100%;">
-          ${method.subOptions.map((s) => `<option value="${s.id}" ${s.id === sub.id ? "selected" : ""}>${s.label}</option>`).join("")}
-        </select>`;
-      document.getElementById("subSelect").addEventListener("change", (e) => {
-        selectedSubId = e.target.value;
-        renderExtraction();
-      });
+      document.getElementById("subOptionWrap").innerHTML = `<select id="subSelect" style="width:100%;">${m.subOptions.map((s) => `<option value="${s.id}" ${s.id === sub.id ? "selected" : ""}>${s.label}</option>`).join("")}</select>`;
+      document.getElementById("subSelect").addEventListener("change", (e) => { selectedSubId = e.target.value; renderExtraction(); });
 
-      const banner = document.getElementById("compatibilityBanner");
-      banner.className = "alert-box " + (fit.status === "ok" ? "ok" : fit.status === "warn" ? "warn" : "");
-      banner.innerHTML = `<strong>Compatibility Check:</strong> ${fit.reasons.join(" ")}`;
+      const ban = document.getElementById("compatibilityBanner");
+      ban.className = "alert-box " + (fit.status === "ok" ? "ok" : fit.status === "warn" ? "warn" : "");
+      ban.innerHTML = `<strong>Compatibility Check:</strong> ${fit.reasons.join(" ")}`;
 
       document.getElementById("sopReagents").textContent = sub.reagents;
       document.getElementById("sopParams").textContent = sub.params;
       document.getElementById("sopNotes").textContent = sub.notes;
       document.getElementById("sopSteps").innerHTML = sub.steps.map((st) => `<li>${st}</li>`).join("");
+    }
+
+    function openPage4() {
+      setPage(4);
+      const prof = COMPOUND_PROFILES[currentCompound.toLowerCase()] || {
+        activities: ["Antioxidant", "Anti-inflammatory", "Botanical Screening"],
+        moa: "Review peer-reviewed pharmacology and PubChem bioassays for target pathways.",
+        safety: "Verify acute/chronic toxicology, dose ceiling, and herb-drug interactions.",
+        reg: "Cross-check WHO, EMA HMPC, NIH NCCIH, and national pharmacopoeial monographs."
+      };
+      document.getElementById("pharmBadge").textContent = `${currentPlant.common} • ${currentCompound}`;
+      document.getElementById("pharmTitle").textContent = `Pharmacology — ${currentCompound}`;
+      document.getElementById("pharmSub").textContent = `Isolated from ${currentPart.name} (${currentPlant.scientific}).`;
+      document.getElementById("pharmActivities").innerHTML = prof.activities.map((a) => `<span class="badge live">${a}</span>`).join("");
+      document.getElementById("pharmMoa").textContent = prof.moa;
+      document.getElementById("pharmSafety").textContent = prof.safety;
+      document.getElementById("pharmReg").textContent = prof.reg;
+    }
+
+    function openPage5() {
+      setPage(5);
+      const polarity = inferPolarity(currentPubChem?.xlogp);
+      const sel = document.getElementById("dosageFormSelect");
+      sel.innerHTML = FORMULATION_OPTIONS.map((f) => {
+        const match = f.polarity.includes(polarity) ? " (Recommended)" : "";
+        return `<option value="${f.id}">${f.name}${match}</option>`;
+      }).join("");
+      const best = FORMULATION_OPTIONS.find((f) => f.polarity.includes(polarity)) || FORMULATION_OPTIONS[0];
+      sel.value = best.id;
+      renderFormulation(best.id);
+      sel.onchange = () => renderFormulation(sel.value);
+    }
+
+    function renderFormulation(id) {
+      const f = FORMULATION_OPTIONS.find((x) => x.id === id) || FORMULATION_OPTIONS[0];
+      const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
+      const sub = m?.subOptions.find((s) => s.id === selectedSubId) || m?.subOptions[0];
+      document.getElementById("formSub").textContent = `${currentPlant.common} (${currentPlant.scientific}) • ${currentPart.name} • ${currentCompound} • Extraction: ${m?.name || ""} (${sub?.label || ""})`;
+      document.getElementById("formRationale").textContent = f.rationale;
+      document.getElementById("formExcipients").textContent = f.excipients;
+      document.getElementById("formCqa").textContent = f.cqa;
+      document.getElementById("formSteps").innerHTML = f.steps.map((s) => `<li>${s}</li>`).join("");
     }
 
     async function openPartPage(part) {
@@ -604,54 +492,34 @@
       document.getElementById("page2Sub").textContent = part.use;
       document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
       document.getElementById("handoffPart").textContent = part.name;
-
       const chemDiv = document.getElementById("chemOutput");
       chemDiv.innerHTML = `<div class="muted">Querying PubChem...</div>`;
       const results = await Promise.all(part.compounds.map(async (c) => ({ name: c, data: await fetchPubChemCompound(c) })));
       chemDiv.innerHTML = results.map(({ name, data }, i) => {
         const title = data?.title || name;
-        return `
-          <div class="chem-card">
-            <div>
-              ${data ? `<img class="chem-img" src="${data.img}" alt="${title}" />` : ""}
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong>${title}</strong>
-                <span class="badge ${data ? "live" : "ref"}">${data ? "PubChem" : "Ref"}</span>
-              </div>
-              <div style="font-size:13px;line-height:1.6;margin-top:6px;">
-                ${data ? `CID: ${data.cid} &bull; ${data.formula} &bull; MW ${data.mw} &bull; XLogP ${data.xlogp ?? "N/A"}` : "Proceed with monograph reference."}
-              </div>
-            </div>
-            <button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Stage 2 (Extract)</button>
-          </div>`;
+        return `<div class="chem-card"><div>
+          ${data ? `<img class="chem-img" src="${data.img}" alt="${title}" />` : ""}
+          <div style="display:flex;justify-content:space-between;"><strong>${title}</strong><span class="badge ${data ? "live" : "ref"}">${data ? "PubChem" : "Ref"}</span></div>
+          <div class="muted" style="margin-top:6px;">${data ? `CID ${data.cid} • ${data.formula} • MW ${data.mw} • XLogP ${data.xlogp ?? "N/A"}` : "Monograph reference."}</div>
+        </div><button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Stage 2 (Extract)</button></div>`;
       }).join("");
-
-      chemDiv.querySelectorAll(".extract-btn").forEach((btn) => {
-        const item = results[Number(btn.dataset.idx)];
-        btn.addEventListener("click", () => openExtractionPage(item.data?.title || item.name, item.data));
+      chemDiv.querySelectorAll(".extract-btn").forEach((b) => {
+        const item = results[Number(b.dataset.idx)];
+        b.addEventListener("click", () => openExtractionPage(item.data?.title || item.name, item.data));
       });
     }
 
     async function runSearch(query) {
       const out = document.getElementById("plantOutput");
-      const badges = document.getElementById("sourceBadges");
       out.innerHTML = `<div class="muted">Searching GBIF &amp; Wikipedia for <strong>${query}</strong>...</div>`;
       const local = findLocalPlant(query);
       const [gbif, wiki] = await Promise.all([fetchGbif(local?.scientific || query), fetchWikiSummary(local?.scientific || query)]);
-
-      badges.innerHTML = `
+      document.getElementById("sourceBadges").innerHTML = `
         <span class="badge ${gbif?.scientificName ? "live" : ""}">GBIF: ${gbif?.scientificName ? "live" : "fallback"}</span>
-        <span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>
-      `;
-
+        <span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>`;
       const sciName = gbif?.canonicalName || local?.scientific || query;
       const commonName = local?.common || wiki?.title || query;
-      currentPlant = {
-        scientific: sciName,
-        common: commonName,
-        parts: local?.parts || [{ name: "Leaf / Aerial Parts", use: "General screening part.", compounds: ["Quercetin", "Euganol"] }]
-      };
-
+      currentPlant = { scientific: sciName, common: commonName, parts: local?.parts || [{ name: "Leaf / Aerial Parts", use: "General screening part.", compounds: ["Quercetin", "Eugenol"] }] };
       const photo = wiki?.thumbnail?.source || "";
       out.innerHTML = `
         <div class="hero">
@@ -668,53 +536,39 @@
           <div class="info-box"><h4>Chemical Profile</h4>${local?.chemical || "Select a part below."}</div>
         </div>
         <div class="parts-grid" style="margin-top:14px;">
-          ${currentPlant.parts.map((p, i) => `
-            <button type="button" class="part-card" data-pidx="${i}">
-              <div class="part-title">${p.name}</div>
-              <div class="part-sub">${p.use}</div>
-            </button>`).join("")}
-        </div>
-      `;
+          ${currentPlant.parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div></button>`).join("")}
+        </div>`;
       out.querySelectorAll(".part-card").forEach((b) => b.addEventListener("click", () => openPartPage(currentPlant.parts[Number(b.dataset.pidx)])));
     }
 
     const chips = ["Hibiscus", "Turmeric", "Tulsi"];
     const chipWrap = document.getElementById("quickChips");
     chipWrap.innerHTML = chips.map((c) => `<button type="button" class="chip">${c}</button>`).join("");
-    chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-      document.getElementById("plantInput").value = b.textContent;
-      runSearch(b.textContent);
+    chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { document.getElementById("plantInput").value = b.textContent; runSearch(b.textContent); }));
+
+    ["sensHeat", "sensWater", "sensOil", "polaritySelect", "onlyCompatibleToggle"].forEach((id) => document.getElementById(id).addEventListener("change", renderExtraction));
+    document.getElementById("categoryFilters").querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.cat;
+      document.getElementById("categoryFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
+      renderExtraction();
     }));
-
-    ["sensHeat", "sensWater", "sensOil", "polaritySelect", "onlyCompatibleToggle"].forEach((id) => {
-      document.getElementById(id).addEventListener("change", renderExtraction);
-    });
-
-    document.getElementById("categoryFilters").querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat;
-        document.getElementById("categoryFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
-        renderExtraction();
-      });
-    });
 
     document.getElementById("copySopBtn").addEventListener("click", async () => {
       const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
       const s = m?.subOptions.find((o) => o.id === selectedSubId) || m?.subOptions[0];
       if (!m || !s) return;
-      const text = `${currentPlant.common} (${currentPart.name}) -> ${currentCompound}\nMethod: ${m.name} (${s.label})\nReagents: ${s.reagents}\nSOP:\n${s.steps.map((st, i) => `${i + 1}. ${st}`).join("\n")}`;
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById("copyStatus").textContent = "Copied SOP summary.";
-      } catch {
-        document.getElementById("copyStatus").textContent = "Copy manually.";
-      }
+      try { await navigator.clipboard.writeText(`${currentPlant.common} (${currentPart.name}) -> ${currentCompound}\n${m.name} - ${s.label}\n${s.steps.map((st, i) => `${i + 1}. ${st}`).join("\n")}`); document.getElementById("copyStatus").textContent = "Copied."; } catch { document.getElementById("copyStatus").textContent = "Copy manually."; }
     });
 
     document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); runSearch(document.getElementById("plantInput").value.trim()); });
     document.getElementById("backTo1Btn").addEventListener("click", () => setPage(1));
     document.getElementById("backTo2Btn").addEventListener("click", () => setPage(2));
+    document.getElementById("backTo3Btn").addEventListener("click", () => setPage(3));
+    document.getElementById("backTo4Btn").addEventListener("click", () => setPage(4));
+    document.getElementById("toPage4Btn").addEventListener("click", openPage4);
+    document.getElementById("toPage5Btn").addEventListener("click", openPage5);
     document.getElementById("handoffDefaultBtn").addEventListener("click", () => openExtractionPage(currentPart?.compounds?.[0]));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
   </script>
 </body>
 </html>
