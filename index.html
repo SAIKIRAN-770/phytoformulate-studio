@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PhytoFormulate Studio — Complete 5-Stage App</title>
+  <title>PhytoFormulate Studio — Complete 6-Page Intelligence Suite</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 14px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     input, select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
@@ -25,16 +25,18 @@
     .badge.fit-warn { background: #fef3c7; color: #92400e; font-weight: 700; }
     .badge.fit-no { background: #fee2e2; color: #991b1b; font-weight: 700; }
     .stepper { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .step-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #475569; }
+    .step-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #475569; cursor: pointer; }
     .step-pill.active { background: #0f766e; color: #fff; }
     .hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 12px; }
     .plant-img { width: 170px; height: 170px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0; background: #f1f5f9; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
     .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
     .info-box h4 { margin: 0 0 6px; font-size: 13px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }
-    .tax-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tax-table, .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
     .tax-table td { padding: 3px 0; border-bottom: 1px solid #e2e8f0; }
     .tax-table td:first-child { color: #64748b; width: 42%; }
+    .data-table th, .data-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .data-table th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: #334155; }
     .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
     .part-card { text-align: left; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: 0.15s; }
     .part-card:hover { border-color: #0f766e; background: #f0fdfa; }
@@ -73,14 +75,15 @@
       <div class="row" style="justify-content:space-between;align-items:flex-start;">
         <div>
           <h2 style="margin:0;">PhytoFormulate Studio</h2>
-          <div class="muted">5-Stage Medicinal Plant &rarr; Constituents &rarr; Extraction &rarr; Pharmacology &rarr; Formulation Intelligence</div>
+          <div class="muted">6-Stage Medicinal Plant &rarr; Constituents &rarr; Extraction &rarr; Pharmacology &rarr; Formulation &rarr; Evaluation</div>
         </div>
         <div class="stepper no-print">
-          <span class="step-pill active" id="st1">1. Plant</span>
-          <span class="step-pill" id="st2">2. Constituents</span>
-          <span class="step-pill" id="st3">3. Extraction</span>
-          <span class="step-pill" id="st4">4. Activity</span>
-          <span class="step-pill" id="st5">5. Formulation</span>
+          <span class="step-pill active" data-goto="1" id="st1">1. Plant</span>
+          <span class="step-pill" data-goto="2" id="st2">2. Constituents</span>
+          <span class="step-pill" data-goto="3" id="st3">3. Extraction</span>
+          <span class="step-pill" data-goto="4" id="st4">4. Activity</span>
+          <span class="step-pill" data-goto="5" id="st5">5. Formulation</span>
+          <span class="step-pill" data-goto="6" id="st6">6. Evaluation</span>
         </div>
       </div>
       <div class="source-links no-print" style="margin-top:8px;">
@@ -117,7 +120,7 @@
         <h4>Stage 2 Handoff</h4>
         Selected plant: <strong id="handoffPlant">-</strong> &bull; Selected part: <strong id="handoffPart">-</strong>.
         <div style="margin-top:10px;">
-          <button type="button" class="primary" id="handoffDefaultBtn">Proceed to Stage 2 — Compatibility &amp; Extraction</button>
+          <button type="button" class="primary" id="handoffDefaultBtn">Proceed to Page 3 — Compatibility &amp; Extraction</button>
         </div>
       </div>
     </div>
@@ -189,7 +192,7 @@
 
         <div class="row" style="margin-top:12px;">
           <button type="button" class="back-btn" id="copySopBtn">Copy Scaled SOP</button>
-          <button type="button" class="primary" id="toPage4Btn">Proceed to Stage 3 — Pharmacology &amp; Activity &rarr;</button>
+          <button type="button" class="primary" id="toPage4Btn">Proceed to Page 4 — Pharmacology &amp; Activity &rarr;</button>
           <span class="muted" id="copyStatus"></span>
         </div>
       </div>
@@ -205,12 +208,16 @@
       <div class="muted" id="pharmSub"></div>
       <div id="pharmActivities" style="margin-top:10px;"></div>
       <div class="info-grid" style="margin-top:12px;">
-        <div class="info-box"><h4>Mechanism of Action</h4><div id="pharmMoa"></div></div>
-        <div class="info-box"><h4>Safety, Toxicity &amp; Interactions</h4><div id="pharmSafety"></div></div>
-        <div class="info-box"><h4>Regulatory &amp; Monograph Context</h4><div id="pharmReg"></div></div>
+        <div class="info-box"><h4>Detailed Mechanism of Action</h4><div id="pharmMoa"></div></div>
+        <div class="info-box"><h4>Safety, Toxicity &amp; Compatibility</h4><div id="pharmSafety"></div></div>
+        <div class="info-box"><h4>Regulatory &amp; Monograph Standards</h4><div id="pharmReg"></div></div>
+      </div>
+      <div class="info-box" style="margin-top:12px;">
+        <h4>Ingredient-Level Compatibility &amp; Usage Matrix</h4>
+        <div id="pharmMatrix"></div>
       </div>
       <div class="row" style="margin-top:14px;">
-        <button type="button" class="primary" id="toPage5Btn">Proceed to Stage 3 — Formulation Design &rarr;</button>
+        <button type="button" class="primary" id="toPage5Btn">Proceed to Page 5 — Formulation Design &amp; Batch Recipe &rarr;</button>
       </div>
     </div>
 
@@ -218,23 +225,51 @@
     <div class="card" id="page5" style="display:none;">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <button type="button" class="back-btn" id="backTo4Btn">&larr; Back to Pharmacology (Page 4)</button>
-        <button type="button" class="primary" id="printBtn">Print / Save Monograph</button>
+        <button type="button" class="primary" id="toPage6Btn">Proceed to Page 6 — Formulation Evaluation &rarr;</button>
       </div>
-      <h3 style="margin:0 0 4px;">Formulation Recommendations &amp; Preparation Procedure</h3>
+      <h3 style="margin:0 0 4px;">Formulation Recommendations &amp; Batch Preparation Procedure</h3>
       <div class="muted" id="formSub"></div>
       <div class="row" style="margin-top:12px;">
         <label class="muted">Dosage Form:
-          <select id="dosageFormSelect" style="min-width:260px;"></select>
+          <select id="dosageFormSelect" style="min-width:280px;"></select>
         </label>
+        <label class="muted">Extract / Oil Input (g or mL):
+          <input id="extractInputQty" type="number" min="50" max="50000" step="50" value="500" style="width:130px;padding:6px 10px;" />
+        </label>
+        <button type="button" class="chip" data-fpreset="500">500 g/mL</button>
+        <button type="button" class="chip" data-fpreset="1000">1000 g/mL</button>
       </div>
       <div class="info-grid" style="margin-top:12px;">
         <div class="info-box"><h4>Rationale &amp; Stability Match</h4><div id="formRationale"></div></div>
-        <div class="info-box"><h4>Recommended Excipient Classes</h4><div id="formExcipients"></div></div>
+        <div class="info-box"><h4>Target Batch Yield &amp; Concentration</h4><div id="formYield"></div></div>
         <div class="info-box"><h4>Critical Quality Attributes (CQAs)</h4><div id="formCqa"></div></div>
+      </div>
+      <div class="info-box" style="margin-top:12px;">
+        <h4>Exact Formulation Quantities (Scaled from Extract Input)</h4>
+        <div id="formFormulaTable"></div>
       </div>
       <div class="info-box" style="margin-top:12px;">
         <h4>Preparation Procedure (Lab / Pilot SOP)</h4>
         <ol class="sop-list" id="formSteps"></ol>
+      </div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="card" id="page6" style="display:none;">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <button type="button" class="back-btn" id="backTo5Btn">&larr; Back to Formulation (Page 5)</button>
+        <button type="button" class="primary" id="printBtn">Print / Save Complete Monograph</button>
+      </div>
+      <h3 style="margin:0 0 4px;">Page 6 — Formulation Evaluation &amp; Compendial QC Protocols</h3>
+      <div class="muted" id="evalSub"></div>
+      <div id="evalSummaryBanner" class="alert-box ok" style="margin-top:10px;"></div>
+      <div class="info-box" style="margin-top:12px;">
+        <h4>Interactive QC Test Results (Adjust Observed Values to Simulate Pass/Fail)</h4>
+        <div id="evalTableWrap"></div>
+      </div>
+      <div class="info-grid" style="margin-top:12px;">
+        <div class="info-box"><h4>Stability &amp; Shelf-Life Protocol</h4>ICH Q1A/Q1E accelerated (40 °C / 75% RH) and real-time (25–30 °C / 60% RH) sampling with assay, color shift, phase separation, and microbial tracking.</div>
+        <div class="info-box"><h4>Release &amp; Batch Disposition</h4>Lot passes only when active assay, pH/viscosity, uniformity, and microbial bioburden meet monograph limits with documented COA.</div>
       </div>
     </div>
   </div>
@@ -247,6 +282,13 @@
       }
     });
 
+    const AUTH_PROTOCOLS = {
+      "Flower / Calyx": "Macroscopy (calyx/petal symmetry), stereomicroscopy of glandular trichomes, HPTLC anthocyanin fingerprint, pH-differential total monomeric anthocyanin assay, moisture (LOD <10%).",
+      "Leaf": "Stomatal index & venation microscopy, HPTLC/HPLC marker fingerprint, DNA barcoding (ITS2/matK), total ash, acid-insoluble ash, water/alcohol-soluble extractive values.",
+      "Rhizome / Root": "Transverse section starch-grain microscopy, curcuminoid/withanolide HPLC assay, heavy metals (ICP-MS), aflatoxin & pesticide residue screening.",
+      "Default": "Organoleptic check, botanical voucher comparison, HPTLC/HPLC chemical marker fingerprinting, LOD, total ash, and microbial limits per WHO/IP/EMA."
+    };
+
     const PLANT_DB = [
       {
         keys: ["hibiscus", "hibiscus rosa-sinensis", "hibiscus sabdariffa", "mandara", "gudhal"],
@@ -258,7 +300,7 @@
         physical: "Evergreen woody shrub (2–5 m) with glossy serrate leaves and large funnel-shaped flowers.",
         chemical: "Anthocyanins (cyanidin-3-glucoside), organic acids, flavonoids, mucilage.",
         parts: [
-          { name: "Flower / Calyx", use: "Anthocyanin-rich infusions and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin", "Hibiscus acid"] },
+          { name: "Flower / Calyx", use: "Anthocyanin-rich infusions, oil infusions, and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin", "Hibiscus acid"] },
           { name: "Leaf", use: "Mucilaginous conditioning and anti-inflammatory extracts.", compounds: ["Beta-Sitosterol", "Kaempferol", "Rutin"] }
         ]
       },
@@ -287,17 +329,109 @@
     ];
 
     const COMPOUND_PROFILES = {
-      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic", "Antimicrobial"], moa: "Modulates TRP channels and inhibits COX/prostaglandin synthesis.", safety: "Concentrated oil can irritate mucosa/skin.", reg: "WHO / EMA HMPC reference monographs." },
-      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"], moa: "Scavenges ROS and downregulates NF-κB signaling.", safety: "pH- and light-sensitive.", reg: "Literature & botanical monograph evidence." },
-      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"], moa: "Inhibits COX-2, LOX, and TNF-α pathways.", safety: "GI upset at high doses; CYP/anticoagulant checks.", reg: "NIH NCCIH & pharmacopoeial references." },
-      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-allergic"], moa: "Stabilizes mast cells and inhibits lipid peroxidation.", safety: "Generally well-tolerated.", reg: "Compendial flavonol reference." }
+      "eugenol": {
+        heat: true, water: false, oil: true, polarity: "mid",
+        activities: ["Analgesic", "Antiseptic", "Antimicrobial", "Anti-inflammatory"],
+        moa: "Modulates TRPV1/TRP ion channels, suppresses COX-2 and prostaglandin E2 synthesis, and disrupts microbial lipid bilayers causing leakage.",
+        safety: "Concentrated neat oil can irritate oral mucosa or sensitize skin; high systemic doses risk hepatotoxicity. Compatible with lipid/emulsion carriers; avoid unbuffered high-heat exposure.",
+        reg: "WHO, EMA HMPC, and pharmacopoeial monographs; standardize % eugenol, restrict dermal leave-on levels, and label allergen/irritation warnings."
+      },
+      "cyanidin-3-glucoside": {
+        heat: true, water: true, oil: false, polarity: "polar",
+        activities: ["Antioxidant", "Vasoprotective", "Anti-inflammatory"],
+        moa: "Direct free-radical scavenging, inhibition of NF-κB translocation, and endothelial nitric oxide modulation.",
+        safety: "Degrades above pH 6 or under UV/heat; compatible with acidified aqueous or encapsulated matrices. Check antihypertensive/anticoagulant co-therapy.",
+        reg: "Botanical/food-supplement monograph context; verify pH-stabilized assay markers and regional herbal/novel-food compliance."
+      },
+      "curcumin": {
+        heat: true, water: false, oil: true, polarity: "mid",
+        activities: ["Anti-inflammatory", "Antioxidant", "Antiseptic"],
+        moa: "Inhibits IKK/NF-κB, COX-2, 5-LOX, and TNF-α signaling cascades; low intrinsic aqueous solubility requires lipid or complexation delivery.",
+        safety: "Mild GI discomfort at high doses; monitor CYP3A4/P-gp and antiplatelet/anticoagulant interactions. Compatible with SMEDDS/lipid systems.",
+        reg: "NIH NCCIH and pharmacopoeial curcuminoid monographs; require total curcuminoid HPLC assay and bioavailability justification."
+      },
+      "quercetin": {
+        heat: false, water: false, oil: true, polarity: "polar",
+        activities: ["Antioxidant", "Anti-allergic", "Anti-inflammatory"],
+        moa: "Stabilizes mast cells, inhibits lipid peroxidation, and downregulates PI3K/MAPK inflammatory mediators.",
+        safety: "Generally well-tolerated; evaluate efflux-transporter interactions at high doses.",
+        reg: "Compendial flavonol reference standards; verify dose ceilings and excipient solubility enhancers."
+      }
     };
 
     const FORMULATION_OPTIONS = [
-      { id: "nano_lipid", name: "Self-Emulsifying / Lipid Carrier (SMEDDS / Softgel)", polarity: ["mid", "nonpolar"], rationale: "Improves dissolution of lipophilic actives.", excipients: "MCT oil, polysorbate/lecithin, tocopherol.", cqa: "Droplet size (<200 nm), assay, peroxide value.", steps: ["Disperse extract in lipid phase under N₂.", "Add surfactant and homogenize.", "Encapsulate or fill amber vials."] },
-      { id: "film_tablet", name: "Direct-Compressed / Film-Coated Tablet", polarity: ["polar", "mid"], rationale: "Accurate unit dosing and moisture protection.", excipients: "MCC, croscarmellose, Mg stearate, film coat.", cqa: "Mass uniformity, hardness, DT, dissolution.", steps: ["Blend dry extract with excipients.", "Compress at target hardness.", "Apply protective film coat."] },
-      { id: "hydrogel_topical", name: "Topical Gel / Emulgel", polarity: ["polar", "mid"], rationale: "Targeted local delivery.", excipients: "Carbomer/HPMC, glycerin, buffer, preservative.", cqa: "Viscosity, pH (5.0–6.5), microbial limits.", steps: ["Hydrate polymer in buffer.", "Incorporate extract gently.", "Deaerate and pack."] },
-      { id: "std_syrup", name: "Standardized Liquid Extract / Syrup", polarity: ["polar"], rationale: "Flexible oral dosing for polar fractions.", excipients: "Sucrose/sorbitol, citric acid buffer, preservative.", cqa: "Specific gravity, pH, assay potency.", steps: ["Dissolve base in purified water.", "Add extract under agitation.", "Filter and fill amber bottles."] }
+      {
+        id: "cream_emulsion", name: "Topical Cream / Emulsion (O/W)", polarity: ["polar", "mid", "nonpolar"],
+        rationale: "Converts standardized extract or 500 g/mL extract oil into a smooth, spreadable topical cream with controlled release.",
+        cqa: "Phase homogeneity, viscosity (15,000–45,000 cP), pH (5.2–6.5), no creaming/syneresis, assay.",
+        ingredients: [
+          { name: "Standardized Extract / Oil Active", role: "Active ingredient", pct: 10.0 },
+          { name: "Cetyl / Stearyl Alcohol", role: "Structure & co-emulsifier", pct: 6.0 },
+          { name: "Glyceryl Monostearate (SE)", role: "Primary O/W emulsifier", pct: 4.0 },
+          { name: "Liquid Paraffin / MCT Oil", role: "Lipophilic emollient phase", pct: 14.0 },
+          { name: "Glycerin", role: "Humectant", pct: 5.0 },
+          { name: "Phenoxyethanol / Parabens", role: "Preservative system", pct: 0.8 },
+          { name: "Purified Water (q.s.)", role: "Aqueous vehicle", pct: 60.2 }
+        ],
+        steps: [
+          "Weigh the oil phase (extract/oil active, cetyl/stearyl alcohol, GMS, MCT/emollient) and heat to 70–75 °C.",
+          "Heat purified water + glycerin to 70–75 °C in a separate jacketed vessel.",
+          "Add oil phase into aqueous phase under high-shear homogenization (3,000–6,000 rpm) for 10–15 min.",
+          "Cool to ≤40 °C under gentle stirring, incorporate preservative and heat-sensitive modifiers, homogenize briefly, and fill."
+        ]
+      },
+      {
+        id: "nano_lipid", name: "Self-Emulsifying / Lipid Carrier (SMEDDS / Softgel)", polarity: ["mid", "nonpolar"],
+        rationale: "Improves dissolution and oral bioavailability of lipophilic extracts.",
+        cqa: "Droplet size (<200 nm), self-emulsification time (<2 min), assay uniformity, peroxide value.",
+        ingredients: [
+          { name: "Standardized Extract / Oil Active", role: "Active ingredient", pct: 25.0 },
+          { name: "Medium-Chain Triglycerides (MCT)", role: "Lipid carrier", pct: 30.0 },
+          { name: "Polysorbate 80 / Kolliphor", role: "Surfactant", pct: 33.0 },
+          { name: "Ethanol / Propylene Glycol", role: "Co-solvent", pct: 11.5 },
+          { name: "DL-Alpha-Tocopherol", role: "Antioxidant", pct: 0.5 }
+        ],
+        steps: [
+          "Dissolve tocopherol and standardized extract in MCT oil under N₂ blanket.",
+          "Add surfactant and co-solvent; vortex/stir until optically clear.",
+          "Verify self-emulsification in simulated media and encapsulate or fill amber vials."
+        ]
+      },
+      {
+        id: "film_tablet", name: "Direct-Compressed / Film-Coated Tablet", polarity: ["polar", "mid"],
+        rationale: "Provides fixed unit dosing with moisture and light barrier coating.",
+        cqa: "Mass uniformity (±5%), hardness, disintegration (<30 min), dissolution, assay.",
+        ingredients: [
+          { name: "Standardized Dry Extract", role: "Active ingredient", pct: 45.0 },
+          { name: "Microcrystalline Cellulose (Avicel)", role: "Diluent / binder", pct: 35.0 },
+          { name: "Croscarmellose Sodium", role: "Superdisintegrant", pct: 6.0 },
+          { name: "Colloidal Silicon Dioxide", role: "Glidant", pct: 1.5 },
+          { name: "Magnesium Stearate", role: "Lubricant", pct: 1.5 },
+          { name: "Moisture-Barrier Film Coat", role: "Protective coating", pct: 11.0 }
+        ],
+        steps: [
+          "Screen dry extract and excipients through #40 mesh; blend in V-blender.",
+          "Add lubricant for 2–3 min and compress on rotary tablet press.",
+          "Apply aqueous film coat at 50–60 °C inlet air and perform IPC checks."
+        ]
+      },
+      {
+        id: "std_syrup", name: "Standardized Liquid Extract / Syrup", polarity: ["polar"],
+        rationale: "Flexible oral dosing for water-soluble fractions.",
+        cqa: "Specific gravity, pH (4.5–6.5), assay potency, microbial limits.",
+        ingredients: [
+          { name: "Standardized Extract", role: "Active ingredient", pct: 12.0 },
+          { name: "Sucrose / Sorbitol Solution", role: "Sweetener / viscosity base", pct: 55.0 },
+          { name: "Citric Acid Buffer", role: "pH stabilizer", pct: 0.5 },
+          { name: "Sodium Benzoate / Potassium Sorbate", role: "Preservative", pct: 0.2 },
+          { name: "Purified Water (q.s.)", role: "Vehicle", pct: 32.3 }
+        ],
+        steps: [
+          "Dissolve sweeteners and buffer in warm purified water, then cool.",
+          "Incorporate standardized extract and preservative under gentle mixing.",
+          "Filter, verify volume/pH, and fill amber glass bottles."
+        ]
+      }
     ];
 
     const EXTRACTION_METHODS = [
@@ -389,11 +523,20 @@
       }
     ];
 
+    const QC_TESTS = [
+      { test: "Active Marker Assay (HPLC/UV)", spec: "90.0–110.0% label claim", defaultVal: "98.4", unit: "%", check: (v) => v >= 90 && v <= 110 },
+      { test: "pH (10% dispersion / topical)", spec: "4.5–6.8", defaultVal: "5.8", unit: "pH", check: (v) => v >= 4.5 && v <= 6.8 },
+      { test: "Viscosity / Homogeneity", spec: "No phase separation; within ±15%", defaultVal: "96", unit: "% target", check: (v) => v >= 85 && v <= 115 },
+      { test: "Weight / Fill Uniformity", spec: "≤ 5.0% RSD", defaultVal: "2.1", unit: "% RSD", check: (v) => v >= 0 && v <= 5.0 },
+      { test: "Total Aerobic Microbial Count", spec: "≤ 1000 CFU/g (topical/oral)", defaultVal: "40", unit: "CFU/g", check: (v) => v >= 0 && v <= 1000 }
+    ];
+
     let currentPlant = null, currentPart = null, currentCompound = "Cyanidin-3-glucoside", currentPubChem = null;
     let activeCategory = "All", selectedMethodId = "maceration", selectedSubId = "anhydrous_soak";
+    let qcValues = QC_TESTS.map((q) => q.defaultVal);
 
     function setPage(n) {
-      [1, 2, 3, 4, 5].forEach((i) => {
+      [1, 2, 3, 4, 5, 6].forEach((i) => {
         document.getElementById(`page${i}`).style.display = i === n ? "block" : "none";
         document.getElementById(`st${i}`).className = "step-pill" + (i === n ? " active" : "");
       });
@@ -423,6 +566,11 @@
 
     function getBatchMass() {
       const val = Number(document.getElementById("batchMassGrams")?.value || 500);
+      return Number.isFinite(val) && val > 0 ? val : 500;
+    }
+
+    function getExtractQty() {
+      const val = Number(document.getElementById("extractInputQty")?.value || 500);
       return Number.isFinite(val) && val > 0 ? val : 500;
     }
 
@@ -557,6 +705,19 @@
       document.getElementById("pharmMoa").textContent = prof.moa;
       document.getElementById("pharmSafety").textContent = prof.safety;
       document.getElementById("pharmReg").textContent = prof.reg;
+
+      const compounds = currentPart.compounds || [currentCompound];
+      document.getElementById("pharmMatrix").innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Constituent</th><th>Thermal / Water Fit</th><th>Recommended Use</th><th>Regulatory / Monograph Check</th></tr></thead>
+          <tbody>${compounds.map((c) => {
+            const p = COMPOUND_PROFILES[c.toLowerCase()];
+            const fit = p ? `${p.heat ? "Heat-sensitive" : "Heat-stable"}, ${p.water ? "Water-sensitive" : "Hydro-tolerant"}` : "Verify stability";
+            const use = p ? p.activities.join(", ") : "Pharmacognosy screening";
+            const reg = p ? p.reg : "WHO / IP / EMA reference";
+            return `<tr><td><strong>${c}</strong></td><td>${fit}</td><td>${use}</td><td>${reg}</td></tr>`;
+          }).join("")}</tbody>
+        </table>`;
     }
 
     function openPage5() {
@@ -572,13 +733,66 @@
 
     function renderFormulation(id) {
       const f = FORMULATION_OPTIONS.find((x) => x.id === id) || FORMULATION_OPTIONS[0];
+      const activeQty = getExtractQty();
+      const activeRow = f.ingredients[0];
+      const totalBatchQty = activeQty / (activeRow.pct / 100);
       const m = EXTRACTION_METHODS.find((x) => x.id === selectedMethodId);
       const sub = m?.subOptions.find((s) => s.id === selectedSubId) || m?.subOptions[0];
-      document.getElementById("formSub").textContent = `${currentPlant.common} • ${currentPart.name} • ${currentCompound} • Batch ${getBatchMass()} g • ${m?.name || ""} (${sub?.label || ""})`;
+
+      document.getElementById("formSub").textContent = `${currentPlant.common} • ${currentPart.name} • ${currentCompound} • Extract Input: ${activeQty} • Extraction: ${m?.name || ""} (${sub?.label || ""})`;
       document.getElementById("formRationale").textContent = f.rationale;
-      document.getElementById("formExcipients").textContent = f.excipients;
+      document.getElementById("formYield").innerHTML = `<div><strong>Total Batch Size:</strong> ${totalBatchQty.toFixed(1)} g/mL</div><div><strong>Active Loading:</strong> ${activeRow.pct}% (${activeQty} units)</div>`;
       document.getElementById("formCqa").textContent = f.cqa;
+
+      document.getElementById("formFormulaTable").innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Ingredient</th><th>Role</th><th>% w/w</th><th>Scaled Qty</th></tr></thead>
+          <tbody>${f.ingredients.map((ing) => {
+            const qty = (totalBatchQty * ing.pct / 100).toFixed(1);
+            return `<tr><td><strong>${ing.name}</strong></td><td>${ing.role}</td><td>${ing.pct}%</td><td><strong>${qty}</strong></td></tr>`;
+          }).join("")}</tbody>
+        </table>`;
+
       document.getElementById("formSteps").innerHTML = f.steps.map((s) => `<li>${s}</li>`).join("");
+    }
+
+    function openPage6() {
+      setPage(6);
+      const f = FORMULATION_OPTIONS.find((x) => x.id === document.getElementById("dosageFormSelect")?.value) || FORMULATION_OPTIONS[0];
+      document.getElementById("evalSub").textContent = `${currentPlant.common} (${currentPlant.scientific}) • ${currentPart.name} • ${currentCompound} • ${f.name}`;
+      renderEvaluationTable();
+    }
+
+    function renderEvaluationTable() {
+      const wrap = document.getElementById("evalTableWrap");
+      let allPass = true;
+      wrap.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Evaluation Parameter</th><th>Compendial Spec</th><th>Observed</th><th>Unit</th><th>Status</th></tr></thead>
+          <tbody>${QC_TESTS.map((q, idx) => {
+            const num = Number(qcValues[idx]);
+            const ok = Number.isFinite(num) && q.check(num);
+            if (!ok) allPass = false;
+            return `<tr>
+              <td><strong>${q.test}</strong></td>
+              <td>${q.spec}</td>
+              <td><input type="number" step="0.1" value="${qcValues[idx]}" data-qidx="${idx}" style="width:95px;padding:6px 8px;" /></td>
+              <td>${q.unit}</td>
+              <td><span class="badge ${ok ? "fit-ok" : "fit-no"}">${ok ? "PASS" : "FAIL"}</span></td>
+            </tr>`;
+          }).join("")}</tbody>
+        </table>`;
+      wrap.querySelectorAll("input[data-qidx]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          qcValues[Number(inp.dataset.qidx)] = inp.value;
+          renderEvaluationTable();
+        });
+      });
+      const banner = document.getElementById("evalSummaryBanner");
+      banner.className = "alert-box " + (allPass ? "ok" : "");
+      banner.innerHTML = allPass
+        ? "<strong>QC Disposition — PASS:</strong> All formulation evaluation parameters meet acceptance criteria."
+        : "<strong>QC Disposition — OOS / HOLD:</strong> One or more parameters are out of specification; review formula/process before release.";
     }
 
     async function openPartPage(part) {
@@ -598,7 +812,7 @@
           ${data ? `<img class="chem-img" src="${data.img}" alt="${title}" />` : ""}
           <div style="display:flex;justify-content:space-between;"><strong>${title}</strong><span class="badge ${data ? "live" : "ref"}">${data ? "PubChem" : "Ref"}</span></div>
           <div class="muted" style="margin-top:6px;">${data ? `CID ${data.cid} • ${data.formula} • MW ${data.mw} • XLogP ${data.xlogp ?? "N/A"}` : "Monograph reference."}</div>
-        </div><button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Stage 2 (Extract)</button></div>`;
+        </div><button type="button" class="primary extract-btn" data-idx="${i}" style="margin-top:12px;">Proceed to Page 3 (Extract)</button></div>`;
       }).join("");
       chemDiv.querySelectorAll(".extract-btn").forEach((b) => {
         const item = results[Number(b.dataset.idx)];
@@ -620,6 +834,7 @@
       const photo = wiki?.thumbnail?.source || "";
       const genus = sciName.split(" ")[0] || "—";
       const species = sciName.split(" ").slice(1).join(" ") || "—";
+
       out.innerHTML = `
         <div class="hero">
           ${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}
@@ -646,6 +861,15 @@
           <div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${local?.geology || "Verify soil pH and climate."}</div>
           <div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical:</strong> ${local?.physical || "Verify morphology."}</div><div style="margin-top:6px;"><strong>Chemical:</strong> ${local?.chemical || "Select a part below."}</div></div>
         </div>
+        <div class="info-box" style="margin-top:12px;">
+          <h4>Authentication &amp; Evaluation Standards (Herbal Raw Material)</h4>
+          <table class="data-table">
+            <thead><tr><th>Plant Part</th><th>Authentication Cycle &amp; Evaluation Protocol</th><th>Reference Standards</th></tr></thead>
+            <tbody>${currentPlant.parts.map((p) => `
+              <tr><td><strong>${p.name}</strong></td><td>${AUTH_PROTOCOLS[p.name] || AUTH_PROTOCOLS.Default}</td><td>WHO Herbal Monographs, IP / Ayurvedic Pharmacopoeia, EMA HMPC</td></tr>
+            `).join("")}</tbody>
+          </table>
+        </div>
         <div class="parts-grid" style="margin-top:14px;">
           ${currentPlant.parts.map((p, i) => `
             <button type="button" class="part-card" data-pidx="${i}">
@@ -662,10 +886,30 @@
     chipWrap.innerHTML = chips.map((c) => `<button type="button" class="chip">${c}</button>`).join("");
     chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { document.getElementById("plantInput").value = b.textContent; runSearch(b.textContent); }));
 
+    document.querySelectorAll(".step-pill[data-goto]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const target = Number(pill.dataset.goto);
+        if (!currentPlant && target > 1) return;
+        if (target === 2 && currentPart) openPartPage(currentPart);
+        else if (target === 3 && currentPart) openExtractionPage(currentCompound, currentPubChem);
+        else if (target === 4 && currentPart) openPage4();
+        else if (target === 5 && currentPart) openPage5();
+        else if (target === 6 && currentPart) openPage6();
+        else setPage(1);
+      });
+    });
+
     document.querySelectorAll("[data-preset]").forEach((el) => el.addEventListener("click", () => {
       document.getElementById("batchMassGrams").value = el.dataset.preset;
       renderExtraction();
     }));
+
+    document.querySelectorAll("[data-fpreset]").forEach((el) => el.addEventListener("click", () => {
+      document.getElementById("extractInputQty").value = el.dataset.fpreset;
+      renderFormulation(document.getElementById("dosageFormSelect").value);
+    }));
+
+    document.getElementById("extractInputQty").addEventListener("input", () => renderFormulation(document.getElementById("dosageFormSelect").value));
 
     ["batchMassGrams", "sensHeat", "sensWater", "sensOil", "polaritySelect", "onlyCompatibleToggle"].forEach((id) => {
       const el = document.getElementById(id);
@@ -693,8 +937,10 @@
     document.getElementById("backTo2Btn").addEventListener("click", () => setPage(2));
     document.getElementById("backTo3Btn").addEventListener("click", () => setPage(3));
     document.getElementById("backTo4Btn").addEventListener("click", () => setPage(4));
+    document.getElementById("backTo5Btn").addEventListener("click", () => setPage(5));
     document.getElementById("toPage4Btn").addEventListener("click", openPage4);
     document.getElementById("toPage5Btn").addEventListener("click", openPage5);
+    document.getElementById("toPage6Btn").addEventListener("click", openPage6);
     document.getElementById("handoffDefaultBtn").addEventListener("click", () => openExtractionPage(currentPart?.compounds?.[0]));
     document.getElementById("printBtn").addEventListener("click", () => window.print());
 
