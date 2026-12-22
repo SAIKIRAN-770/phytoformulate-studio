@@ -762,32 +762,118 @@
       }).join("");
       chemDiv.querySelectorAll(".extract-btn").forEach((b) => { const item = results[Number(b.dataset.idx)]; b.addEventListener("click", () => openExtractionPage(item.data?.title || item.name, item.data)); });
     }
+    async function resolveScientificName(query) {
+  const local = findLocalPlant(query);
+  if (local?.scientific) return { local, scientific: local.scientific };
 
-    async function runSearch(query) {
-      const out = document.getElementById("plantOutput");
-      out.innerHTML = `<div class="muted">Querying GBIF, iNaturalist, Wikipedia, and Europe PMC for <strong>${query}</strong>...</div>`;
-      const local = findLocalPlant(query);
-      const lookup = local?.scientific || query;
-      const [gbif, inat, wiki, epmc] = await Promise.all([
-        fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(lookup)}`),
-        fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(lookup)}&per_page=1`),
-        fetchJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(lookup)}`),
-        fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup)}&format=json&pageSize=1`)
-      ]);
-      const itaxon = inat?.results?.[0];
-      const pubCount = epmc?.hitCount ?? null;
-      document.getElementById("sourceBadges").innerHTML = `<span class="badge ${gbif?.family ? "live" : ""}">GBIF: ${gbif?.family ? "live" : "curated"}</span><span class="badge ${itaxon?.name ? "live" : ""}">iNaturalist: ${itaxon?.name ? "live" : "curated"}</span><span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span><span class="badge ${typeof pubCount === "number" ? "live" : ""}">Europe PMC: ${typeof pubCount === "number" ? `${pubCount.toLocaleString()} refs` : "link"}</span>`;
-      const sciName = local?.scientific || gbif?.canonicalName || itaxon?.name || query;
-      const commonName = local?.common || itaxon?.preferred_common_name || wiki?.title || query;
-      const tax = { kingdom: gbif?.kingdom || itaxon?.ancestors?.find((a) => a.rank === "kingdom")?.name || local?.taxonomy?.kingdom || "Plantae", phylum: gbif?.phylum || itaxon?.ancestors?.find((a) => a.rank === "phylum")?.name || local?.taxonomy?.phylum || "Tracheophyta", class: gbif?.class || itaxon?.ancestors?.find((a) => a.rank === "class")?.name || local?.taxonomy?.class || "Magnoliopsida", order: gbif?.order || itaxon?.ancestors?.find((a) => a.rank === "order")?.name || local?.taxonomy?.order || "Verify via GBIF/POWO", family: gbif?.family || itaxon?.ancestors?.find((a) => a.rank === "family")?.name || local?.taxonomy?.family || "Verify via GBIF/POWO", genus: gbif?.genus || local?.taxonomy?.genus || sciName.split(" ")[0] || "—", species: gbif?.species?.replace(/^[^\s]+\s+/, "") || local?.taxonomy?.species || sciName.split(" ").slice(1).join(" ") || "—" };
-      const parts = local?.parts || [{ name: "Leaf", use: "Primary photosynthetic & secondary metabolite screening.", compounds: ["Quercetin", "Kaempferol"], auth: "Stomatal index, vein-islet, LOD ≤10%, total ash ≤12%.", standards: "WHO / API / POWO" }, { name: "Root / Rhizome", use: "Subterranean storage & marker profiling.", compounds: ["Curcumin", "Beta-Sitosterol"], auth: "Transverse microscopy, acid-insoluble ash ≤2%, HPLC assay.", standards: "IP / EMA / WHO" }];
-      currentPlant = { scientific: sciName, common: commonName, parts };
-      document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
-      const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
-      document.getElementById("liveSourceLinks").innerHTML = `<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">GBIF (${sciName})</a><a href="https://www.inaturalist.org/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">iNaturalist</a><a href="https://powo.science.kew.org/results?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Kew POWO</a><a href="https://europepmc.org/search?query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Europe PMC</a><a href="https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">PubChem</a><a href="https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine" target="_blank" rel="noopener">WHO Monographs</a><a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA HMPC</a>`;
-      out.innerHTML = `<div class="hero">${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}<div style="flex:1;min-width:240px;"><h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3><div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div><div style="font-size:13px;line-height:1.55;">${wiki?.extract || "Multi-source botanical record loaded from GBIF/iNaturalist/curated monograph."}</div></div></div><div class="info-grid"><div class="info-box"><h4>Taxonomical Classification</h4><table class="tax-table"><tr><td>Kingdom</td><td>${tax.kingdom}</td></tr><tr><td>Phylum</td><td>${tax.phylum}</td></tr><tr><td>Class</td><td>${tax.class}</td></tr><tr><td>Order</td><td>${tax.order}</td></tr><tr><td>Family</td><td><strong>${tax.family}</strong></td></tr><tr><td>Genus</td><td><em>${tax.genus}</em></td></tr><tr><td>Species</td><td><em>${tax.species}</em></td></tr></table></div><div class="info-box"><h4>Geographical Distribution</h4>${local?.geography || `Global occurrence check via GBIF & iNaturalist for <em>${sciName}</em>.`}</div><div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${local?.geology || "Soil pH, drainage, and climatic range verified via POWO/regional flora."}</div><div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical Evaluation:</strong> ${local?.physicalEval || "LOD, total ash, acid-insoluble ash, and extractive values per monograph."}</div><div style="margin-top:6px;"><strong>Chemical Profile:</strong> ${local?.chemicalProfile || "HPTLC/HPLC marker fingerprinting per part."}</div></div></div><div class="info-box" style="margin-top:12px;"><h4>Authentication Factors, Quantitative Indices &amp; Standards</h4><table class="data-table"><thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${p.name}</strong></td><td>${p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("")}</td><td>${p.auth}</td><td>${p.standards}</td></tr>`).join("")}</tbody></table></div><div class="parts-grid" style="margin-top:14px;">${parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div><div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("")}</div></button>`).join("")}</div>`;
-      out.querySelectorAll(".part-card").forEach((b) => b.addEventListener("click", () => { const picked = currentPlant.parts[Number(b.dataset.pidx)]; document.getElementById("handoffPart").textContent = picked.name; openPartPage(picked); }));
-    }
+  const [gbif, inat] = await Promise.all([
+    fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(query)}`),
+    fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(query)}&per_page=1`)
+  ]);
+
+  const sci =
+    (gbif?.matchType && gbif.matchType !== "NONE" && gbif?.canonicalName) ||
+    inat?.results?.[0]?.name ||
+    query;
+
+  return { local: null, scientific: sci };
+}
+
+async function fetchPlantCompoundsFallback(scientificName) {
+  const data = await fetchJson(
+    `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(scientificName)}/cids/JSON`
+  );
+  if (data?.IdentifierList?.CID?.length) {
+    return [scientificName];
+  }
+  return [];
+}
+
+async function runSearch(query) {
+  const out = document.getElementById("plantOutput");
+  out.innerHTML = `<div class="muted">Querying GBIF, iNaturalist, Wikipedia, and Europe PMC for <strong>${query}</strong>...</div>`;
+
+  const { local, scientific: lookup } = await resolveScientificName(query);
+
+  const [gbif, inat, wiki, epmc] = await Promise.all([
+    fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(lookup)}`),
+    fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(lookup)}&per_page=1`),
+    fetchJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(lookup)}`),
+    fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup)}&format=json&pageSize=1`)
+  ]);
+
+  const itaxon = inat?.results?.[0];
+  const pubCount = epmc?.hitCount ?? null;
+
+  document.getElementById("sourceBadges").innerHTML =
+    `<span class="badge ${gbif?.family ? "live" : ""}">GBIF: ${gbif?.family ? "live" : "curated"}</span>` +
+    `<span class="badge ${itaxon?.name ? "live" : ""}">iNaturalist: ${itaxon?.name ? "live" : "curated"}</span>` +
+    `<span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "fallback"}</span>` +
+    `<span class="badge ${typeof pubCount === "number" ? "live" : ""}">Europe PMC: ${typeof pubCount === "number" ? `${pubCount.toLocaleString()} refs` : "link"}</span>`;
+
+  const sciName = local?.scientific || gbif?.canonicalName || itaxon?.name || query;
+  const commonName = local?.common || itaxon?.preferred_common_name || wiki?.title || query;
+
+  const tax = {
+    kingdom: gbif?.kingdom || itaxon?.ancestors?.find((a) => a.rank === "kingdom")?.name || local?.taxonomy?.kingdom || "Plantae",
+    phylum: gbif?.phylum || itaxon?.ancestors?.find((a) => a.rank === "phylum")?.name || local?.taxonomy?.phylum || "Tracheophyta",
+    class: gbif?.class || itaxon?.ancestors?.find((a) => a.rank === "class")?.name || local?.taxonomy?.class || "Magnoliopsida",
+    order: gbif?.order || itaxon?.ancestors?.find((a) => a.rank === "order")?.name || local?.taxonomy?.order || "Verify via GBIF/POWO",
+    family: gbif?.family || itaxon?.ancestors?.find((a) => a.rank === "family")?.name || local?.taxonomy?.family || "Verify via GBIF/POWO",
+    genus: gbif?.genus || local?.taxonomy?.genus || sciName.split(" ")[0] || "—",
+    species: gbif?.species?.replace(/^[^\s]+\s+/, "") || local?.taxonomy?.species || sciName.split(" ").slice(1).join(" ") || "—"
+  };
+
+  let parts = local?.parts;
+  if (!parts) {
+    const apiCompounds = await fetchPlantCompoundsFallback(sciName);
+    parts = [
+      {
+        name: "Aerial / Leaf",
+        use: "Part-specific chemistry pending curation; verify against primary monographs.",
+        compounds: apiCompounds,
+        auth: "Verify stomatal index, vein-islet, LOD, and ash via WHO/POWO.",
+        standards: "Pending verification"
+      },
+      {
+        name: "Root / Subterranean",
+        use: "Part-specific chemistry pending curation; verify against primary monographs.",
+        compounds: [],
+        auth: "Verify microscopy, acid-insoluble ash, and assay via API/EMA.",
+        standards: "Pending verification"
+      }
+    ];
+  }
+
+  currentPlant = { scientific: sciName, common: commonName, parts };
+  document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
+
+  const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
+  document.getElementById("liveSourceLinks").innerHTML =
+    `<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">GBIF (${sciName})</a>` +
+    `<a href="https://www.inaturalist.org/search?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">iNaturalist</a>` +
+    `<a href="https://powo.science.kew.org/results?q=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Kew POWO</a>` +
+    `<a href="https://europepmc.org/search?query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">Europe PMC</a>` +
+    `<a href="https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(sciName)}" target="_blank" rel="noopener">PubChem</a>` +
+    `<a href="https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine" target="_blank" rel="noopener">WHO Monographs</a>` +
+    `<a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA HMPC</a>`;
+
+  out.innerHTML =
+    `<div class="hero">${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}<div style="flex:1;min-width:240px;"><h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3><div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div><div style="font-size:13px;line-height:1.55;">${wiki?.extract || "Multi-source botanical record loaded from GBIF/iNaturalist/curated monograph."}</div></div></div>` +
+    `<div class="info-grid"><div class="info-box"><h4>Taxonomical Classification</h4><table class="tax-table"><tr><td>Kingdom</td><td>${tax.kingdom}</td></tr><tr><td>Phylum</td><td>${tax.phylum}</td></tr><tr><td>Class</td><td>${tax.class}</td></tr><tr><td>Order</td><td>${tax.order}</td></tr><tr><td>Family</td><td><strong>${tax.family}</strong></td></tr><tr><td>Genus</td><td><em>${tax.genus}</em></td></tr><tr><td>Species</td><td><em>${tax.species}</em></td></tr></table></div><div class="info-box"><h4>Geographical Distribution</h4>${local?.geography || `Global occurrence check via GBIF & iNaturalist for <em>${sciName}</em>.`}</div><div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${local?.geology || "Soil pH, drainage, and climatic range verified via POWO/regional flora."}</div><div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical Evaluation:</strong> ${local?.physicalEval || "LOD, total ash, acid-insoluble ash, and extractive values per monograph."}</div><div style="margin-top:6px;"><strong>Chemical Profile:</strong> ${local?.chemicalProfile || "Part-specific chemistry pending curation; verify via PubChem/Europe PMC."}</div></div></div>` +
+    `<div class="info-box" style="margin-top:12px;"><h4>Authentication Factors, Quantitative Indices &amp; Standards</h4><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="data-table"><thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${p.name}</strong></td><td>${p.compounds.length ? p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("") : `<span class="muted">Pending verification</span>`}</td><td>${p.auth}</td><td>${p.standards}</td></tr>`).join("")}</tbody></table></div></div>` +
+    `<div class="parts-grid" style="margin-top:14px;">${parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div><div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.length ? p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("") : `<span class="muted">Pending verification</span>`}</div></button>`).join("")}</div>`;
+
+  out.querySelectorAll(".part-card").forEach((b) =>
+    b.addEventListener("click", () => {
+      const picked = currentPlant.parts[Number(b.dataset.pidx)];
+      document.getElementById("handoffPart").textContent = picked.name;
+      openPartPage(picked);
+    })
+  );
+}
+
+    
 
     const chips = ["Neem", "Ginger", "Hibiscus", "Turmeric", "Tulsi"];
     const chipWrap = document.getElementById("quickChips");
